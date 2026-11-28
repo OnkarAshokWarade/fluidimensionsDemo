@@ -2,7 +2,7 @@
 import { Icon } from 'astro-icon/components';
 import SectionHeading from './SectionHeading.astro';
 import { industriesSection as content } from '../../data/home';
-import { INDS, IND, CAPS } from '../../data/doc';
+import { INDS, IND } from '../../data/doc';
 import { industryPages } from '../../data/site';
 
 const icons = ['ion:flask-outline', 'ion:medkit-outline', 'ion:business-outline', 'ion:flame-outline', 'ion:water-outline', 'ion:car-sport-outline', 'ion:airplane-outline', 'ion:boat-outline', 'ion:nutrition-outline'];
@@ -25,17 +25,22 @@ const items = INDS.map((ind, i) => ({
   icon: icons[i],
   tone: tones[i % tones.length],
 }));
-const capabilities = CAPS.filter((c) => c.t !== 'Digital Engineering').map((c) => c.t);
 const trim = (text: string, max = 260) => (text.length > max ? `${text.slice(0, max).replace(/\s+\S*$/, '')}…` : text);
 ---
 <section id="industries" aria-labelledby="industries-heading" class="bg-tint py-20 sm:py-24 lg:py-28">
   <div class="site-container">
     <SectionHeading id="industries-heading" eyebrow="Industries" title={content.heading} intro={content.intro} />
 
-    <div class="reveal overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg" data-ind-explorer>
-      <div class="grid lg:grid-cols-[19rem_minmax(0,1fr)]">
+    <!-- Scroll track: on large screens the card pins while scrolling steps through each industry (see script) -->
+    <div data-ind-track>
+    <div class="reveal flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg" data-ind-explorer>
+      <div class="hidden items-center gap-4 border-b border-slate-200 bg-white px-5 py-3" data-ind-progress>
+        <span class="flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-widest text-slate-500"><Icon name="ion:arrow-down" class="h-4 w-4 text-accent motion-safe:animate-bounce" aria-hidden="true" />Scroll to move through industries</span>
+        <span class="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100"><span class="block h-full w-0 rounded-full bg-accent transition-[width] duration-300" data-ind-bar></span></span>
+      </div>
+      <div class="grid min-h-0 flex-1 lg:grid-cols-[19rem_minmax(0,1fr)]">
         <!-- Industry list -->
-        <div class="border-b border-slate-200 bg-slate-50 p-3 lg:border-b-0 lg:border-r lg:p-4">
+        <div class="ind-list border-b border-slate-200 bg-slate-50 p-3 lg:border-b-0 lg:border-r lg:p-4">
           <p class="hidden px-3 pb-2 pt-1 text-xs font-bold uppercase tracking-widest text-slate-500 lg:block">Choose an industry</p>
           <div role="tablist" aria-label="Industries" aria-orientation="vertical" class="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:flex lg:flex-col">
             {items.map((item, i) => (
@@ -49,14 +54,13 @@ const trim = (text: string, max = 260) => (text.length > max ? `${text.slice(0, 
         </div>
 
         <!-- Detail panels -->
-        <div class="min-w-0">
+        <div class="ind-panels min-w-0">
           {items.map((item, i) => (
             <div role="tabpanel" id={`ind-panel-${item.id}`} aria-labelledby={`ind-tab-${item.id}`} class:list={['ind-panel scroll-mt-20', i === 0 && 'is-active']} tabindex="0">
-              <div class={`bg-gradient-to-br px-6 py-7 text-white sm:px-8 ${item.tone.band}`}>
+              <div class={`ind-band bg-gradient-to-br px-6 py-7 text-white sm:px-8 ${item.tone.band}`}>
                 <div class="flex items-center gap-4">
                   <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15"><Icon name={item.icon} class="h-8 w-8" aria-hidden="true" /></span>
                   <div>
-                    <p class="text-xs font-bold uppercase tracking-widest text-white/70">Industry {String(i + 1).padStart(2, '0')} of {String(items.length).padStart(2, '0')}</p>
                     <h3 class="font-heading text-2xl font-bold leading-tight sm:text-3xl">{item.label}</h3>
                   </div>
                 </div>
@@ -74,10 +78,6 @@ const trim = (text: string, max = 260) => (text.length > max ? `${text.slice(0, 
                     </ul>
                   </>
                 )}
-                <p class="mt-6 text-xs font-bold uppercase tracking-widest text-slate-500">Capabilities we bring</p>
-                <ul class="mt-3 flex flex-wrap gap-2">
-                  {capabilities.map((c) => <li class="rounded-full border border-slate-200 bg-white px-3 py-1 font-body text-xs font-medium text-slate-700">{c}</li>)}
-                </ul>
                 <a href={item.path} class="mt-7 inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-6 font-heading text-sm font-semibold text-white shadow-md transition hover:bg-accent-dark">Explore {item.label} solutions <Icon name="ion:arrow-forward" class="h-4 w-4" aria-hidden="true" /></a>
               </div>
             </div>
@@ -85,22 +85,27 @@ const trim = (text: string, max = 260) => (text.length > max ? `${text.slice(0, 
         </div>
       </div>
     </div>
-
-    <ul class="mt-8 grid grid-cols-3 gap-3 text-center sm:gap-5">
-      <li class="rounded-2xl border border-slate-200 bg-white p-4"><p class="font-heading text-2xl font-bold text-primary sm:text-3xl">{items.length}</p><p class="mt-1 font-body text-xs text-slate-600 sm:text-sm">Industries served</p></li>
-      <li class="rounded-2xl border border-slate-200 bg-white p-4"><p class="font-heading text-2xl font-bold text-primary sm:text-3xl">{capabilities.length}</p><p class="mt-1 font-body text-xs text-slate-600 sm:text-sm">Capabilities applied</p></li>
-      <li class="rounded-2xl border border-slate-200 bg-white p-4"><p class="font-heading text-2xl font-bold text-accent sm:text-3xl">1</p><p class="mt-1 font-body text-xs text-slate-600 sm:text-sm">Integrated approach</p></li>
-    </ul>
+    </div>
   </div>
 </section>
 
 <style is:global>
   .js .ind-panel:not(.is-active) { display: none; }
-  .ind-tab[aria-selected='true'] { background: #fff; border-color: rgb(255 107 0 / .45); box-shadow: 0 4px 14px rgb(7 27 58 / .08); }
+  .ind-tab[aria-selected='true'] { background: #fff; border-color: rgb(255 107 0 / .45); box-shadow: 0 4px 14px rgb(75 78 83 / .08); }
   .ind-panel:focus-visible { outline: 3px solid #7FB0F0; outline-offset: -3px; }
   .ind-panel.is-active { animation: ind-in .35s ease both; }
   @keyframes ind-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .ind-panel.is-active { animation: none; } }
+  /* Pinned scroll mode (large screens, JavaScript on) */
+  [data-ind-explorer].is-pinned { position: sticky; top: 5.5rem; height: min(40rem, calc(100vh - 7rem)); }
+  [data-ind-explorer].is-pinned [data-ind-progress] { display: flex; }
+  /* No inner scrolling while pinned: every wheel turn moves the page, so the visitor steps through industries. */
+  [data-ind-explorer].is-pinned .ind-list, [data-ind-explorer].is-pinned .ind-panels { overflow: hidden; }
+  [data-ind-explorer].is-pinned .ind-list { padding-block: .5rem; }
+  [data-ind-explorer].is-pinned .ind-list [role='tablist'] { gap: .15rem; }
+  [data-ind-explorer].is-pinned .ind-tab { min-height: 0; padding-block: .4rem; }
+  [data-ind-explorer].is-pinned .ind-band { padding-block: 1.1rem; }
+  [data-ind-explorer].is-pinned .ind-band p.mt-4 { margin-top: .6rem; }
 </style>
 
 <script>
@@ -109,12 +114,45 @@ const trim = (text: string, max = 260) => (text.length > max ? `${text.slice(0, 
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
     const panels = [...root.querySelectorAll<HTMLElement>('.ind-panel')];
     const select = (index: number, focus = false) => {
+      if (root.classList.contains('is-pinned') && focus && index !== cur) { scrollToIndex(index); }
       tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1; });
       panels.forEach((panel, i) => panel.classList.toggle('is-active', i === index));
       if (focus) tabs[index].focus();
     };
+    // Scroll-driven mode: the card pins below the header and each scroll step moves to the next industry.
+    // After the last industry the page carries on scrolling normally.
+    const track = document.querySelector<HTMLElement>('[data-ind-track]')!;
+    const bar = root.querySelector<HTMLElement>('[data-ind-bar]')!;
+    const wide = window.matchMedia('(min-width: 1024px) and (min-height: 600px)');
+    const n = tabs.length;
+    let cur = 0, step = 0;
+    const pinTop = () => parseFloat(getComputedStyle(root).top) || 88;
+    const sync = () => {
+      if (!root.classList.contains('is-pinned')) return;
+      const passed = pinTop() - track.getBoundingClientRect().top;
+      const idx = Math.max(0, Math.min(n - 1, Math.floor((passed + step * 0.35) / step)));
+      if (idx !== cur) { cur = idx; select(idx); }
+      bar.style.width = `${Math.max(0, Math.min(1, passed / (step * (n - 1)))) * 100}%`;
+    };
+    const layout = () => {
+      if (!wide.matches) { root.classList.remove('is-pinned'); track.style.height = ''; return; }
+      root.classList.add('is-pinned');
+      step = Math.max(260, window.innerHeight * 0.5);
+      track.style.height = `${root.offsetHeight + step * (n - 1)}px`;
+      sync();
+    };
+    const scrollToIndex = (i: number) => {
+      const top = window.scrollY + track.getBoundingClientRect().top - pinTop() + i * step + 2;
+      window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', layout);
+    wide.addEventListener('change', layout);
+    layout();
+
     tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => {
+        if (root.classList.contains('is-pinned')) { scrollToIndex(i); return; }
         select(i);
         // On phones and small tablets the detail sits below the tiles, so bring it into view.
         if (window.matchMedia('(max-width: 1023px)').matches) panels[i].scrollIntoView({ behavior: 'smooth', block: 'start' });

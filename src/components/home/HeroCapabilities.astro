@@ -1,18 +1,98 @@
 ---
+// Hero "orbit": the six capability icons sit on a ring that turns one step at a time. The icon arriving at the
+// top glows orange and its name, summary and link appear beside the ring. Hovering or focusing an icon picks it
+// and pauses the turn. Without JS (or with reduced motion) the ring stays still with the first capability shown.
 import { Icon } from 'astro-icon/components';
 import { capabilitiesSection } from '../../data/home';
 const items = capabilitiesSection.cards;
+const n = items.length;
+const R = 6.25; // ring radius in rem
+const pos = items.map((_, k) => {
+  const a = (k / n) * Math.PI * 2 - Math.PI / 2; // first item at the top
+  return { x: (Math.cos(a) * R).toFixed(3), y: (Math.sin(a) * R).toFixed(3) };
+});
 ---
-<nav aria-label="Our capabilities" class="relative z-10">
-  <p class="mb-2.5 font-heading text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-slate-400">Our six capabilities</p>
-  <ul class="grid grid-cols-2 gap-2 min-[560px]:grid-cols-3">
-    {items.map((item) => (
-      <li>
-        <a href={item.to} class="group flex h-full min-h-14 items-center gap-2.5 rounded-lg border border-white/15 bg-primary/70 px-3 py-2.5 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-sky-300/60 hover:bg-primary/90">
-          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-sky-400/15 text-sky-300 transition group-hover:bg-sky-400 group-hover:text-primary"><Icon name={item.icon} class="h-4 w-4" aria-hidden="true" /></span>
-          <span class="font-body text-xs font-medium leading-snug text-slate-200 group-hover:text-white">{item.title}</span>
+<nav aria-label="Our capabilities" class="cap-orbit-wrap flex flex-wrap items-center gap-x-9 gap-y-6" data-cap-orbit>
+  <div class="cap-orbit relative h-60 w-60 shrink-0">
+    <span class="absolute inset-5 rounded-full border border-dashed border-white/20" aria-hidden="true"></span>
+    <span class="absolute inset-[3.9rem] rounded-full border border-white/10" aria-hidden="true"></span>
+    <span class="absolute inset-[4.5rem] grid place-items-center rounded-full text-center font-mono text-[0.68rem] font-semibold uppercase tracking-widest text-slate-400" aria-hidden="true">6 · integrated</span>
+    <div class="cap-spin absolute inset-0" data-cap-spin>
+      {items.map((item, i) => (
+        <a href={item.to} class:list={['cap-node', i === 0 && 'is-on']} style={`left:calc(50% + ${pos[i].x}rem);top:calc(50% + ${pos[i].y}rem)`} data-cap-node={i} aria-label={item.title}>
+          <Icon name={item.icon} class="h-[22px] w-[22px]" aria-hidden="true" />
         </a>
-      </li>
+      ))}
+    </div>
+  </div>
+
+  <div class="min-w-0 flex-1 basis-60" aria-live="polite">
+    <p class="font-heading text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-slate-400">Our capabilities</p>
+    {items.map((item, i) => (
+      <div class="cap-info" data-cap-info={i} hidden={i !== 0}>
+        <h2 class="mt-2 font-heading text-xl font-bold leading-snug text-white sm:text-2xl">{item.title}</h2>
+        <p class="mt-2 line-clamp-3 max-w-sm font-body text-sm leading-relaxed text-slate-300 sm:text-[0.95rem]">{item.desc}</p>
+        <a href={item.to} class="mt-3 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-accent transition hover:text-white">Explore <Icon name="ion:arrow-forward" class="h-4 w-4" aria-hidden="true" /><span class="sr-only">{item.title}</span></a>
+      </div>
     ))}
-  </ul>
+  </div>
 </nav>
+
+<style>
+  .cap-spin { transition: transform 1s cubic-bezier(.65, 0, .35, 1); }
+  .cap-node {
+    position: absolute; width: 2.9rem; height: 2.9rem; margin: -1.45rem; border-radius: .85rem;
+    display: grid; place-items: center; color: #7dd3fc; background: rgb(30 34 38 / .9);
+    border: 1px solid rgb(255 255 255 / .12); backdrop-filter: blur(4px);
+    transition: background-color .5s, color .5s, box-shadow .5s, border-color .5s, transform 1s cubic-bezier(.65, 0, .35, 1);
+  }
+  .cap-node:hover { border-color: rgb(255 107 0 / .6); }
+  .cap-node:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  .cap-node.is-on { background: var(--color-accent); color: #fff; border-color: var(--color-accent); box-shadow: 0 0 18px rgb(255 107 0 / .6); }
+  .cap-info:not([hidden]) { animation: cap-info-in .5s ease both; }
+  @keyframes cap-info-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .cap-spin, .cap-node { transition: none; }
+    .cap-info:not([hidden]) { animation: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cap-orbit]').forEach((root) => {
+    const spin = root.querySelector<HTMLElement>('[data-cap-spin]')!;
+    const nodes = Array.from(root.querySelectorAll<HTMLElement>('[data-cap-node]'));
+    const infos = Array.from(root.querySelectorAll<HTMLElement>('[data-cap-info]'));
+    const n = nodes.length;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DUR = 3200;
+    let cur = 0, angle = 0, timer = 0, paused = false, onScreen = true;
+
+    // Turn the ring so item i sits at the top, always by the shorter way round.
+    const show = (i: number) => {
+      const target = -(i / n) * 360;
+      let delta = (target - angle) % 360;
+      if (delta > 180) delta -= 360;
+      if (delta < -180) delta += 360;
+      angle += delta;
+      cur = i;
+      spin.style.transform = `rotate(${angle}deg)`;
+      nodes.forEach((node, k) => { node.classList.toggle('is-on', k === i); node.style.transform = `rotate(${-angle}deg)`; });
+      infos.forEach((info, k) => { info.hidden = k !== i; });
+    };
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (!reduce && !paused && onScreen && !document.hidden) timer = window.setTimeout(() => { show((cur + 1) % n); schedule(); }, DUR);
+    };
+    nodes.forEach((node, k) => {
+      node.addEventListener('mouseenter', () => { if (k !== cur) show(k); });
+      node.addEventListener('focus', () => { if (k !== cur) show(k); });
+    });
+    root.addEventListener('pointerenter', () => { paused = true; schedule(); });
+    root.addEventListener('pointerleave', () => { paused = false; schedule(); });
+    root.addEventListener('focusin', () => { paused = true; schedule(); });
+    root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget as Node)) { paused = false; schedule(); } });
+    document.addEventListener('visibilitychange', schedule);
+    new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; schedule(); }).observe(root);
+    show(0); schedule();
+  });
+</script>

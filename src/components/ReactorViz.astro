@@ -125,7 +125,7 @@ const { fill = false } = Astro.props;
         return true;
       };
   
-      const bg = [7 / 255, 27 / 255, 58 / 255];
+      const bg = [17 / 255, 18 / 255, 20 / 255]; // carousel panel #111214
       const step = (dt: number, t: number) => {
         for (let p = 0; p < N; p++) {
           if (!move(p, dt, t)) { spawn(p, false); continue; }

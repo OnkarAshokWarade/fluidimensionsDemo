@@ -12,10 +12,8 @@ const description = 'Articles on engineering simulation, process modelling, equi
 <BaseLayout {title} {description} path="/blog/">
   <main>
     <!-- Banner header, same treatment as the article and contact pages -->
-    <header class="relative overflow-hidden bg-gradient-to-br from-primary via-[#0B2D5B] to-secondary pb-14 pt-28 text-white sm:pb-20 sm:pt-36">
+    <header class="relative overflow-hidden bg-primary pb-14 pt-28 text-white sm:pb-20 sm:pt-36">
       <div class="cfd-grid pointer-events-none absolute inset-0 opacity-10" aria-hidden="true"></div>
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-44 bg-[linear-gradient(to_bottom,#071B3A_0,#071B3A_4rem,rgba(7,27,58,0.7)_6.5rem,transparent_10.5rem)]" aria-hidden="true"></div>
-      <div class="pointer-events-none absolute -right-20 top-10 h-80 w-80 rounded-full bg-sky-500/20 blur-[100px]" aria-hidden="true"></div>
       <div class="site-container relative">
         <nav aria-label="Breadcrumb" class="mb-6 text-sm text-slate-300">
           <ol class="flex flex-wrap items-center gap-2"><li><a href="/" class="hover:text-white">Home</a></li><li aria-hidden="true">/</li><li aria-current="page" class="font-semibold text-white">Blog</li></ol>
@@ -36,7 +34,7 @@ const description = 'Articles on engineering simulation, process modelling, equi
             {featured.mainImage?.asset ? (
               <img src={urlFor(featured.mainImage).width(1000).height(600).fit('crop').auto('format').url()} alt={featured.mainImage.alt || ''} width="1000" height="600" decoding="async" class="h-full min-h-56 w-full object-cover" />
             ) : (
-              <div class="relative flex min-h-56 items-end overflow-hidden bg-gradient-to-br from-primary via-[#0B2D5B] to-secondary p-6 sm:p-8 lg:min-h-72">
+              <div class="relative flex min-h-56 items-end overflow-hidden bg-primary p-6 sm:p-8 lg:min-h-72">
                 <div class="cfd-grid absolute inset-0 opacity-10" aria-hidden="true"></div>
                 <div class="absolute -right-10 -top-10 h-56 w-56 rounded-full bg-accent/25 blur-[70px]" aria-hidden="true"></div>
                 {featured.icon && <Icon name={featured.icon} class="absolute right-6 top-6 h-24 w-24 text-white/25 transition duration-500 group-hover:scale-110 group-hover:text-accent/60 sm:h-32 sm:w-32" aria-hidden="true" />}
@@ -61,7 +59,7 @@ const description = 'Articles on engineering simulation, process modelling, equi
                       {post.mainImage?.asset ? (
                         <img src={urlFor(post.mainImage).width(800).height(450).fit('crop').auto('format').url()} alt={post.mainImage.alt || ''} width="800" height="450" loading="lazy" decoding="async" class="aspect-[16/8] w-full object-cover" />
                       ) : (
-                        <div class="relative flex aspect-[16/8] w-full items-end overflow-hidden bg-gradient-to-br from-primary via-[#0B2D5B] to-secondary p-4">
+                        <div class="relative flex aspect-[16/8] w-full items-end overflow-hidden bg-primary p-4">
                           <div class="cfd-grid absolute inset-0 opacity-10" aria-hidden="true"></div>
                           <div class="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-accent/25 blur-[50px]" aria-hidden="true"></div>
                           {post.icon && <Icon name={post.icon} class="absolute right-4 top-4 h-14 w-14 text-white/25 transition duration-500 group-hover:scale-110 group-hover:text-accent/60" aria-hidden="true" />}

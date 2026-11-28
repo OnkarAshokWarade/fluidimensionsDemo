@@ -15,7 +15,7 @@ const slides = [
   { key: 'bubble', title: 'Bubble column reactor', industry: 'Chemical process', interval: 8000, label: 'Animated 3D bubble column: bubbles rise from a ring sparger in a meandering plume while liquid circulates up the core and down the walls, coloured by speed.' },
 ] as const;
 ---
-<div class="sim-carousel mx-auto flex w-full max-w-[28rem] flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] shadow-2xl lg:-my-6 lg:ml-auto lg:mr-0" data-carousel role="region" aria-roledescription="carousel" aria-label="3D CFD simulations" tabindex="0">
+<div class="sim-carousel mx-auto flex w-full max-w-[28rem] flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-ink shadow-2xl ring-1 ring-white/5 lg:-my-6 lg:ml-auto lg:mr-0" data-carousel role="region" aria-roledescription="carousel" aria-label="3D CFD simulations" tabindex="0">
   <!-- Animation area: nothing is overlaid, so the 3D view is never covered -->
   <div class="relative aspect-square w-full">
     {slides.map((s, i) => (
@@ -28,7 +28,7 @@ const slides = [
   </div>
 
   <!-- Footer: simulation name on the left, controls on the right (carousel-overlay-controls layout) -->
-  <div class="carousel-overlay-controls flex items-center justify-between gap-3 border-t border-white/10 bg-primary/60 px-4 py-3 backdrop-blur sm:px-5">
+  <div class="carousel-overlay-controls flex items-center justify-between gap-3 border-t border-white/10 bg-white/[0.04] px-4 py-3 backdrop-blur sm:px-5">
     <div class="min-w-0" aria-live="polite">
       {slides.map((s, i) => (
         <p data-caption={i} hidden={i !== 0} class="min-w-0">

@@ -88,7 +88,7 @@
     };
     for (let p = 0; p < N; p++) { spawn(p, true); const x0 = pos[p * 3], y0 = pos[p * 3 + 1]; if (x0 * x0 + y0 * y0 < R * R * 1.1) spawn(p, false); }
 
-    const bg = [7 / 255, 27 / 255, 58 / 255];
+    const bg = [17 / 255, 18 / 255, 20 / 255];
     const step = (dt: number, t: number) => {
       const o = [0, 0];
       for (let p = 0; p < N; p++) {

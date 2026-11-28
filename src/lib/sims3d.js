@@ -16,7 +16,8 @@ const ramp = (stops) => (v) => {
   return stops[stops.length - 1][1].map((n) => n / 255);
 };
 const velColor = ramp(VEL), heatColor = ramp(HEAT);
-const BG = [7 / 255, 27 / 255, 58 / 255];
+// Carousel panel colour (soft black #111214, same as the header): flow trails fade into it.
+const BG = [17 / 255, 18 / 255, 20 / 255];
 const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 const ghost = (T, color, opacity) => new T.MeshBasicMaterial({ color, transparent: true, opacity, side: T.DoubleSide, depthWrite: false });

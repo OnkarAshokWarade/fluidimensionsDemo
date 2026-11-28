@@ -1,45 +1,30 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { hero, capabilitiesSection } from '../../data/home';
-import { industryPages } from '../../data/site';
+import { hero } from '../../data/home';
 import { CONTACT_BUSINESS } from '../../data/site';
 import TerrainViz from './TerrainViz.astro';
 import HeroCapabilities from './HeroCapabilities.astro';
-const stats = [
-  [String(capabilitiesSection.cards.length), 'capability areas'],
-  [String(industryPages.length), 'industries served'],
-  ['1', 'integrated approach'],
-];
 ---
-<section id="home" aria-labelledby="hero-heading" class="relative isolate overflow-hidden bg-primary lg:h-[min(100svh,920px)] lg:min-h-[740px] xl:min-h-[640px]">
+<section id="home" aria-labelledby="hero-heading" class="relative isolate overflow-hidden bg-ink lg:h-[min(100svh,920px)] lg:min-h-[700px]">
   <TerrainViz />
-  <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-primary via-primary/65 to-primary/10 lg:bg-gradient-to-r lg:from-primary lg:via-primary/90 lg:via-30% lg:to-transparent lg:to-60%" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink via-ink/65 to-ink/10 lg:bg-gradient-to-r lg:from-ink lg:via-ink/85 lg:via-25% lg:to-transparent lg:to-55%" aria-hidden="true"></div>
 
-  <div class="site-container relative z-10 flex flex-col pb-8 pt-32 sm:pt-36 lg:h-full lg:justify-center lg:pb-10 lg:pt-28">
+  <!-- Hero text top-left with a compact capability grid under it; the right side stays clear for the animation -->
+  <div class="site-container relative z-10 pb-12 pt-32 sm:pt-36 lg:pt-32">
     <div class="max-w-xl">
       <p class="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-sky-300">{hero.eyebrow}</p>
-      <h1 id="hero-heading" class="text-balance font-heading text-[clamp(1.5rem,2.5vw,2.25rem)] font-bold leading-[1.1] text-white">
+      <h1 id="hero-heading" class="text-balance font-heading text-[clamp(1.6rem,2.7vw,2.4rem)] font-bold leading-[1.1] text-white">
         {hero.h1.split('. ')[0]}. <span class="text-accent">{hero.h1.split('. ').slice(1).join('. ')}</span>
       </h1>
-      <p class="mt-5 max-w-lg font-body text-base leading-7 text-slate-300">{hero.body}</p>
       <div class="mt-7 flex flex-col gap-3 min-[480px]:flex-row">
         <a href={CONTACT_BUSINESS} class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent px-7 font-heading text-sm font-semibold text-white shadow-lg transition hover:bg-accent-dark">
           Discuss an Engineering Challenge <Icon name="ion:arrow-forward" class="h-4 w-4" aria-hidden="true" />
         </a>
-        <a href="/#capabilities" class="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/30 bg-primary/40 px-7 font-heading text-sm font-semibold text-white transition hover:bg-white/10">Explore Our Capabilities</a>
+        <a href="/#capabilities" class="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/30 bg-ink/40 px-7 font-heading text-sm font-semibold text-white transition hover:bg-white/10">Explore Our Capabilities</a>
       </div>
     </div>
-
-    <div class="mt-10 flex flex-col gap-5 lg:mt-12 xl:flex-row xl:items-end xl:justify-between">
-      <div class="w-full max-w-[40rem]"><HeroCapabilities /></div>
-      <ul class="grid w-full max-w-md grid-cols-3 gap-3 xl:w-[28.5rem] xl:max-w-none xl:shrink-0" aria-label="At a glance" data-stats>
-        {stats.map(([value, label]) => (
-          <li class="rounded-xl border border-white/15 bg-primary/70 px-4 py-3.5 backdrop-blur-md">
-            <span class="block font-heading text-3xl font-bold leading-none text-white tabular-nums">{value}</span>
-            <span class="mt-1.5 block font-body text-xs leading-snug text-slate-300">{label}</span>
-          </li>
-        ))}
-      </ul>
+    <div class="mt-10 w-full max-w-[40rem] lg:mt-10">
+      <HeroCapabilities />
     </div>
   </div>
 </section>

@@ -36,7 +36,7 @@
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       const scene = new Scene();
-      scene.fog = new Fog(0x071B3A, 9, 24);
+      scene.fog = new Fog(0x111214, 9, 24);
       const camera = new PerspectiveCamera(36, 1, 0.1, 60);
       scene.add(new AmbientLight(0x8fb4ff, 0.75));
       const sun = new DirectionalLight(0xffffff, 1.1); sun.position.set(-4, 8, 5); scene.add(sun);

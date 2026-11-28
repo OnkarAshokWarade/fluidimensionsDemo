@@ -6,7 +6,8 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #071B3A;
+  --color-primary: #4B4E53;  /* Graphite grey: banners, footer, dark cards (was navy #071B3A) */
+  --color-ink: #111214;      /* Soft black: home hero and header */
   --color-secondary: #0F4C81;
   --color-accent: #FF6B00;
   --color-accent-dark: #E05E00;
@@ -106,17 +107,23 @@ input, select, textarea { max-width: 100%; }
 /* ---------- Header: floating glass pill, sticky (fixed) at the top with a "lamp" on the selected page ---------- */
 .site-header { position: fixed; inset-inline: 0; top: 0; z-index: 50; padding: 0; pointer-events: none; }
 .site-pill {
-  pointer-events: auto; width: 100%; padding: calc(.55rem + env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px), calc((100% - 80rem) / 2 + 1rem)) .55rem max(1rem, env(safe-area-inset-left, 0px), calc((100% - 80rem) / 2 + 1rem));
+  pointer-events: auto; width: 100%; /* Wider than the page content (90rem), so the logo sits further left and the menu has room. */
+  padding: calc(.55rem + env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px), calc((100% - 90rem) / 2 + 1rem)) .55rem max(1rem, env(safe-area-inset-left, 0px), calc((100% - 90rem) / 2 + 1rem));
   border: 0; border-radius: 0;
-  background: #071B3A;
-  box-shadow: 0 6px 20px rgb(7 27 58 / .12); transition: background-color .3s, box-shadow .3s;
+  background: var(--color-ink);  /* Header uses the same soft black as the home hero */
+  box-shadow: 0 6px 20px rgb(17 18 20 / .12); transition: background-color .3s, box-shadow .3s;
   
 }
 .site-header .brand-name, .site-header .menu-btn { color: #fff; }
+/* Space between the logo block and the menu (Home, About Us ...). */
+@media (min-width: 80rem) { .site-header .site-brand { margin-right: 2.5rem; } }
+@media (min-width: 90rem) { .site-header .site-brand { margin-right: 4.5rem; } }
 .site-header .nav-link {
-  position: relative; border-radius: 9999px; padding: .55rem .8rem; color: rgb(255 255 255 / .78);
+  position: relative; border-radius: 9999px; padding: .55rem .68rem; color: rgb(255 255 255 / .78);
   transition: color .25s, background-color .25s;
 }
+/* Narrow desktops (1280-1439px): tighter link padding so the logo, menu and Contact fit with room to spare. */
+@media (max-width: 1439.98px) { .site-header .nav-link { padding-inline: .5rem; } }
 .site-header .nav-link:hover { color: #fff; background: rgb(255 255 255 / .06); }
 .site-header .nav-link[aria-current='page'] {
   color: #fff; text-shadow: 0 0 12px rgb(255 160 70 / .55);

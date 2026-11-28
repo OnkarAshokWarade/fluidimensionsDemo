@@ -26,24 +26,24 @@ const socials = [
             <span class="mt-1 block text-[9px] font-bold uppercase tracking-widest text-accent">Understand. Optimise. Innovate.</span>
           </div>
         </a>
-        <p class="max-w-sm text-sm leading-6 text-slate-400">Integrated engineering consulting and technology-driven solutions to help industries understand complex processes, improve equipment performance and solve challenging engineering problems.</p>
-        <ul class="mt-5 space-y-2.5 text-sm text-slate-300" aria-label="Contact details">
-          <li><a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer" class="group flex gap-3 transition hover:text-white"><Icon name="ion:location-outline" class="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" /><address class="not-italic leading-6">{CONTACT.address.lines.map((line) => <span class="block">{line}</span>)}</address></a></li>
-          <li><a href={CONTACT.phoneHref} class="inline-flex min-h-11 items-center gap-3 transition hover:text-white lg:min-h-0"><Icon name="ion:call-outline" class="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{CONTACT.phone}</a></li>
-          <li><a href={`mailto:${CONTACT.email}`} class="inline-flex min-h-11 items-center gap-3 break-all transition hover:text-white lg:min-h-0"><Icon name="ion:mail-outline" class="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{CONTACT.email}</a></li>
+        <p class="max-w-sm text-sm leading-6 text-white">Integrated engineering consulting and technology-driven solutions to help industries understand complex processes, improve equipment performance and solve challenging engineering problems.</p>
+        <ul class="mt-5 space-y-2.5 text-sm text-white" aria-label="Contact details">
+          <li><a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer" class="group flex gap-3 transition hover:text-accent"><Icon name="ion:location-outline" class="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" /><address class="not-italic leading-6">{CONTACT.address.lines.map((line) => <span class="block">{line}</span>)}</address></a></li>
+          <li><a href={CONTACT.phoneHref} class="inline-flex min-h-11 items-center gap-3 transition hover:text-accent lg:min-h-0"><Icon name="ion:call-outline" class="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{CONTACT.phone}</a></li>
+          <li><a href={`mailto:${CONTACT.email}`} class="inline-flex min-h-11 items-center gap-3 break-all transition hover:text-accent lg:min-h-0"><Icon name="ion:mail-outline" class="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{CONTACT.email}</a></li>
         </ul>
       </div>
       {columns.map((column) => (
         <div class={column.title === 'Industries' ? 'col-span-2 lg:col-span-1' : ''}>
           <h2 class="mb-2 font-heading text-xs font-bold uppercase tracking-widest text-accent lg:mb-3">{column.title}</h2>
-          <ul class:list={['font-body text-sm text-slate-400 lg:text-[0.8125rem]', column.title === 'Industries' && 'grid grid-cols-2 gap-x-5 lg:block']}>
-            {column.links.map(([label, to]) => <li><a href={to} class="inline-flex min-h-11 items-center transition hover:text-white lg:min-h-0 lg:py-1">{label}</a></li>)}
+          <ul class:list={['font-body text-sm text-white lg:text-[0.8125rem]', column.title === 'Industries' && 'grid grid-cols-2 gap-x-5 lg:block']}>
+            {column.links.map(([label, to]) => <li><a href={to} class="inline-flex min-h-11 items-center transition hover:text-accent lg:min-h-0 lg:py-1">{label}</a></li>)}
           </ul>
         </div>
       ))}
     </div>
     <div class="flex flex-col items-center gap-4 border-t border-white/5 pt-5 text-center sm:flex-row sm:justify-start sm:gap-8 sm:text-left">
-      <div class="flex flex-col items-center gap-2 text-xs leading-5 text-slate-500 sm:flex-row sm:gap-5"><span>© {new Date().getFullYear()} FluiDimensions. All rights reserved.</span><a href="/privacy-policy/" class="inline-flex min-h-11 items-center lg:min-h-0 transition hover:text-white lg:min-h-0 lg:py-1">Privacy Policy</a></div>
+      <div class="flex flex-col items-center gap-2 text-xs leading-5 text-white sm:flex-row sm:gap-5"><span>© {new Date().getFullYear()} FluiDimensions. All rights reserved.</span><a href="/privacy-policy/" class="inline-flex min-h-11 items-center lg:min-h-0 transition hover:text-accent lg:min-h-0 lg:py-1">Privacy Policy</a></div>
       <div class="flex gap-3 sm:order-first">
         {socials.map((social) => (
           <a href={social.href} target="_blank" rel="noreferrer" aria-label={`FluiDimensions on ${social.label}`} class="transition hover:-translate-y-0.5">
