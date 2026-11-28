@@ -19,6 +19,37 @@
   --color-border: #E5E7EB;
   --color-card: #FFFFFF;
   
+  /* One neutral box style for the whole site: the light tints, borders and dark text of these hues are
+     graphite greys, so boxes are no longer colour-coded. Icon colours (the 400-700 shades) are unchanged. */
+  --color-sky-50: #F5F5F6;
+  --color-sky-100: #EDEEEF;
+  --color-sky-200: #DCDEE1;
+  --color-sky-900: #2E3135;
+  --color-emerald-50: #F5F5F6;
+  --color-emerald-100: #EDEEEF;
+  --color-emerald-200: #DCDEE1;
+  --color-emerald-900: #2E3135;
+  --color-amber-50: #F5F5F6;
+  --color-amber-100: #EDEEEF;
+  --color-amber-200: #DCDEE1;
+  --color-amber-900: #2E3135;
+  --color-violet-50: #F5F5F6;
+  --color-violet-100: #EDEEEF;
+  --color-violet-200: #DCDEE1;
+  --color-violet-900: #2E3135;
+  --color-rose-50: #F5F5F6;
+  --color-rose-100: #EDEEEF;
+  --color-rose-200: #DCDEE1;
+  --color-rose-900: #2E3135;
+  --color-cyan-50: #F5F5F6;
+  --color-cyan-100: #EDEEEF;
+  --color-cyan-200: #DCDEE1;
+  --color-cyan-900: #2E3135;
+  --color-orange-50: #F5F5F6;
+  --color-orange-100: #EDEEEF;
+  --color-orange-200: #DCDEE1;
+  --color-orange-900: #2E3135;
+
   --font-heading: 'Poppins', 'Inter Variable', sans-serif;
   --font-body: 'Inter Variable', 'Inter', sans-serif;
 }
@@ -144,6 +175,10 @@ input, select, textarea { max-width: 100%; }
 }
 .nav-link:hover .lamp { opacity: .35; }
 .nav-link[aria-current='page'] .lamp, .nav-link.is-lit .lamp { opacity: 1; }
+
+/* Box accent edges (top and left bars) in graphite instead of the icon colour. */
+:is(.border-t-sky-500, .border-t-emerald-500, .border-t-amber-500, .border-t-violet-500, .border-t-rose-500, .border-t-cyan-500, .border-t-orange-500) { border-top-color: var(--color-primary); }
+:is(.border-l-sky-500, .border-l-emerald-500, .border-l-amber-500, .border-l-violet-500, .border-l-rose-500, .border-l-cyan-500, .border-l-orange-500) { border-left-color: var(--color-primary); }
 
 /* ---------- Scroll reveal (no-op without JS or with reduced motion) ---------- */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .5s ease, transform .5s ease; transition-delay: var(--reveal-delay, 0s); }

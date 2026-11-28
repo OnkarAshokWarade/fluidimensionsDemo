@@ -49,7 +49,7 @@ const body = 'font-body text-base leading-relaxed text-slate-700';
           <div class="mt-8 grid gap-6 md:grid-cols-2">
             {(id === 'ml' ? MLCAP : SWCAP).map((m, i) => (
               <article class={`flex flex-col overflow-hidden rounded-2xl border border-slate-300 border-t-4 bg-white shadow-sm ${tone(i).bar}`}>
-                <header class={`flex items-center gap-3 border-b px-6 py-4 ${tone(i).head} ${tone(i).border}`}><span class={`h-9 w-1.5 shrink-0 rounded-full ${tone(i).num}`} aria-hidden="true"></span><h3 class="font-heading text-lg font-bold text-primary">{m[0]}</h3></header>
+                <header class={`flex items-center gap-3 border-b px-6 py-4 ${tone(i).head} ${tone(i).border}`}><span class="h-9 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span><h3 class="font-heading text-lg font-bold text-primary">{m[0]}</h3></header>
                 <div class="flex flex-1 flex-col gap-4 p-6"><p class="font-body text-sm leading-relaxed text-slate-700">{m[1]}</p>
                   <ul class="space-y-2 rounded-xl bg-slate-50 p-4 font-body text-sm text-slate-700">{(m[2] as string[]).map((b) => <li class="flex gap-2"><Icon name="ion:checkmark-circle" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />{b}</li>)}</ul>
                 </div>
@@ -142,7 +142,7 @@ const body = 'font-body text-base leading-relaxed text-slate-700';
           {industry.areas.map((a, i) => (
             <article id={`item-${i}`} class="scroll-mt-28 overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-sm">
               <header class={`flex items-center gap-4 border-b px-6 py-5 ${tone(i).head} ${tone(i).border}`}>
-                <span class={`h-9 w-1.5 shrink-0 rounded-full ${tone(i).num}`} aria-hidden="true"></span>
+                <span class="h-9 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
                 <h3 class="font-heading text-xl font-bold text-primary">{a.t}</h3>
               </header>
               <div class="space-y-5 p-6 sm:p-8">
