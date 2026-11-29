@@ -4,14 +4,16 @@ import TerrainViz from './TerrainViz.astro';
 import HeroCapabilities from './HeroCapabilities.astro';
 import SimCarousel from '../SimCarousel.astro';
 ---
-<section id="home" aria-labelledby="hero-heading" class="relative isolate overflow-hidden bg-ink lg:min-h-[min(100svh,920px)]">
+<section id="home" aria-labelledby="hero-heading" class="relative isolate overflow-hidden bg-ink lg:h-[100svh] lg:min-h-[36rem]">
   <TerrainViz />
   <!-- Shade the right half (text and reactor) so the 3D field shows on the left. -->
   <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink via-ink/65 to-ink/10 lg:bg-gradient-to-l lg:from-ink lg:via-ink/85 lg:via-25% lg:to-transparent lg:to-55%" aria-hidden="true"></div>
 
+  <!-- On laptops and monitors the hero is exactly one window tall; the 3D box shrinks on short windows so
+       everything fits without cutting off. -->
   <!-- Left: the 3D field with the capability ribbon at the bottom. Right: headline and the 3D simulation carousel.
        On phones the headline comes first. -->
-  <div class="site-container relative z-10 grid gap-10 pb-12 pt-32 sm:pt-36 lg:min-h-[min(100svh,920px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 lg:pb-14 lg:pt-28">
+  <div class="site-container relative z-10 grid gap-10 pb-12 pt-32 sm:pt-36 lg:h-full lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 lg:pb-10 lg:pt-24">
     <div class="min-w-0 lg:order-2 lg:justify-self-end">
       <div class="max-w-xl">
         <p class="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-sky-300">{hero.eyebrow}</p>
@@ -19,8 +21,8 @@ import SimCarousel from '../SimCarousel.astro';
           {hero.h1.split('. ')[0]}. <span class="text-accent">{hero.h1.split('. ').slice(1).join('. ')}</span>
         </h1>
       </div>
-      <div class="mt-8 w-full max-w-[32rem]">
-        <SimCarousel class="w-full !bg-transparent !shadow-none [&_.carousel-overlay-controls]:!bg-ink/70 [&_[data-indicators]]:!hidden" interval={5000} stage="h-[22rem]" />
+      <div class="mt-6 w-full max-w-[32rem]">
+        <SimCarousel class="w-full !bg-transparent !shadow-none [&_.carousel-overlay-controls]:!bg-ink/70 [&_[data-indicators]]:!hidden" interval={5000} stage="h-[22rem] lg:h-[clamp(12rem,calc(100svh-24rem),22rem)]" />
       </div>
     </div>
     <div class="hero-caps w-full max-w-[36rem] self-end lg:order-1 lg:justify-self-start">
