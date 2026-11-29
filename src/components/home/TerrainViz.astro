@@ -49,16 +49,15 @@
         let k = 0;
         for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
           const x = (i - n / 2) * sp, z = (j - n / 2) * sp, r = Math.hypot(x, z);
-          const pulse = Math.max(0, Math.sin(r * 1.6 - t * 2.2)) ** 6 * 1.4;
-          const h = Math.max(0.06, 0.25 + (Math.sin(x * 0.9 + t * 0.8) + Math.cos(z * 0.8 - t * 0.6) + Math.sin((x + z) * 0.5 - t)) * 0.28 + Math.exp(-r * r * 0.12) * 1.5 + pulse * 0.35);
+          const pulse = Math.max(0, Math.sin(x * 0.9 - t * 2.2)) ** 6 * 1.4;
+          const h = Math.max(0.06, 0.25 + (Math.sin(x * 0.9 - t * 0.8) + Math.cos(z * 0.8 + x * 0.3 - t * 0.6) + Math.sin(x * 0.5 + z * 0.2 - t)) * 0.28 + Math.exp(-r * r * 0.12) * 1.5 + pulse * 0.35);
           d.position.set(x, 0, z); d.scale.set(sp * 0.78, h, sp * 0.78); d.updateMatrix(); mesh.setMatrixAt(k, d.matrix);
           const q = Math.min(h / 2.2, 1);
           if (q < 0.5) col.copy(c0).lerp(c1, q * 2); else col.copy(c1).lerp(c2, (q - 0.5) * 2);
           mesh.setColorAt(k, col); k++;
         }
         mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor!.needsUpdate = true;
-        const a = t * 0.12;
-        camera.position.set(Math.sin(a) * 10, 6.5, Math.cos(a) * 10);
+        camera.position.set(0, 6.5, 10);
         camera.lookAt(0, 0.4, 0);
         renderer.render(scene, camera);
       };
@@ -67,8 +66,8 @@
         const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
         renderer.setSize(w, h, false);
         camera.aspect = w / h; camera.updateProjectionMatrix();
-        // Desktop: shift the scene right so the headline sits over calm background, not over the tallest towers.
-        if (w >= 1024) camera.setViewOffset(w, h, -w * 0.16, 0, w, h); else camera.clearViewOffset();
+        // Desktop: shift the scene left so the headline on the right sits over calm background.
+        if (w >= 1024) camera.setViewOffset(w, h, w * 0.16, 0, w, h); else camera.clearViewOffset();
         draw();
       };
       new ResizeObserver(resize).observe(stage);
