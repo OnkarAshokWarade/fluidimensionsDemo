@@ -2,29 +2,22 @@
 // Illustrative 3D field of data towers (decorative, not project data). Fills its positioned parent. Not interactive.
 ---
 <div class="pointer-events-none absolute inset-0" data-terrain aria-hidden="true">
-  <canvas class="pointer-events-none block h-full w-full"></canvas>
+  <canvas class="terrain-canvas pointer-events-none block h-full w-full"></canvas>
 </div>
 
+<style>
+  .terrain-canvas { opacity: 0; transition: opacity .6s ease; }
+  .terrain-canvas.is-drawn { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .terrain-canvas { transition: none; } }
+</style>
+
 <script>
-  import type { WebGLRenderer } from 'three';
+  // Static import: three.js is fetched together with this script (no extra loading step), and the hero is
+  // always on screen, so the scene starts straight away. The canvas fades in after its first frame, and the
+  // page is told (fd:terrain-ready) so other hero animations can start without competing for that first frame.
+  import { WebGLRenderer, Scene, PerspectiveCamera, InstancedMesh, BoxGeometry, MeshStandardMaterial, AmbientLight, DirectionalLight, Fog, Object3D, Color, DynamicDrawUsage } from 'three';
 
-  // Start downloading three.js right away so the animation can appear without delay.
-  const threeReady = import('three');
-  // Load three.js only when the animation is about to be seen, and after the page has painted.
-  const whenNear = (el: Element, cb: () => void) => {
-    let done = false;
-    const go = () => { if (done) return; done = true; cb(); };
-    if (!('IntersectionObserver' in window)) return go();
-    const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '400px' });
-    io.observe(el);
-  };
-
-  const lazyRoot = document.querySelector<HTMLElement>('[data-terrain]');
-  if (lazyRoot) whenNear(lazyRoot, async () => {
-    const { WebGLRenderer, Scene, PerspectiveCamera, InstancedMesh, BoxGeometry, MeshStandardMaterial, AmbientLight, DirectionalLight, Fog, Object3D, Color, DynamicDrawUsage } = await threeReady;
-  
-    
-  
+  {
     const root = document.querySelector<HTMLElement>('[data-terrain]');
     if (root) {
       let renderer: WebGLRenderer | null = null;
@@ -81,6 +74,10 @@
       new ResizeObserver(resize).observe(stage);
       new IntersectionObserver((e) => { visible = e[0].isIntersecting; last = performance.now(); }).observe(stage);
       resize();
+      const canvas = stage.querySelector('canvas')!;
+      canvas.classList.add('is-drawn');
+      (window as any).__fdTerrainReady = true;
+      window.dispatchEvent(new Event('fd:terrain-ready'));
       const loop = (now: number) => {
         const dt = Math.min((now - last) / 1000, 0.05); last = now;
         if (visible && !document.hidden) { if (!reduce) t += dt; draw(); }
@@ -89,5 +86,5 @@
       requestAnimationFrame((now) => { last = now; requestAnimationFrame(loop); });
     }
   
-  });
+  }
 </script>

@@ -298,7 +298,11 @@ export function mountSim3D(stage, T, kind) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.fov = camera.aspect < 0.9 ? 42 : 36; camera.updateProjectionMatrix();
     const tanH = Math.tan((camera.fov * Math.PI) / 360);
-    dist = Math.max(sim.halfH / tanH, sim.halfW / (tanH * camera.aspect)) * 1.08;
+    // Fit the whole model at any box shape: keep its bounding sphere inside the narrower field of view, so long
+    // shapes (separator, kiln) are not cropped in wide boxes even as the camera sways.
+    const radius = Math.hypot(sim.halfW, sim.halfH);
+    const half = Math.min(Math.atan(tanH), Math.atan(tanH * camera.aspect));
+    dist = Math.max(sim.halfH / tanH, sim.halfW / (tanH * camera.aspect), (radius / Math.sin(half)) * 0.9);
     draw();
   };
   new ResizeObserver(resize).observe(stage);

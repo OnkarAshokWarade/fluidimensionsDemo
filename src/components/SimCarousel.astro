@@ -7,6 +7,11 @@ import ReactorViz from './ReactorViz.astro';
 import CycloneViz from './CycloneViz.astro';
 import Sim3D from './Sim3D.astro';
 
+// Size and placement come from the page: About keeps the default, the home hero passes a smaller width.
+// `interval` (ms) overrides the time each slide stays on screen; `stage` sets the animation area's shape (square by default).
+interface Props { class?: string; interval?: number; stage?: string }
+const { class: size = 'max-w-[28rem] lg:-my-6 lg:ml-auto lg:mr-0', interval, stage = 'aspect-square' } = Astro.props;
+
 const slides = [
   { key: 'reactor', title: 'Stirred tank reactor', industry: 'Chemical & Pharma', interval: 10000 },
   { key: 'cyclone', title: 'Cyclone separator', industry: 'Cement', interval: 8000 },
@@ -15,11 +20,11 @@ const slides = [
   { key: 'bubble', title: 'Bubble column reactor', industry: 'Chemical process', interval: 8000, label: 'Animated 3D bubble column: bubbles rise from a ring sparger in a meandering plume while liquid circulates up the core and down the walls, coloured by speed.' },
 ] as const;
 ---
-<div class="sim-carousel mx-auto flex w-full max-w-[28rem] flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-ink shadow-2xl ring-1 ring-white/5 lg:-my-6 lg:ml-auto lg:mr-0" data-carousel role="region" aria-roledescription="carousel" aria-label="3D CFD simulations" tabindex="0">
+<div class:list={['sim-carousel flex w-full flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-ink shadow-2xl ring-1 ring-white/5', size]} data-carousel role="region" aria-roledescription="carousel" aria-label="3D CFD simulations" tabindex="0">
   <!-- Animation area: nothing is overlaid, so the 3D view is never covered -->
-  <div class="relative aspect-square w-full">
+  <div class:list={['relative w-full', stage]}>
     {slides.map((s, i) => (
-      <div class="sim-slide absolute inset-0" data-slide={i} data-interval={s.interval} data-active={i === 0 ? '' : undefined} hidden={i !== 0} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}: ${s.title}`}>
+      <div class="sim-slide absolute inset-0" data-slide={i} data-interval={interval ?? s.interval} data-active={i === 0 ? '' : undefined} hidden={i !== 0} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}: ${s.title}`}>
         {s.key === 'reactor' && <ReactorViz fill />}
         {s.key === 'cyclone' && <CycloneViz fill />}
         {(s.key === 'separator' || s.key === 'kiln' || s.key === 'bubble') && <Sim3D kind={s.key} label={s.label} />}
@@ -33,7 +38,7 @@ const slides = [
       {slides.map((s, i) => (
         <p data-caption={i} hidden={i !== 0} class="min-w-0">
           <span class="block font-heading text-[0.62rem] font-semibold uppercase tracking-widest text-sky-300">{s.industry}</span>
-          <span class="block truncate font-heading text-sm font-bold text-white sm:text-base">{s.title}</span>
+          <span class="block font-heading text-sm font-bold leading-snug text-white sm:text-base">{s.title}</span>
         </p>
       ))}
     </div>

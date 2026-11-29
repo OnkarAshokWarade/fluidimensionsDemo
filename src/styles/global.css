@@ -1,8 +1,16 @@
-@import "@fontsource-variable/inter/wght.css";
-@import "@fontsource/poppins/latin-600.css";
-@import "@fontsource/poppins/latin-700.css";
-@import "@fontsource/poppins/latin-800.css";
-@import "@fontsource/poppins/latin-900.css";
+/* Fonts (self-hosted): Fraunces for headings, Manrope for body text and small labels. */
+@import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource-variable/manrope/wght.css";
+
+/* A plain "&" in headings: this face covers only the ampersand (U+0026) and uses Manrope, so headings keep Fraunces
+   for every other character but show a simple & instead of the decorative serif one. */
+@font-face {
+  font-family: 'Simple Ampersand';
+  src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0026;
+}
 @import "tailwindcss";
 
 @theme {
@@ -50,8 +58,8 @@
   --color-orange-200: #DCDEE1;
   --color-orange-900: #2E3135;
 
-  --font-heading: 'Poppins', 'Inter Variable', sans-serif;
-  --font-body: 'Inter Variable', 'Inter', sans-serif;
+  --font-heading: 'Simple Ampersand', 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
 }
 
 /* Base resets & styles */
@@ -179,6 +187,12 @@ input, select, textarea { max-width: 100%; }
 /* Box accent edges (top and left bars) in graphite instead of the icon colour. */
 :is(.border-t-sky-500, .border-t-emerald-500, .border-t-amber-500, .border-t-violet-500, .border-t-rose-500, .border-t-cyan-500, .border-t-orange-500) { border-top-color: var(--color-primary); }
 :is(.border-l-sky-500, .border-l-emerald-500, .border-l-amber-500, .border-l-violet-500, .border-l-rose-500, .border-l-cyan-500, .border-l-orange-500) { border-left-color: var(--color-primary); }
+
+/* Small uppercase labels read better in the sans-serif than in the heading serif. */
+.font-heading.uppercase { font-family: var(--font-body); }
+
+/* Home hero: the capability honeycomb sits straight on the tower animation; a soft shadow keeps its text readable. */
+.hero-caps :is(h2, p, a) { text-shadow: 0 1px 2px rgb(0 0 0 / .85), 0 0 14px rgb(0 0 0 / .6); }
 
 /* ---------- Scroll reveal (no-op without JS or with reduced motion) ---------- */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .5s ease, transform .5s ease; transition-delay: var(--reveal-delay, 0s); }

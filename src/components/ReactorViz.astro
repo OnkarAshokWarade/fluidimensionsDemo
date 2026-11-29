@@ -25,8 +25,16 @@ const { fill = false } = Astro.props;
     io.observe(el);
   };
 
+  // On the home hero the tower background draws first; then this scene starts (at most 1.5 s later).
+  const afterHeroBackground = () => new Promise<void>((res) => {
+    if (!document.querySelector('[data-terrain]') || (window as any).__fdTerrainReady) return res();
+    window.addEventListener('fd:terrain-ready', () => res(), { once: true });
+    window.setTimeout(res, 1500);
+  });
+
   const lazyRoot = document.querySelector<HTMLElement>('[data-reactor-viz]');
   if (lazyRoot) whenNear(lazyRoot, async () => {
+    await afterHeroBackground();
     const { WebGLRenderer, Scene, PerspectiveCamera, Mesh, MeshBasicMaterial, CylinderGeometry, CircleGeometry, BoxGeometry, Group, Line, LineSegments, LineBasicMaterial, BufferGeometry, BufferAttribute, DynamicDrawUsage, Vector3, DoubleSide, GridHelper } = await threeReady;
   
     
