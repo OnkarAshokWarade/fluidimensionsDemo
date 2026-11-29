@@ -34,6 +34,8 @@ export const redirects = [
   ...Object.entries(services).map(([slug, to]) => ({ from: `/services/${slug}`, to })),
   { from: '/industries', to: '/#industries' },
   ...Object.entries(industries).map(([slug, to]) => ({ from: `/industries/${slug}`, to })),
+  // About page moved from /about-us/ to /about/
+  { from: '/about-us', to: '/about/' },
   // Blueprint examples
   { from: '/cement', to: '/industries/cement/' },
   { from: '/pharmaceuticals', to: '/industries/pharmaceuticals/' },

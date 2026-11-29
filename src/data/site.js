@@ -173,7 +173,7 @@ export const industryPages = [
 ];
 
 export const aboutPage = {
-  path: '/about-us/',
+  path: '/about/',
   label: 'About Us',
   h1: 'About FluiDimensions',
   title: `About Us: Engineering Expertise & Approach${suffix}`,
