@@ -1,86 +1,19 @@
 ---
-// Hero "honeycomb": the six capabilities as hexagon tiles in a compact cluster. The highlight moves from tile to
-// tile; the active one lights orange and its name, summary and link show beside the cluster. Hovering or
-// focusing a tile picks it and pauses. Each tile links to its page. Without JS (or with reduced motion) the first
-// capability stays shown.
+// Hero: the six capabilities as small tiles, all visible at once, each linking to its page.
 import { Icon } from 'astro-icon/components';
 import { capabilitiesSection } from '../../data/home';
 const items = capabilitiesSection.cards;
 ---
-<nav aria-label="Our capabilities" class="cap-hive-wrap" data-cap-hive>
-  <p class="font-heading text-[0.7rem] font-bold uppercase tracking-[0.18em] text-white">Our capabilities</p>
-  <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-5">
-    <div class="cap-hive" role="list">
-      {items.map((item, i) => (
-        <a href={item.to} role="listitem" class:list={['cap-hex', i === 0 && 'is-on']} data-cap-hex={i} aria-label={item.title}>
-          <span class="cap-hex-in"><Icon name={item.icon} class="h-6 w-6" aria-hidden="true" /></span>
+<nav aria-label="Our capabilities" class="relative z-10">
+  <p class="mb-3 font-heading text-[0.7rem] font-bold uppercase tracking-[0.18em] text-white">Our six capabilities</p>
+  <ul class="grid grid-cols-2 gap-2.5 min-[560px]:grid-cols-3">
+    {items.map((item) => (
+      <li>
+        <a href={item.to} class="group flex h-full min-h-14 items-center gap-2.5 rounded-lg border border-white/15 bg-ink/70 px-3 py-2.5 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-accent/70 hover:bg-ink/90">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-accent/15 text-accent transition group-hover:bg-accent group-hover:text-white"><Icon name={item.icon} class="h-4 w-4" aria-hidden="true" /></span>
+          <span class="font-body text-xs font-medium leading-snug text-slate-200 group-hover:text-white">{item.title}</span>
         </a>
-      ))}
-    </div>
-    <div class="min-w-0 flex-1 basis-52" aria-live="polite">
-      {items.map((item, i) => (
-        <div class="cap-hex-info" data-cap-hex-info={i} hidden={i !== 0}>
-          <h2 class="font-heading text-xl font-bold leading-snug text-white">{item.title}</h2>
-          <p class="mt-1.5 line-clamp-3 font-body text-sm leading-relaxed text-slate-300">{item.desc}</p>
-          <a href={item.to} class="mt-2.5 inline-flex items-center gap-1.5 font-body text-sm font-bold text-accent transition hover:text-white">Explore <Icon name="ion:arrow-forward" class="h-4 w-4" aria-hidden="true" /><span class="sr-only">{item.title}</span></a>
-        </div>
-      ))}
-    </div>
-  </div>
+      </li>
+    ))}
+  </ul>
 </nav>
-
-<style>
-  /* Two rows of three hexagons; the second row is shifted half a tile to interlock. */
-  .cap-hive { display: grid; grid-template-columns: repeat(3, 4.4rem); column-gap: .3rem; padding-right: 2.35rem; flex: none; }
-  .cap-hex {
-    width: 4.4rem; height: 4.9rem; display: grid; place-items: center; padding: 0;
-    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-    background: rgb(255 255 255 / .14); transition: background-color .4s, transform .4s;
-  }
-  .cap-hex:nth-child(n + 4) { transform: translateX(calc(50% + .15rem)); margin-top: -1.05rem; }
-  .cap-hex-in {
-    width: calc(100% - 3px); height: calc(100% - 3px); display: grid; place-items: center; color: #7dd3fc;
-    clip-path: inherit; background: #1b1e22; transition: background-color .4s, color .4s;
-  }
-  .cap-hex:hover .cap-hex-in { color: #fff; }
-  .cap-hex.is-on { background: var(--color-accent); }
-  .cap-hex.is-on .cap-hex-in { background: var(--color-accent); color: #fff; }
-  .cap-hex:focus-visible { outline: none; background: #fff; }
-  .cap-hex-info:not([hidden]) { animation: cap-hex-in .45s ease both; }
-  @keyframes cap-hex-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) {
-    .cap-hex, .cap-hex-in { transition: none; }
-    .cap-hex-info:not([hidden]) { animation: none; }
-  }
-</style>
-
-<script>
-  document.querySelectorAll<HTMLElement>('[data-cap-hive]').forEach((root) => {
-    const hexes = Array.from(root.querySelectorAll<HTMLElement>('[data-cap-hex]'));
-    const infos = Array.from(root.querySelectorAll<HTMLElement>('[data-cap-hex-info]'));
-    const n = hexes.length;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const DUR = 3200;
-    let cur = 0, timer = 0, paused = false, onScreen = true;
-    const show = (i: number) => {
-      cur = i;
-      hexes.forEach((h, k) => h.classList.toggle('is-on', k === i));
-      infos.forEach((info, k) => { info.hidden = k !== i; });
-    };
-    const schedule = () => {
-      window.clearTimeout(timer);
-      if (!reduce && !paused && onScreen && !document.hidden) timer = window.setTimeout(() => { show((cur + 1) % n); schedule(); }, DUR);
-    };
-    hexes.forEach((h, k) => {
-      h.addEventListener('mouseenter', () => { if (k !== cur) show(k); });
-      h.addEventListener('focus', () => { if (k !== cur) show(k); });
-    });
-    root.addEventListener('pointerenter', () => { paused = true; schedule(); });
-    root.addEventListener('pointerleave', () => { paused = false; schedule(); });
-    root.addEventListener('focusin', () => { paused = true; schedule(); });
-    root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget as Node)) { paused = false; schedule(); } });
-    document.addEventListener('visibilitychange', schedule);
-    new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; schedule(); }).observe(root);
-    show(0); schedule();
-  });
-</script>
