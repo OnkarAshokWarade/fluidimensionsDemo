@@ -17,8 +17,8 @@ const meaning: Record<string, string> = {
 const items = capabilitiesSection.cards.map((c) => ({ ...c, meaning: meaning[c.tone] ?? '' }));
 const rows = [items, [...items].reverse()];
 ---
-<nav aria-label="Our capabilities" class="cap-ribbon relative z-10 w-full">
-  <p class="font-heading text-[0.7rem] font-bold uppercase tracking-[0.18em] text-white">Our six capabilities</p>
+<nav aria-label="Our services" class="cap-ribbon relative z-10 w-full">
+  <p class="font-heading text-[0.7rem] font-bold uppercase tracking-[0.18em] text-white">Our services</p>
   <div class="mt-4 grid gap-3">
     {rows.map((row, r) => (
       <div class="cap-ribbon-row">

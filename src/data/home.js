@@ -13,7 +13,7 @@ export const hero = {
 export const capabilitiesSection = {
   heading: 'Engineering Knowledge. Integrated Solutions.',
   intro:
-    'Our capabilities are not isolated services. We combine them as appropriate to address the engineering problem as a whole, from understanding the process to delivering a practical solution.',
+    'Our services are not offered in isolation. We combine them as appropriate to address the engineering problem as a whole, from understanding the process to delivering a practical solution.',
   cards: [
     { icon: 'ion:analytics-outline', tone: 'capability.simulation', title: 'Engineering Simulation', desc: 'CFD, FEA, multiphase flow, combustion, heat and mass transfer and other specialisations, applied to understand and improve equipment performance.', to: '/engineering-simulation/' },
     { icon: 'ion:flask-outline', tone: 'capability.process', title: 'Chemical Engineering & Process Consulting', desc: 'Process troubleshooting, root-cause analysis, optimisation and engineering consulting for process industries.', to: '/chemical-engineering-process-consulting/' },
@@ -41,7 +41,7 @@ export const approachSection = {
 export const experienceSection = {
   heading: 'Engineering Insight Backed by Practical Experience',
   intro:
-    'Examples across industries and capabilities. Our work spans flow, thermal, combustion, multiphase and process-engineering applications, supported by engineering analysis that explains equipment and process behaviour.',
+    'Examples across industries and services. Our work spans flow, thermal, combustion, multiphase and process-engineering applications, supported by engineering analysis that explains equipment and process behaviour.',
   projects: PROOF.map((p) => ({ ...p, to: { cement: '/industries/cement/', pharma: '/industries/pharmaceuticals/', 'oil-gas': '/industries/oil-gas/', software: '/software-automation/' }[p.to] })),
 };
 

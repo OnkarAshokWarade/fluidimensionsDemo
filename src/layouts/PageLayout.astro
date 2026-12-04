@@ -39,7 +39,7 @@ const breadcrumbLd = {
           </nav>
           <div class={Astro.slots.has('aside') ? 'grid items-center gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-10' : ''}>
             <div class="min-w-0">
-              <span class="inline-block rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-widest text-white">{badge ?? (isIndustry ? 'Industry solutions' : 'Engineering capability')}</span>
+              <span class="inline-block rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-widest text-white">{badge ?? (isIndustry ? 'Industry solutions' : 'Engineering service')}</span>
               <h1 class="mt-4 max-w-4xl font-heading text-[clamp(2rem,4.8vw,3.3rem)] font-bold leading-[1.12] text-white">{page.h1}</h1>
               <p class="mt-5 max-w-3xl font-body text-lg leading-8 text-slate-200">{lead ?? page.intro}</p>
               {chips.length > 0 && (

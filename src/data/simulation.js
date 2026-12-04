@@ -393,18 +393,18 @@ export const simDecisions = {
 
 export const simIndustries = {
   heading: 'Engineering Simulation Across Industries',
-  intro: 'Our simulation capabilities are applied to engineering problems across a range of industrial sectors.',
+  intro: 'Our simulation services are applied to engineering problems across a range of industrial sectors.',
   items: [
     ['Chemical Process Industry', 'Equipment performance, multiphase reactors, mixing, separation, flow distribution, heat transfer and process optimisation.', '/industries/chemical-process/', 'ion:flask-outline'],
     ['Cement Industry', 'Cyclone performance, kiln and calciner combustion, gas-solid flow, pressure-drop reduction, ESP performance and pyro-section analysis.', '/industries/cement/', 'ion:business-outline'],
     ['Pharmaceutical Industry', 'Reactor hydrodynamics, mixing, scale-up and process performance modelling.', '/industries/pharmaceuticals/', 'ion:medkit-outline'],
     ['Oil & Gas Industry', 'Multiphase separation, storage tank mixing, inline mixers, combustion, fire modelling and structural analysis.', '/industries/oil-gas/', 'ion:water-outline'],
   ],
-  outro: 'Explore our industry-specific engineering solutions to understand how these capabilities are applied to practical industrial challenges.',
+  outro: 'Explore our industry-specific engineering solutions to understand how these services are applied to practical industrial challenges.',
 };
 
 export const simRelated = {
-  heading: 'Related Engineering Capabilities',
+  heading: 'Related Engineering Services',
   intro: 'Engineering simulation is often most effective when combined with other engineering disciplines.',
   items: [
     ['Machine Learning & Data Intelligence', 'Develop predictive models, reduced-order models and data-driven engineering tools.', '/machine-learning-data-intelligence/'],
@@ -412,7 +412,7 @@ export const simRelated = {
     ['Software & Automation', 'Develop customised engineering applications and automate simulation workflows.', '/software-automation/'],
     ['Chemical Engineering & Process Consulting', 'Connect simulation results with process behaviour, performance and operational requirements.', '/chemical-engineering-process-consulting/'],
   ],
-  outro: 'Explore our integrated engineering capabilities.',
+  outro: 'Explore our integrated engineering services.',
 };
 
 export const simFaq = [

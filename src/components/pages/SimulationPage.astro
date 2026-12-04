@@ -24,7 +24,7 @@ const toc = [
   { id: 'information', label: 'Information we need' },
   { id: 'deliver', label: 'What we deliver' },
   { id: 'industries', label: 'Across industries' },
-  { id: 'related', label: 'Related capabilities' },
+  { id: 'related', label: 'Related services' },
   { id: 'faq', label: 'FAQ' },
 ];
 
@@ -71,7 +71,7 @@ const check = 'flex gap-2.5';
       </ol>
       <div class="mt-7 flex flex-col gap-3 min-[480px]:flex-row">
         <a href={CONTACT_BUSINESS} class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent px-6 font-heading text-sm font-semibold text-white shadow-md transition hover:bg-accent-dark">Discuss an Engineering Challenge <Icon name="ion:arrow-forward" class="h-4 w-4" aria-hidden="true" /></a>
-        <a href="/#capabilities" class="inline-flex min-h-12 items-center justify-center rounded-lg border border-primary/25 bg-white px-6 font-heading text-sm font-semibold text-primary transition hover:border-accent hover:text-accent">Explore Our Engineering Capabilities</a>
+        <a href="/#capabilities" class="inline-flex min-h-12 items-center justify-center rounded-lg border border-primary/25 bg-white px-6 font-heading text-sm font-semibold text-primary transition hover:border-accent hover:text-accent">Explore Our Engineering Services</a>
       </div>
     </section>
 
@@ -90,8 +90,8 @@ const check = 'flex gap-2.5';
 
     <!-- Capabilities -->
     <section aria-labelledby="caps-heading">
-      <p class={eyebrow}>Capabilities</p>
-      <h2 id="caps-heading" class={`${h2} mt-2`}>Our Engineering Simulation Capabilities</h2>
+      <p class={eyebrow}>Services</p>
+      <h2 id="caps-heading" class={`${h2} mt-2`}>Our Engineering Simulation Services</h2>
       <div class="mt-8 space-y-8">
         {simCapabilities.map((c, i) => {
           const tabs = tabsFor(c);
@@ -199,7 +199,7 @@ const check = 'flex gap-2.5';
 
     <!-- Related -->
     <section id="related" class="scroll-mt-28">
-      <p class={eyebrow}>Related capabilities</p>
+      <p class={eyebrow}>Related services</p>
       <h2 class={`${h2} mt-2`}>{simRelated.heading}</h2>
       <p class={`${body} mt-4 max-w-3xl`}>{simRelated.intro}</p>
       <ul class="mt-6 grid gap-5 md:grid-cols-2">

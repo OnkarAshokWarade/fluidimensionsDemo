@@ -20,8 +20,8 @@ const capabilityCards = CAPS.filter((c) => c.t !== 'Digital Engineering');
 const icons: Record<string, string> = { simulation: 'ion:analytics-outline', process: 'ion:flask-outline', design: 'ion:construct-outline', ml: 'ion:git-network-outline', software: 'ion:hardware-chip-outline' };
 const valueIcons = ['ion:heart-outline', 'ion:shield-checkmark-outline', 'ion:ribbon-outline'];
 const facts = [
-  ['ion:flask-outline', 'Chemical engineering', 'The foundation behind every capability'],
-  ['ion:layers-outline', 'Integrated capabilities', 'Used together, not in isolation'],
+  ['ion:flask-outline', 'Chemical engineering', 'The foundation behind every service'],
+  ['ion:layers-outline', 'Integrated services', 'Used together, not in isolation'],
   ['ion:business-outline', 'Broad industry reach', 'Process and manufacturing sectors'],
   ['ion:time-outline', '25+ years', 'Technical leadership experience'],
 ];
@@ -70,9 +70,9 @@ const h2 = 'font-heading text-2xl font-bold text-primary sm:text-3xl';
 
   <!-- Capabilities -->
   <section class="mt-20 rounded-3xl bg-sky-100 px-6 py-12 sm:px-10">
-    <p class={eyebrow}>Capabilities</p>
+    <p class={eyebrow}>Services</p>
     <h2 class={`${h2} mt-2`}>What we bring together</h2>
-    <p class="mt-4 max-w-3xl font-body text-base leading-relaxed text-slate-700">Our capabilities are not isolated service offerings. We combine them as appropriate to develop solutions that address the engineering problem as a whole.</p>
+    <p class="mt-4 max-w-3xl font-body text-base leading-relaxed text-slate-700">Our services are not offered in isolation. We combine them as appropriate to develop solutions that address the engineering problem as a whole.</p>
     <ul class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {capabilityCards.map((c, i) => (
         <li><a href={capLink[c.id]} class={`group flex h-full flex-col rounded-2xl border border-t-4 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg ${t(i).border} ${t(i).bar}`}>
