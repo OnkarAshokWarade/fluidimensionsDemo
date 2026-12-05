@@ -266,7 +266,90 @@ function bubbleColumn(T, scene) {
   return { update: (dt) => step(dt), halfW: 1.15, halfH: 2.35, el: 0.28, az: 0.4, target: [0, 0, 0] };
 }
 
-const BUILDERS = { separator, kiln, bubble: bubbleColumn };
+/* ---------- Calciner (cement): tertiary air, coal and raw meal swirling up the riser ---------- */
+function calciner(T, scene) {
+  const R = 0.55, yb = -1.6, yt = 1.5;
+  const body = new T.Group(); scene.add(body);
+  body.add(new T.Mesh(new T.CylinderGeometry(R, R, yt - yb, 40, 1, true), ghost(T, 0x1d63c8, 0.08)));
+  body.add(new T.Mesh(new T.CylinderGeometry(R, 0.2, 0.7, 40, 1, true).translate(0, yb - 0.35, 0), ghost(T, 0x1d63c8, 0.08)));
+  for (const y of [yb, yt]) body.add(ring(T, R, 'y', y));
+  body.add(ribs(T, R, 'y', yb, yt, 14));
+  const duct = new T.Mesh(new T.BoxGeometry(1.5, 0.42, 0.42), ghost(T, 0x2a4a7a, 0.55)); duct.position.set(-R - 0.7, -0.85, 0); body.add(duct);
+  const coal = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 0.7, 12).rotateZ(Math.PI / 2), solid(T, 0x9fb3cf)); coal.position.set(R + 0.3, -0.55, 0); body.add(coal);
+  const meal = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 0.7, 12).rotateZ(Math.PI / 2), solid(T, 0xb06a2a)); meal.position.set(R + 0.3, -0.1, 0); body.add(meal);
+  const hood = new T.Mesh(new T.TorusGeometry(0.5, 0.05, 8, 24, Math.PI), ghost(T, 0x7fb0f0, 0.6)); hood.position.set(-0.05, yt + 0.02, 0); body.add(hood);
+  floor(T, scene, 6, yb - 0.75);
+
+  const N = 800, Lt = 14, tr = trails(T, N, Lt); scene.add(tr.lines);
+  const P = [], C = new Array(N);
+  const spawn = (i, any) => {
+    const duct = Math.random() < 0.35, p = { duct, th: Math.random() * 6.283, r: R * (0.2 + 0.7 * Math.sqrt(Math.random())), u: 0.55 + Math.random() * 0.7, w: 0.9 + Math.random() * 1.3, seed: Math.random() };
+    if (duct && !any) { p.x = -R - 1.4; p.y = -0.85 + (Math.random() - 0.5) * 0.3; p.z = (Math.random() - 0.5) * 0.3; }
+    else { p.duct = false; p.y = any ? yb + Math.random() * (yt - yb) : yb + 0.05 + Math.random() * 0.5; }
+    P[i] = p; const [x, y, z] = pos(p); tr.reset(i, x, y, z);
+  };
+  const pos = (p) => p.duct ? [p.x, p.y, p.z] : [p.r * Math.cos(p.th), p.y, p.r * Math.sin(p.th)];
+  for (let i = 0; i < N; i++) spawn(i, true);
+  let tt = 0;
+  const step = (dt) => {
+    tt += dt;
+    for (let i = 0; i < N; i++) {
+      const p = P[i];
+      if (p.duct) { p.x += 1.8 * dt; if (p.x > -R * 0.8) { p.duct = false; p.th = Math.PI; p.r = R * 0.8; } }
+      else {
+        p.th += p.w * dt * (1.4 - 0.3 * smooth(yb, yt, p.y));
+        p.y += p.u * dt * (1 + 0.5 * Math.sin(tt * 2 + p.seed * 9) * 0.3);
+        p.r += (R * (0.25 + 0.6 * p.seed) - p.r) * dt * 0.8;
+        if (p.y > yt) { spawn(i, false); continue; }
+      }
+      const [x, y, z] = pos(p); tr.push(i, x, y, z);
+      const mix = smooth(yb + 0.3, yt - 0.2, p.y);
+      C[i] = p.duct ? velColor(0.3) : heatColor(0.15 + 0.8 * mix * (0.65 + 0.35 * p.seed));
+    }
+    tr.write(Array.from({ length: N }, (_, i) => C[i] ?? heatColor(0.2)));
+  };
+  for (let i = 0; i < 90; i++) step(0.03);
+  return { update: (dt) => step(dt), halfW: 2.05, halfH: 1.95, el: 0.28, az: 0.65, target: [-0.1, -0.1, 0] };
+}
+
+/* ---------- Electrostatic precipitator inlet (cement): guide vanes and screen spread the gas evenly ---------- */
+function esp(T, scene) {
+  const x0 = -3, xd = -1.7, x1 = 2.6, hIn = 0.3, hCh = 0.85, wIn = 0.3, wCh = 1.05;
+  const hAt = (x) => hIn + (hCh - hIn) * smooth(xd, xd + 1.1, x), wAt = (x) => wIn + (wCh - wIn) * smooth(xd, xd + 1.1, x);
+  const seg = [];
+  const frame = (x, h, w) => { const c = [[h, w], [h, -w], [-h, -w], [-h, w]]; for (let k = 0; k < 4; k++) { const a = c[k], b = c[(k + 1) % 4]; seg.push(new T.Vector3(x, a[0], a[1]), new T.Vector3(x, b[0], b[1])); } };
+  for (const sy of [1, -1]) for (const sz of [1, -1]) { seg.push(new T.Vector3(x0, sy * hIn, sz * wIn), new T.Vector3(xd, sy * hIn, sz * wIn), new T.Vector3(xd, sy * hIn, sz * wIn), new T.Vector3(xd + 1.1, sy * hCh, sz * wCh), new T.Vector3(xd + 1.1, sy * hCh, sz * wCh), new T.Vector3(x1, sy * hCh, sz * wCh)); }
+  frame(x0, hIn, wIn); frame(xd, hIn, wIn); frame(xd + 1.1, hCh, wCh); frame(x1, hCh, wCh);
+  scene.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(seg), lineMat(T, 0x7fb0f0, 0.8)));
+  // Guide vanes in the diffuser and the perforated distribution screen
+  for (const k of [-0.5, 0, 0.5]) { const vane = new T.Mesh(new T.PlaneGeometry(0.9, 2 * wIn * 1.5), ghost(T, 0xff6b00, 0.6)); vane.position.set(xd + 0.5, k * hCh * 0.9, 0); vane.rotation.set(Math.PI / 2, 0, 0); vane.rotation.z = -k * 0.5; scene.add(vane); }
+  const screen = new T.Mesh(new T.PlaneGeometry(2 * wCh, 2 * hCh), ghost(T, 0x9fb3cf, 0.22)); screen.rotation.y = Math.PI / 2; screen.position.x = xd + 1.55; scene.add(screen);
+  const grid = new T.GridHelper(2 * wCh, 8, 0x2a4a7a, 0x2a4a7a); grid.rotation.z = Math.PI / 2; grid.position.x = xd + 1.55; scene.add(grid);
+  for (let k = -3; k <= 3; k++) { const plate = new T.Mesh(new T.PlaneGeometry(2.1, 2 * hCh * 0.92), ghost(T, 0x3a5c8e, 0.28)); plate.position.set(1.3, 0, k * (wCh / 3.6)); scene.add(plate); }
+  floor(T, scene, 7, -hCh - 0.35);
+
+  const N = 700, Lt = 14, tr = trails(T, N, Lt); scene.add(tr.lines);
+  const P = [], C = new Array(N);
+  const spawn = (i, any) => { const p = { x: any ? x0 + Math.random() * (x1 - x0) : x0, ty: (Math.random() * 2 - 1) * 0.95, tz: (Math.random() * 2 - 1) * 0.95, seed: Math.random() }; P[i] = p; tr.reset(i, p.x, p.ty * hAt(p.x), p.tz * wAt(p.x)); };
+  for (let i = 0; i < N; i++) spawn(i, true);
+  let tt = 0;
+  const step = (dt) => {
+    tt += dt;
+    for (let i = 0; i < N; i++) {
+      const p = P[i], area = hAt(p.x) * wAt(p.x), u = 1.0 * (hIn * wIn) / area * 3.2 + 0.35;
+      p.x += u * dt;
+      if (p.x > x1) { spawn(i, false); continue; }
+      const sway = 0.04 * Math.sin(tt * 3 + p.seed * 12) * smooth(xd, xd + 1.1, p.x);
+      tr.push(i, p.x, p.ty * hAt(p.x) + sway, p.tz * wAt(p.x));
+      C[i] = velColor(Math.min(1, (u - 0.2) / 3.0));
+    }
+    tr.write(Array.from({ length: N }, (_, i) => C[i] ?? velColor(0.5)));
+  };
+  for (let i = 0; i < 90; i++) step(0.03);
+  return { update: (dt) => step(dt), halfW: 3.1, halfH: 1.4, el: 0.3, az: 0.7, target: [-0.2, 0, 0] };
+}
+
+const BUILDERS = { separator, kiln, bubble: bubbleColumn, calciner, esp };
 
 export function mountSim3D(stage, T, kind) {
   const canvas = stage.querySelector('canvas');

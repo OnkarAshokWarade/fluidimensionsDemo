@@ -1,6 +1,6 @@
 ---
-// One 3D simulation that fills its positioned parent. kind: separator | kiln | bubble (see src/lib/sims3d.js).
-interface Props { kind: 'separator' | 'kiln' | 'bubble'; label: string }
+// One 3D simulation that fills its positioned parent. kind: separator | kiln | bubble | calciner | esp (see src/lib/sims3d.js).
+interface Props { kind: 'separator' | 'kiln' | 'bubble' | 'calciner' | 'esp'; label: string }
 const { kind, label } = Astro.props;
 ---
 <div class="absolute inset-0" data-sim3d={kind}>
