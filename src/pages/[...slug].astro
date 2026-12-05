@@ -2,6 +2,8 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import DocPage from '../components/pages/DocPage.astro';
 import SimulationPage from '../components/pages/SimulationPage.astro';
+import CementPage from '../components/pages/CementPage.astro';
+import { cementHero } from '../data/cement';
 import { contentPages, capabilityPages, industryPages } from '../data/site';
 
 export function getStaticPaths() {
@@ -45,6 +47,6 @@ const chipsById: Record<string, string[]> = {
 };
 const id = isCap ? capIds[page.path] : indIds[page.path.split('/')[2]];
 ---
-<PageLayout page={page} banner={isCap || isInd} chips={chipsById[id] ?? []}>
-  {id === 'simulation' ? <SimulationPage /> : (isCap || isInd) && <DocPage kind={kind} id={id} />}
+<PageLayout page={id === 'cement' ? { ...page, h1: cementHero.h1 } : page} lead={id === 'cement' ? cementHero.lead : undefined} compact={id === 'cement'} banner={isCap || isInd} chips={id === 'cement' ? [] : chipsById[id] ?? []}>
+  {id === 'simulation' ? <SimulationPage /> : id === 'cement' ? <CementPage /> : (isCap || isInd) && <DocPage kind={kind} id={id} />}
 </PageLayout>

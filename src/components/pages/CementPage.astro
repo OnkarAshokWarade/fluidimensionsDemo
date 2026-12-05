@@ -1,0 +1,88 @@
+---
+import { Icon } from 'astro-icon/components';
+import { cementOverview, cementTabs, cementPartner } from '../../data/cement';
+import { CONTACT_BUSINESS } from '../../data/site';
+
+const eyebrow = 'text-sm font-bold uppercase tracking-widest text-accent';
+const h2 = 'font-heading text-2xl font-bold text-primary sm:text-3xl';
+const body = 'font-body text-base leading-relaxed text-slate-700';
+---
+<div class="space-y-10">
+  <section id="overview" class="scroll-mt-28 rounded-2xl border border-sky-200 bg-sky-50 p-6 sm:p-8">
+    <h2 class={eyebrow}>Overview</h2>
+    <div class={`${body} mt-4 space-y-3`}>{cementOverview.map((p) => <p>{p}</p>)}</div>
+  </section>
+
+  <section id="help" class="scroll-mt-28" data-cement-tabs>
+    <h2 class={h2}>Where We Can Help</h2>
+
+    <div role="tablist" aria-label="Where We Can Help" class="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-5" hidden>
+      {cementTabs.map((t, i) => (
+        <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={t.id} aria-selected={i === 0 ? 'true' : 'false'} class="rounded-lg border border-slate-300 bg-white px-4 py-3 text-left font-heading text-sm font-semibold text-slate-700 transition hover:border-accent hover:text-accent aria-selected:border-primary aria-selected:bg-primary aria-selected:text-white">{t.tab}</button>
+      ))}
+    </div>
+
+    <div class="mt-5 space-y-6">
+      {cementTabs.map((t) => (
+        <article id={t.id} role="tabpanel" aria-labelledby={`tab-${t.id}`} class="scroll-mt-28 rounded-2xl border border-slate-300 bg-white p-6 shadow-sm sm:p-8">
+          <h3 class="font-heading text-xl font-bold text-primary">{t.title}</h3>
+          {(() => {
+            // Paragraphs before the list, then the list and deliverables as matching boxes, then closing paragraphs.
+            const at = t.body.findIndex((b) => typeof b !== 'string');
+            const [{ label }, { list }] = t.body.slice(at, at + 2) as [{ label: string }, { list: string[] }];
+            return (
+              <>
+                <div class={`${body} mt-5 space-y-3`}>{(t.body.slice(0, at) as string[]).map((p) => <p>{p}</p>)}</div>
+                <div class="mt-6 grid gap-5 md:grid-cols-2">
+                  {[[label.replace(/:$/, ''), list], ['What this can deliver', t.deliver]].map(([title, items]) => (
+                    <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-5">
+                      <h4 class="font-heading text-sm font-bold text-emerald-900">{title}</h4>
+                      <ul class="mt-3 space-y-2 font-body text-sm text-slate-700">{(items as string[]).map((x) => <li class="flex gap-2"><Icon name="ion:checkmark-circle" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />{x}</li>)}</ul>
+                    </div>
+                  ))}
+                </div>
+                <div class={`${body} mt-5 space-y-3`}>{(t.body.slice(at + 2) as string[]).map((p) => <p>{p}</p>)}</div>
+              </>
+            );
+          })()}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="rounded-3xl bg-primary px-6 py-12 text-center sm:px-12">
+    <h2 class="mx-auto max-w-2xl font-heading text-2xl font-bold text-white sm:text-3xl">{cementPartner.heading}</h2>
+    <p class="mx-auto mt-4 max-w-3xl font-body text-base leading-7 text-slate-300">{cementPartner.text}</p>
+    <p class="mt-5 font-heading text-lg font-semibold text-white">{cementPartner.tagline}</p>
+    <a href={CONTACT_BUSINESS} class="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent px-7 py-2 font-heading text-sm font-semibold text-white transition hover:bg-accent-dark">{cementPartner.button} <Icon name="ion:arrow-forward" class="h-4 w-4 shrink-0" aria-hidden="true" /></a>
+  </section>
+</div>
+
+<script>
+  // Without JS every panel is shown stacked; with JS one panel shows at a time.
+  document.querySelectorAll<HTMLElement>('[data-cement-tabs]').forEach((root) => {
+    const list = root.querySelector<HTMLElement>('[role="tablist"]');
+    if (!list) return;
+    const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const select = (tab: HTMLButtonElement) => {
+      tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+      panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => { select(tab); history.replaceState(null, '', `#${tab.getAttribute('aria-controls')}`); });
+      tab.addEventListener('keydown', (e) => {
+        const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        next.focus();
+        next.click();
+      });
+    });
+    const fromHash = () => tabs.find((t) => `#${t.getAttribute('aria-controls')}` === location.hash);
+    list.hidden = false;
+    select(fromHash() ?? tabs[0]);
+    window.addEventListener('hashchange', () => { const tab = fromHash(); if (tab) select(tab); });
+  });
+</script>
