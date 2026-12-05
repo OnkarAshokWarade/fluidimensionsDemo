@@ -230,7 +230,7 @@ function bubbleColumn(T, scene) {
   scene.add(ribs(T, R, 'y', yBot, yTop));
   const disc = new T.Mesh(new T.CircleGeometry(R, 48).rotateX(-Math.PI / 2), ghost(T, 0x0e2a52, 0.75)); disc.position.y = yBot; scene.add(disc);
   const grid = new T.GridHelper(2 * R, 10, 0x2a4a7a, 0x1b3560); grid.position.y = yBot + 0.005; scene.add(grid);
-  const sp = new T.Mesh(new T.TorusGeometry(0.42, 0.035, 8, 48), solid(T, 0xff6b00)); sp.rotation.x = Math.PI / 2; sp.position.y = yBot + 0.15; scene.add(sp);
+  const sp = new T.Mesh(new T.TorusGeometry(0.42, 0.035, 8, 48), solid(T, 0xFF6B00)); sp.rotation.x = Math.PI / 2; sp.position.y = yBot + 0.15; scene.add(sp);
   const feed = new T.Mesh(new T.CylinderGeometry(0.04, 0.04, 0.6, 12), solid(T, 0x9fb3cf)); feed.position.set(0.42, yBot - 0.15, 0); scene.add(feed);
 
   const NB = 240, bubbles = new T.InstancedMesh(new T.SphereGeometry(1, 14, 10), new T.MeshBasicMaterial({ color: 0xdbeafe, transparent: true, opacity: 0.5, depthWrite: false }), NB);
@@ -322,7 +322,7 @@ function esp(T, scene) {
   frame(x0, hIn, wIn); frame(xd, hIn, wIn); frame(xd + 1.1, hCh, wCh); frame(x1, hCh, wCh);
   scene.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(seg), lineMat(T, 0x7fb0f0, 0.8)));
   // Guide vanes in the diffuser and the perforated distribution screen
-  for (const k of [-0.5, 0, 0.5]) { const vane = new T.Mesh(new T.PlaneGeometry(0.9, 2 * wIn * 1.5), ghost(T, 0xff6b00, 0.6)); vane.position.set(xd + 0.5, k * hCh * 0.9, 0); vane.rotation.set(Math.PI / 2, 0, 0); vane.rotation.z = -k * 0.5; scene.add(vane); }
+  for (const k of [-0.5, 0, 0.5]) { const vane = new T.Mesh(new T.PlaneGeometry(0.9, 2 * wIn * 1.5), ghost(T, 0xFF6B00, 0.6)); vane.position.set(xd + 0.5, k * hCh * 0.9, 0); vane.rotation.set(Math.PI / 2, 0, 0); vane.rotation.z = -k * 0.5; scene.add(vane); }
   const screen = new T.Mesh(new T.PlaneGeometry(2 * wCh, 2 * hCh), ghost(T, 0x9fb3cf, 0.22)); screen.rotation.y = Math.PI / 2; screen.position.x = xd + 1.55; scene.add(screen);
   const grid = new T.GridHelper(2 * wCh, 8, 0x2a4a7a, 0x2a4a7a); grid.rotation.z = Math.PI / 2; grid.position.x = xd + 1.55; scene.add(grid);
   for (let k = -3; k <= 3; k++) { const plate = new T.Mesh(new T.PlaneGeometry(2.1, 2 * hCh * 0.92), ghost(T, 0x3a5c8e, 0.28)); plate.position.set(1.3, 0, k * (wCh / 3.6)); scene.add(plate); }

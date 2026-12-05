@@ -1,0 +1,18 @@
+---
+// "Related services" cards shown at the foot of every industry page (same cards as the other industry pages).
+import { Icon } from 'astro-icon/components';
+import { CAPS } from '../../data/doc';
+
+const capPath: Record<string, string> = { simulation: '/engineering-simulation/', process: '/chemical-engineering-process-consulting/', design: '/engineering-design/', ml: '/machine-learning-data-intelligence/', software: '/software-automation/' };
+const bars = ['border-t-sky-500', 'border-t-emerald-500', 'border-t-violet-500'];
+const related = CAPS.filter((c) => c.t !== 'Digital Engineering').slice(0, 3);
+---
+<section id="related" class="scroll-mt-28">
+  <p class="text-sm font-bold uppercase tracking-widest text-accent">Related services</p>
+  <h2 class="mt-2 font-heading text-2xl font-bold text-primary sm:text-3xl">Used together, not in isolation</h2>
+  <ul class="mt-6 grid gap-5 md:grid-cols-3">
+    {related.map((c, i) => (
+      <li><a href={capPath[c.id]} class={`group flex h-full flex-col rounded-2xl border border-slate-300 border-t-4 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg ${bars[i % bars.length]}`}><h3 class="font-heading text-base font-bold text-primary group-hover:text-accent">{c.t}</h3><p class="mt-2 flex-1 font-body text-sm leading-relaxed text-slate-600">{c.d}</p><span class="mt-4 inline-flex items-center gap-1 font-heading text-xs font-bold text-secondary">Explore <Icon name="ion:arrow-forward" class="h-4 w-4" aria-hidden="true" /></span></a></li>
+    ))}
+  </ul>
+</section>

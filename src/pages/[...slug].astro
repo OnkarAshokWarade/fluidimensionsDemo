@@ -4,7 +4,12 @@ import DocPage from '../components/pages/DocPage.astro';
 import SimulationPage from '../components/pages/SimulationPage.astro';
 import CementPage from '../components/pages/CementPage.astro';
 import CementSimShowcase from '../components/pages/CementSimShowcase.astro';
+import ChemicalPage from '../components/pages/ChemicalPage.astro';
 import { cementHero } from '../data/cement';
+import { chemicalHero } from '../data/chemical';
+import IndustryTabsPage from '../components/pages/IndustryTabsPage.astro';
+import { pharmaHero, pharmaOverview, pharmaHelpHeading, pharmaTabs, pharmaPartner } from '../data/pharma';
+import { oilgasHero, oilgasOverview, oilgasHelpHeading, oilgasTabs, oilgasPartner } from '../data/oilgas';
 import { contentPages, capabilityPages, industryPages } from '../data/site';
 
 export function getStaticPaths() {
@@ -48,7 +53,7 @@ const chipsById: Record<string, string[]> = {
 };
 const id = isCap ? capIds[page.path] : indIds[page.path.split('/')[2]];
 ---
-<PageLayout page={id === 'cement' ? { ...page, h1: cementHero.h1 } : page} lead={id === 'cement' ? cementHero.lead : undefined} compact={id === 'cement'} banner={isCap || isInd} chips={id === 'cement' ? [] : chipsById[id] ?? []}>
+<PageLayout page={id === 'cement' ? { ...page, h1: cementHero.h1 } : id === 'chemical' ? { ...page, h1: chemicalHero.h1 } : id === 'pharma' ? { ...page, h1: pharmaHero.h1 } : id === 'oil-gas' ? { ...page, h1: oilgasHero.h1 } : page} lead={id === 'cement' ? cementHero.lead : id === 'chemical' ? chemicalHero.lead : id === 'pharma' ? pharmaHero.lead : id === 'oil-gas' ? oilgasHero.lead : undefined} compact={['cement', 'chemical', 'pharma', 'oil-gas'].includes(id)} banner={isCap || isInd} chips={['cement', 'chemical', 'pharma', 'oil-gas'].includes(id) ? [] : chipsById[id] ?? []}>
   {id === 'cement' && <CementSimShowcase slot="aside" />}
-  {id === 'simulation' ? <SimulationPage /> : id === 'cement' ? <CementPage /> : (isCap || isInd) && <DocPage kind={kind} id={id} />}
+  {id === 'simulation' ? <SimulationPage /> : id === 'cement' ? <CementPage /> : id === 'chemical' ? <ChemicalPage /> : id === 'pharma' ? <IndustryTabsPage overview={pharmaOverview} helpHeading={pharmaHelpHeading} tabs={pharmaTabs} partner={pharmaPartner} /> : id === 'oil-gas' ? <IndustryTabsPage overview={oilgasOverview} helpHeading={oilgasHelpHeading} tabs={oilgasTabs} partner={oilgasPartner} /> : (isCap || isInd) && <DocPage kind={kind} id={id} />}
 </PageLayout>
