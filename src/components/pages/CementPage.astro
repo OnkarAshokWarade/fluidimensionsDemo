@@ -13,12 +13,12 @@ const body = 'font-body text-base leading-relaxed text-slate-700';
     <div class={`${body} mt-4 space-y-3`}>{cementOverview.map((p) => <p>{p}</p>)}</div>
   </section>
 
-  <section id="help" class="scroll-mt-28" data-cement-tabs>
+  <section id="help" class="scroll-mt-28" data-cement-tabs data-back-to-top-target>
     <h2 class={h2}>Where We Can Help</h2>
 
     <div role="tablist" aria-label="Where We Can Help" class="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-5" hidden>
       {cementTabs.map((t, i) => (
-        <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={t.id} aria-selected={i === 0 ? 'true' : 'false'} class="rounded-lg border border-slate-300 bg-white px-4 py-3 text-left font-heading text-sm font-semibold text-slate-700 transition hover:border-accent hover:text-accent aria-selected:border-primary aria-selected:bg-primary aria-selected:text-white">{t.tab}</button>
+        <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={t.id} aria-selected={i === 0 ? 'true' : 'false'} class="rounded-lg border border-b-4 border-accent bg-orange-50 px-4 py-3 text-left font-heading text-sm font-semibold text-accent shadow-sm transition hover:bg-orange-100 aria-selected:border-primary aria-selected:bg-primary aria-selected:text-white aria-selected:shadow-md">{t.tab}</button>
       ))}
     </div>
 
