@@ -1,3 +1,4 @@
+/* Fonts (self-hosted): Poppins for headings, Inter for body text. */
 @import "@fontsource-variable/inter/wght.css";
 @import "@fontsource/poppins/latin-600.css";
 @import "@fontsource/poppins/latin-700.css";
@@ -6,7 +7,8 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #071B3A;
+  --color-primary: #4B4E53;  /* Graphite grey: banners, footer, dark cards (was navy #071B3A) */
+  --color-ink: #111214;      /* Soft black: home hero and header */
   --color-secondary: #0F4C81;
   --color-accent: #FF6B00;
   --color-accent-dark: #E05E00;
@@ -19,6 +21,37 @@
   --color-border: #E5E7EB;
   --color-card: #FFFFFF;
   
+  /* One neutral box style for the whole site: the light tints, borders and dark text of these hues are
+     graphite greys, so boxes are no longer colour-coded. Icon colours (the 400-700 shades) are unchanged. */
+  --color-sky-50: #F5F5F6;
+  --color-sky-100: #EDEEEF;
+  --color-sky-200: #DCDEE1;
+  --color-sky-900: #2E3135;
+  --color-emerald-50: #F5F5F6;
+  --color-emerald-100: #EDEEEF;
+  --color-emerald-200: #DCDEE1;
+  --color-emerald-900: #2E3135;
+  --color-amber-50: #F5F5F6;
+  --color-amber-100: #EDEEEF;
+  --color-amber-200: #DCDEE1;
+  --color-amber-900: #2E3135;
+  --color-violet-50: #F5F5F6;
+  --color-violet-100: #EDEEEF;
+  --color-violet-200: #DCDEE1;
+  --color-violet-900: #2E3135;
+  --color-rose-50: #F5F5F6;
+  --color-rose-100: #EDEEEF;
+  --color-rose-200: #DCDEE1;
+  --color-rose-900: #2E3135;
+  --color-cyan-50: #F5F5F6;
+  --color-cyan-100: #EDEEEF;
+  --color-cyan-200: #DCDEE1;
+  --color-cyan-900: #2E3135;
+  --color-orange-50: #F5F5F6;
+  --color-orange-100: #EDEEEF;
+  --color-orange-200: #DCDEE1;
+  --color-orange-900: #2E3135;
+
   --font-heading: 'Poppins', 'Inter Variable', sans-serif;
   --font-body: 'Inter Variable', 'Inter', sans-serif;
 }
@@ -104,23 +137,56 @@ input, select, textarea { max-width: 100%; }
   background: #94A3B8;
 }
 
-/* ---------- Header ---------- */
-.site-header {
-  position: fixed; inset-inline: 0; top: 0; z-index: 50;
-  border-bottom: 1px solid transparent; padding-block: 1rem;
-  transition: background-color .3s, box-shadow .3s, padding .3s, border-color .3s;
+/* ---------- Header: floating glass pill, sticky (fixed) at the top with a "lamp" on the selected page ---------- */
+.site-header { position: fixed; inset-inline: 0; top: 0; z-index: 50; padding: 0; pointer-events: none; }
+.site-pill {
+  pointer-events: auto; width: 100%; /* Wider than the page content (90rem), so the logo sits further left and the menu has room. */
+  padding: calc(.55rem + env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px), calc((100% - 90rem) / 2 + 1rem)) .55rem max(1rem, env(safe-area-inset-left, 0px), calc((100% - 90rem) / 2 + 1rem));
+  border: 0; border-radius: 0;
+  background: var(--color-ink);  /* Header uses the same soft black as the home hero */
+  box-shadow: 0 6px 20px rgb(17 18 20 / .12); transition: background-color .3s, box-shadow .3s;
+  
 }
-.site-header[data-solid='true'] {
-  border-color: rgb(226 232 240 / .8); background: rgb(255 255 255 / .95);
-  padding-block: .75rem; box-shadow: 0 1px 2px rgb(0 0 0 / .05); backdrop-filter: blur(16px);
+.site-header .brand-name, .site-header .menu-btn { color: #fff; }
+/* Space between the logo block and the menu (Home, About Us ...). */
+@media (min-width: 80rem) { .site-header .site-brand { margin-right: 2.5rem; } }
+@media (min-width: 90rem) { .site-header .site-brand { margin-right: 4.5rem; } }
+.site-header .nav-link {
+  position: relative; border-radius: 9999px; padding: .55rem .68rem; color: rgb(255 255 255 / .78);
+  transition: color .25s, background-color .25s;
 }
-.site-header .brand-name, .site-header .nav-link, .site-header .menu-btn { color: #fff; }
-.site-header .nav-link { color: rgb(255 255 255 / .8); }
-.site-header[data-solid='true'] .brand-name, .site-header[data-solid='true'] .menu-btn { color: var(--color-primary); }
-.site-header[data-solid='true'] .nav-link { color: #334155; }
-.site-header .nav-link:hover { color: #fff; }
-.site-header[data-solid='true'] .nav-link:hover, .site-header .nav-link[aria-current='page'],
-.site-header[data-solid='true'] .nav-link[aria-current='page'] { color: var(--color-accent); }
+/* Narrow desktops (1280-1439px): tighter link padding so the logo, menu and Contact fit with room to spare. */
+@media (max-width: 1439.98px) { .site-header .nav-link { padding-inline: .5rem; } }
+.site-header .nav-link:hover { color: #fff; background: rgb(255 255 255 / .06); }
+.site-header .nav-link[aria-current='page'] {
+  color: #fff; text-shadow: 0 0 12px rgb(255 160 70 / .55);
+  background: radial-gradient(ellipse 80% 100% at 50% 0%, rgb(255 107 0 / .28), transparent 75%);
+}
+
+/* The lamp: a bar on the top edge of the pill and a cone of light falling onto the item. */
+.lamp { position: absolute; inset: -.5rem 0 0 0; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.lamp-bar {
+  position: absolute; top: 0; left: 50%; width: 2.25rem; height: 4px; transform: translateX(-50%);
+  border-radius: 0 0 6px 6px; background: var(--color-accent);
+  box-shadow: 0 0 10px 2px rgb(255 107 0 / .9), 0 0 24px 6px rgb(255 107 0 / .45);
+}
+.lamp-cone {
+  position: absolute; top: 4px; left: -6%; right: -6%; bottom: -2px;
+  background: linear-gradient(to bottom, rgb(255 150 60 / .55), rgb(255 107 0 / .12) 70%, transparent);
+  clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%); filter: blur(.6px);
+}
+.nav-link:hover .lamp { opacity: .35; }
+.nav-link[aria-current='page'] .lamp, .nav-link.is-lit .lamp { opacity: 1; }
+
+/* Box accent edges (top and left bars) in graphite instead of the icon colour. */
+:is(.border-t-sky-500, .border-t-emerald-500, .border-t-amber-500, .border-t-violet-500, .border-t-rose-500, .border-t-cyan-500, .border-t-orange-500) { border-top-color: var(--color-primary); }
+:is(.border-l-sky-500, .border-l-emerald-500, .border-l-amber-500, .border-l-violet-500, .border-l-rose-500, .border-l-cyan-500, .border-l-orange-500) { border-left-color: var(--color-primary); }
+
+/* Small uppercase labels read better in the sans-serif than in the heading serif. */
+.font-heading.uppercase { font-family: var(--font-body); }
+
+/* Home hero: the capability honeycomb sits straight on the tower animation; a soft shadow keeps its text readable. */
+.hero-caps :is(h2, p, a) { text-shadow: 0 1px 2px rgb(0 0 0 / .85), 0 0 14px rgb(0 0 0 / .6); }
 
 /* ---------- Scroll reveal (no-op without JS or with reduced motion) ---------- */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .5s ease, transform .5s ease; transition-delay: var(--reveal-delay, 0s); }

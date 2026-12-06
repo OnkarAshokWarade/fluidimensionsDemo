@@ -1,0 +1,105 @@
+---
+// Tabbed layout for long Engineering pages: pick a section, then (where a section has several capabilities)
+// pick one capability, so only one short panel is on screen at a time. Without JavaScript everything shows
+// stacked. Content comes from src/data/engineering-docs.js.
+import { Icon } from 'astro-icon/components';
+import DocSection from './DocSection.astro';
+
+interface Props { sections: any[]; label: string; prefix: string }
+const { sections, label, prefix } = Astro.props;
+
+const tones = [
+  { num: 'bg-sky-600', head: 'bg-sky-50', border: 'border-sky-200', text: 'text-sky-700' },
+  { num: 'bg-emerald-600', head: 'bg-emerald-50', border: 'border-emerald-200', text: 'text-emerald-700' },
+  { num: 'bg-violet-600', head: 'bg-violet-50', border: 'border-violet-200', text: 'text-violet-700' },
+  { num: 'bg-amber-600', head: 'bg-amber-50', border: 'border-amber-200', text: 'text-amber-700' },
+  { num: 'bg-rose-600', head: 'bg-rose-50', border: 'border-rose-200', text: 'text-rose-700' },
+  { num: 'bg-cyan-600', head: 'bg-cyan-50', border: 'border-cyan-200', text: 'text-cyan-700' },
+];
+const tone = (i: number) => tones[i % tones.length];
+
+// A section with a list of capability cards gets one topic tab per card; any other blocks form an Overview tab.
+const groupsOf = (sec: any) => {
+  const cards = sec.blocks.find((b: any) => b.kind === 'cards');
+  if (!cards || cards.items.length < 2) return [{ key: 'all', label: sec.short, blocks: sec.blocks }];
+  const others = sec.blocks.filter((b: any) => b !== cards);
+  return [
+    ...(others.length ? [{ key: 'overview', label: 'Overview', blocks: others }] : []),
+    ...cards.items.map((c: any, k: number) => ({ key: `c${k}`, label: c.short ?? c.title, blocks: [{ kind: 'cards', start: k, items: [c] }] })),
+  ];
+};
+---
+<section id={`${prefix}-explorer`} class="scroll-mt-28" data-svc-root>
+  <div role="tablist" aria-label={label} class="grid grid-cols-2 gap-2.5 sm:grid-cols-4" data-svc-list hidden>
+    {sections.map((sec, i) => (
+      <button type="button" role="tab" id={`${prefix}-tab-${sec.id}`} aria-controls={`${prefix}-panel-${sec.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-svc-tab class="svc-tab flex min-h-[5.5rem] flex-col items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-2 py-3 text-center font-heading text-xs font-semibold leading-tight text-primary shadow-sm transition hover:border-accent/50 sm:text-[0.8rem]">
+        <span class={`flex h-9 w-9 items-center justify-center rounded-lg text-white ${tone(i).num}`}><Icon name={sec.icon} class="h-5 w-5" aria-hidden="true" /></span>
+        {sec.short}
+      </button>
+    ))}
+  </div>
+
+  <div class="mt-6 space-y-8">
+    {sections.map((sec, i) => {
+      const groups = groupsOf(sec);
+      return (
+        <article id={`${prefix}-panel-${sec.id}`} role="tabpanel" aria-labelledby={`${prefix}-tab-${sec.id}`} data-svc-panel class="overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-sm" data-sub-root>
+          <header class={`flex items-center gap-4 border-b px-6 py-5 ${tone(i).head} ${tone(i).border}`}>
+            <span class="h-9 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
+            <h2 class="min-w-0 font-heading text-xl font-bold text-primary">{sec.title}</h2>
+            <Icon name={sec.icon} class={`ml-auto hidden h-8 w-8 shrink-0 sm:block ${tone(i).text}`} aria-hidden="true" />
+          </header>
+          <div class="p-5 sm:p-7">
+            {groups.length > 1 && (
+              <div role="tablist" aria-label={`${sec.short} topics`} class="-mx-1 mb-6 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-sub-list hidden>
+                {groups.map((g, j) => (
+                  <button type="button" role="tab" id={`${prefix}-${sec.id}--tab-${g.key}`} aria-controls={`${prefix}-${sec.id}--${g.key}`} aria-selected={j === 0 ? 'true' : 'false'} data-sub-tab class="sub-tab shrink-0 rounded-lg border border-slate-300 bg-white px-4 py-2 font-heading text-sm font-semibold text-primary transition hover:border-accent/50">{g.label}</button>
+                ))}
+              </div>
+            )}
+            <div class="space-y-8">
+              {groups.map((g) => (
+                <div id={`${prefix}-${sec.id}--${g.key}`} role={groups.length > 1 ? 'tabpanel' : undefined} data-sub-panel><DocSection blocks={g.blocks} tone={i} /></div>
+              ))}
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+<style is:global>
+  .svc-tab[aria-selected='true'] { border-color: rgb(255 107 0 / .6); background: #fff7f0; box-shadow: 0 4px 14px rgb(75 78 83 / .12); }
+  .sub-tab[aria-selected='true'] { background: #4B4E53; border-color: #4B4E53; color: #fff; }
+</style>
+
+<script>
+  function wire(root: HTMLElement, listSel: string, tabSel: string, panelSel: string) {
+    const list = root.querySelector<HTMLElement>(listSel);
+    if (!list) return;
+    const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>(tabSel));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>(panelSel)).filter((p) => tabs.some((t) => t.getAttribute('aria-controls') === p.id));
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+      panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+      });
+    });
+    list.hidden = false;
+    select(tabs[0]);
+  }
+  document.querySelectorAll<HTMLElement>('[data-svc-root]').forEach((root) => {
+    if (root.dataset.wired) return;
+    root.dataset.wired = '1';
+    wire(root, '[data-svc-list]', '[data-svc-tab]', '[data-svc-panel]');
+    root.querySelectorAll<HTMLElement>('[data-sub-root]').forEach((sub) => wire(sub, '[data-sub-list]', '[data-sub-tab]', '[data-sub-panel]'));
+  });
+</script>

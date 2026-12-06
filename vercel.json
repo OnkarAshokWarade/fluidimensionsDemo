@@ -94,6 +94,11 @@
       "permanent": true
     },
     {
+      "source": "/about-us{/}?",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
       "source": "/cement{/}?",
       "destination": "/industries/cement/",
       "permanent": true

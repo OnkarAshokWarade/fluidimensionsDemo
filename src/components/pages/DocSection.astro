@@ -1,0 +1,158 @@
+---
+// Renders the structured blocks defined in src/data/engineering-docs.js (used by the Engineering Simulation,
+// Machine Learning & Data Intelligence and Software & Automation pages).
+import { Icon } from 'astro-icon/components';
+
+interface Props { blocks: any[]; tone?: number }
+const { blocks, tone: toneIndex = 0 } = Astro.props;
+
+const tones = [
+  { num: 'bg-sky-600', head: 'bg-sky-50', border: 'border-sky-200', bar: 'border-t-sky-500', text: 'text-sky-700' },
+  { num: 'bg-emerald-600', head: 'bg-emerald-50', border: 'border-emerald-200', bar: 'border-t-emerald-500', text: 'text-emerald-700' },
+  { num: 'bg-violet-600', head: 'bg-violet-50', border: 'border-violet-200', bar: 'border-t-violet-500', text: 'text-violet-700' },
+  { num: 'bg-amber-600', head: 'bg-amber-50', border: 'border-amber-200', bar: 'border-t-amber-500', text: 'text-amber-700' },
+  { num: 'bg-rose-600', head: 'bg-rose-50', border: 'border-rose-200', bar: 'border-t-rose-500', text: 'text-rose-700' },
+  { num: 'bg-cyan-600', head: 'bg-cyan-50', border: 'border-cyan-200', bar: 'border-t-cyan-500', text: 'text-cyan-700' },
+];
+const tone = (i: number) => tones[(i + toneIndex) % tones.length];
+const body = 'font-body text-base leading-relaxed text-slate-700';
+const h3 = 'font-heading text-lg font-bold text-primary';
+// A list item is either a plain string or a [label, text] pair.
+const label = (x: any) => (Array.isArray(x) ? x[0] : null);
+const text = (x: any) => (Array.isArray(x) ? x[1] : x);
+---
+<div class="space-y-8">
+  {blocks.map((b) => {
+    if (b.kind === 'h') return <h3 class="font-heading text-xl font-bold text-primary">{b.title}</h3>;
+
+    if (b.kind === 'p') return (
+      <div>
+        {b.title && <h3 class={h3}>{b.title}</h3>}
+        <div class={`${body} ${b.title ? 'mt-3' : ''} max-w-4xl space-y-3`}>{b.paras.map((p: string) => <p>{p}</p>)}</div>
+      </div>
+    );
+
+    if (b.kind === 'image') return (
+      <figure class="w-full overflow-hidden rounded-xl border border-slate-300 bg-white shadow-sm">
+        <img src={b.src} alt={b.alt} width={b.w} height={b.h} loading="lazy" decoding="async" class="h-auto w-full" />
+        {b.caption && <figcaption class="border-t border-slate-200 px-5 py-3 font-body text-sm text-slate-600">{b.caption}</figcaption>}
+      </figure>
+    );
+
+    if (b.kind === 'split') return (
+      <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+        <figure class="overflow-hidden rounded-xl border border-slate-300 bg-white shadow-sm">
+          <img src={b.image.src} alt={b.image.alt} width={b.image.w} height={b.image.h} loading="lazy" decoding="async" class="h-auto w-full" />
+          {b.image.caption && <figcaption class="border-t border-slate-200 px-5 py-3 font-body text-sm text-slate-600">{b.image.caption}</figcaption>}
+        </figure>
+        <div class="space-y-6">
+          {b.right.map((r: any) => r.kind === 'list' ? (
+            <div class="rounded-2xl border border-slate-300 bg-white p-6 shadow-sm">
+              {r.title && <h3 class={h3}>{r.title}</h3>}
+              <ul class="mt-4 space-y-3 font-body text-sm leading-relaxed text-slate-700">
+                {r.items.map((x: any) => <li class="flex gap-2.5"><Icon name="ion:checkmark-circle" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" /><span>{label(x) && <strong class="font-semibold text-primary">{label(x)}: </strong>}{text(x)}</span></li>)}
+              </ul>
+            </div>
+          ) : (
+            <div class="rounded-2xl border border-sky-200 bg-sky-50 p-6">
+              {r.title && <h3 class={h3}>{r.title}</h3>}
+              <div class={`${body} mt-3 space-y-3`}>{r.paras.map((p: string) => <p>{p}</p>)}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+
+    if (b.kind === 'list') return (
+      <div class="rounded-2xl border border-slate-300 bg-white p-6 shadow-sm">
+        {b.title && <h3 class={h3}>{b.title}</h3>}
+        {b.intro && <p class={`${body} ${b.title ? 'mt-2' : ''}`}>{b.intro}</p>}
+        <ul class={`mt-4 grid gap-x-8 gap-y-3 font-body text-sm leading-relaxed text-slate-700 ${b.cols === 2 ? 'md:grid-cols-2' : ''}`}>
+          {b.items.map((x: any) => (
+            <li class="flex gap-2.5"><Icon name="ion:checkmark-circle" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" /><span>{label(x) && <strong class="font-semibold text-primary">{label(x)}: </strong>}{text(x)}</span></li>
+          ))}
+        </ul>
+      </div>
+    );
+
+    if (b.kind === 'groups') return (
+      <div>
+        {b.title && <h3 class={h3}>{b.title}</h3>}
+        {b.intro && <p class={`${body} ${b.title ? 'mt-2' : ''} max-w-4xl`}>{b.intro}</p>}
+        <div class="mt-4 grid gap-5 md:grid-cols-2">
+          {b.groups.map((g: any, i: number) => (
+            <div class={`rounded-2xl border border-slate-300 border-t-4 bg-white p-5 shadow-sm ${tone(i).bar}`}>
+              <h4 class="font-heading text-base font-bold text-primary">{g.t}</h4>
+              <ul class="mt-3 space-y-2 font-body text-sm leading-relaxed text-slate-700">
+                {g.items.map((x: string) => <li class="flex gap-2.5"><Icon name="ion:chevron-forward" class={`mt-0.5 h-4 w-4 shrink-0 ${tone(i).text}`} aria-hidden="true" /><span>{x}</span></li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+
+    if (b.kind === 'stages') return (
+      <ol class="space-y-3">
+        {b.items.map(([title, desc]: string[], i: number) => (
+          <li class={`flex gap-4 rounded-xl border p-5 ${tone(i).head} ${tone(i).border}`}>
+            <span class={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-heading text-sm font-bold text-white ${tone(i).num}`}>{i + 1}</span>
+            <div><h3 class="font-heading text-base font-bold text-primary">{title}</h3><p class="mt-1 font-body text-sm leading-relaxed text-slate-700">{desc}</p></div>
+          </li>
+        ))}
+      </ol>
+    );
+
+    if (b.kind === 'cards') return (
+      <div class="space-y-6">
+        {b.items.map((c: any, i0: number) => { const i = i0 + (b.start ?? 0); return (
+          <article class={`overflow-hidden rounded-2xl border border-slate-300 border-t-4 bg-white shadow-sm ${tone(i).bar}`}>
+            <header class={`flex items-center gap-3 border-b px-6 py-4 ${tone(i).head} ${tone(i).border}`}>
+              {!/^[0-9]/.test(c.title) && <span class={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-heading text-sm font-bold text-white ${tone(i).num}`}>{i + 1}</span>}
+              <h3 class="font-heading text-lg font-bold text-primary">{c.title}</h3>
+            </header>
+            <div class="space-y-4 p-6">
+              {c.lead && <p class="font-heading text-base font-semibold leading-snug text-primary">{c.lead}</p>}
+              <div class={`${body} space-y-3`}>{(c.paras ?? []).map((p: string) => <p>{p}</p>)}</div>
+              {c.subtitle && <h4 class="font-heading text-base font-bold text-primary">{c.subtitle}</h4>}
+              {c.intro && <p class={body}>{c.intro}</p>}
+              {c.items && (
+                <ul class="grid gap-3 rounded-xl bg-slate-50 p-4 font-body text-sm leading-relaxed text-slate-700 md:grid-cols-2">
+                  {c.items.map((x: any) => (
+                    <li class="flex gap-2.5"><Icon name="ion:checkmark-circle" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" /><span>{label(x) && <strong class="font-semibold text-primary">{label(x)}: </strong>}{text(x)}</span></li>
+                  ))}
+                </ul>
+              )}
+              {(c.after ?? []).map((a: any) => (
+                <div>
+                  <p class={body}>{a.intro}</p>
+                  <ul class="mt-2 space-y-1.5 font-body text-sm text-slate-700">{a.items.map((x: string) => <li class="flex gap-2.5"><Icon name="ion:chevron-forward" class="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{x}</li>)}</ul>
+                </div>
+              ))}
+              {c.groups && (
+                <div class="grid gap-4 md:grid-cols-2">
+                  {c.groups.map((g: any) => (
+                    <div class="rounded-xl bg-slate-50 p-4">
+                      <h5 class="font-heading text-sm font-bold text-primary">{g.t}</h5>
+                      <ul class="mt-2 space-y-1.5 font-body text-sm text-slate-700">{g.items.map((x: string) => <li class="flex gap-2.5"><Icon name="ion:chevron-forward" class="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{x}</li>)}</ul>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {(c.closing ?? []).length > 0 && <div class={`${body} space-y-3`}>{c.closing.map((p: string) => <p>{p}</p>)}</div>}
+            </div>
+          </article>
+        ); })}
+      </div>
+    );
+
+    if (b.kind === 'callout') return (
+      <div class="rounded-2xl border border-sky-200 bg-sky-50 p-6 sm:p-8">
+        {b.title && <h3 class={h3}>{b.title}</h3>}
+        <div class={`${body} ${b.title ? 'mt-3' : ''} max-w-4xl space-y-3`}>{b.paras.map((p: string) => <p>{p}</p>)}</div>
+        {b.tagline && <p class="mt-5 font-heading text-base font-bold leading-snug text-primary">{b.tagline}</p>}
+      </div>
+    );
+    return null;
+  })}
+</div>

@@ -1,26 +1,128 @@
 ---
+// Selected experience as a case-study viewer: a numbered index of projects on the left (with an industry filter)
+// and one large "case file" on the right showing the key result, the story and a link. Without JS all cases show.
 import { Icon } from 'astro-icon/components';
 import SectionHeading from './SectionHeading.astro';
 import { experienceSection as content } from '../../data/home';
+
+// Static class strings so Tailwind can see them.
+const dotOf: Record<string, string> = { Cement: 'bg-amber-500', Pharmaceuticals: 'bg-emerald-500', 'Oil & Gas': 'bg-sky-500' };
+const dot = (sec: string) => dotOf[sec] ?? 'bg-violet-500';
+const projects = content.projects;
+const sectors = [...new Set(projects.map((p) => p.sec))];
 ---
 <section id="experience" aria-labelledby="experience-heading" class="bg-brand-bg py-20 sm:py-24 lg:py-28">
   <div class="site-container">
     <SectionHeading id="experience-heading" eyebrow="Selected experience" title={content.heading} intro={content.intro} />
-    <ul class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {content.projects.map((project, index) => (
-        <li class="reveal" style={`--reveal-delay:${(index % 3) * 0.05}s`}>
-          <article class="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div class="flex flex-wrap gap-2">
-              <span class="rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-secondary">{project.sec}</span>
-              <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">{project.cap}</span>
-            </div>
-            <p class="mt-4 font-heading text-2xl font-bold leading-tight text-primary">{project.big}</p>
-            <h3 class="mt-2 font-heading text-base font-semibold text-slate-800">{project.t}</h3>
-            <p class="mt-2 flex-1 font-body text-sm leading-relaxed text-slate-600">{project.d}</p>
-            <a href={project.to} class="mt-5 inline-flex items-center gap-1 font-heading text-xs font-bold text-secondary hover:text-accent">Read more <Icon name="ion:arrow-forward" class="h-4 w-4" aria-hidden="true" /></a>
-          </article>
-        </li>
-      ))}
-    </ul>
+
+    <div class="reveal grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-10" data-exp>
+      <!-- Left: case index -->
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter cases by industry">
+          <button type="button" data-filter="all" aria-pressed="true" class="exp-filter rounded-full border border-slate-300 bg-white px-3.5 py-1.5 font-heading text-xs font-semibold text-primary transition hover:border-accent">All industries</button>
+          {sectors.map((s) => (
+            <button type="button" data-filter={s} aria-pressed="false" class="exp-filter inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 py-1.5 font-heading text-xs font-semibold text-primary transition hover:border-accent"><span class={`h-2 w-2 rounded-full ${dot(s)}`} aria-hidden="true"></span>{s}</button>
+          ))}
+        </div>
+
+        <div role="tablist" aria-label="Case studies" aria-orientation="vertical" class="mt-5 border-t border-slate-300">
+          {projects.map((p, i) => (
+            <button type="button" role="tab" id={`exp-tab-${i}`} aria-controls={`exp-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-exp-tab={i} data-sector={p.sec}
+              class="exp-tab group relative grid w-full grid-cols-[minmax(0,1fr)_1rem] items-center gap-3 border-b border-slate-200 py-4 pl-3 pr-2 text-left transition-colors hover:bg-white">
+              <span class="exp-mark absolute inset-y-3 left-0 w-[3px] rounded-full bg-accent" aria-hidden="true"></span>
+              <span class="min-w-0">
+                <span class="flex items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-widest text-slate-500"><span class={`h-1.5 w-1.5 rounded-full ${dot(p.sec)}`} aria-hidden="true"></span>{p.sec}</span>
+                <span class="mt-1 block font-heading text-sm font-semibold leading-snug text-primary">{p.t}</span>
+              </span>
+              <Icon name="ion:chevron-forward" class="h-4 w-4 text-slate-300 transition group-hover:translate-x-0.5 group-aria-selected:text-accent" aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right: case file -->
+      <div class="relative flex min-w-0 flex-col overflow-hidden rounded-3xl bg-primary text-white shadow-xl lg:self-center">
+        <div class="cfd-grid pointer-events-none absolute inset-0 opacity-[0.07]" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/15 blur-[90px]" aria-hidden="true"></div>
+        <div class="relative flex-1">
+          {projects.map((p, i) => (
+            <article role="tabpanel" id={`exp-panel-${i}`} aria-labelledby={`exp-tab-${i}`} tabindex="0" class:list={['exp-panel flex h-full flex-col p-6 sm:p-7', i === 0 && 'is-active']}>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-full border border-white/15 px-2.5 py-1 text-[0.7rem] font-medium text-slate-300">{p.cap}</span>
+              </div>
+              <p class="mt-5 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-slate-400">Key result</p>
+              <p class="mt-1.5 break-words font-heading text-[clamp(1.6rem,3vw,2.4rem)] font-black leading-[1.05] text-accent">{p.big}</p>
+              <h3 class="exp-title mt-6 max-w-xl font-heading text-xl font-bold leading-snug sm:text-2xl">{p.t}</h3>
+              <p class="mt-3 max-w-xl font-body text-sm leading-relaxed text-slate-300">{p.d}</p>
+              <a href={p.to} class="mt-auto inline-flex w-fit items-center gap-2 border-b-2 border-accent pb-0.5 pt-5 font-heading text-[0.8rem] font-semibold text-white transition hover:text-accent">Read the full story <Icon name="ion:arrow-forward" class="h-4 w-4" aria-hidden="true" /></a>
+            </article>
+          ))}
+        </div>
+        <div class="relative flex items-center justify-end border-t border-white/10 px-6 py-3 sm:px-7" data-exp-nav hidden>
+          <div class="flex gap-2">
+            <button type="button" data-exp-prev class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"><Icon name="ion:chevron-back" class="h-4 w-4" aria-hidden="true" /><span class="sr-only">Previous case</span></button>
+            <button type="button" data-exp-next class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"><Icon name="ion:chevron-forward" class="h-4 w-4" aria-hidden="true" /><span class="sr-only">Next case</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
+
+<style is:global>
+  .exp-filter[aria-pressed='true'] { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+  .exp-tab .exp-mark { transform: scaleY(0); transition: transform .35s ease; }
+  .exp-tab[aria-selected='true'] { background: #fff; }
+  .exp-tab[aria-selected='true'] .exp-mark { transform: scaleY(1); }
+  .exp-tab:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+  .js .exp-panel:not(.is-active) { display: none; }
+  /* The case title is already shown in the list beside the card, so keep it for screen readers only. */
+  .js .exp-panel .exp-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .js .exp-panel.is-active { animation: exp-in .45s ease both; }
+  .js .exp-panel.is-active > * { animation: exp-rise .5s ease both; }
+  .js .exp-panel.is-active > *:nth-child(2), .js .exp-panel.is-active > *:nth-child(3) { animation-delay: .06s; }
+  .js .exp-panel.is-active > *:nth-child(4), .js .exp-panel.is-active > *:nth-child(5) { animation-delay: .12s; }
+  .exp-panel + .exp-panel { border-top: 1px solid rgb(255 255 255 / .1); }
+  .js .exp-panel + .exp-panel { border-top: 0; }
+  @keyframes exp-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes exp-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .js .exp-panel.is-active, .js .exp-panel.is-active > * { animation: none; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-exp]');
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-exp-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('.exp-panel'));
+    const filters = Array.from(root.querySelectorAll<HTMLButtonElement>('.exp-filter'));
+    root.querySelector<HTMLElement>('[data-exp-nav]')!.hidden = false;
+    let cur = 0;
+    const visible = () => tabs.filter((t) => !t.hidden);
+    const select = (i: number, focus = false) => {
+      cur = i;
+      tabs.forEach((t, j) => { const on = j === i; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+      panels.forEach((p, j) => p.classList.toggle('is-active', j === i));
+      if (focus) tabs[i].focus();
+    };
+    const step = (dir: number, focus = false) => {
+      const list = visible(); const at = list.indexOf(tabs[cur]);
+      const next = list[(at + dir + list.length) % list.length];
+      select(tabs.indexOf(next), focus);
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); step(1, true); }
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); step(-1, true); }
+      });
+    });
+    root.querySelector('[data-exp-prev]')!.addEventListener('click', () => step(-1));
+    root.querySelector('[data-exp-next]')!.addEventListener('click', () => step(1));
+    filters.forEach((f) => f.addEventListener('click', () => {
+      const v = f.dataset.filter!;
+      filters.forEach((b) => b.setAttribute('aria-pressed', String(b === f)));
+      tabs.forEach((t) => { t.hidden = v !== 'all' && t.dataset.sector !== v; });
+      if (tabs[cur].hidden) select(tabs.indexOf(visible()[0]));
+    }));
+  }
+</script>

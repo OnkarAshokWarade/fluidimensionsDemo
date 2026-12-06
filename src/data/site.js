@@ -17,6 +17,22 @@ export const SITE = {
 
 export const CONTACT_PATH = '/contact/';
 
+// Company contact details, shown on the Contact page, in the footer and in search-engine data.
+export const CONTACT = {
+  email: 'vivek@fluidimensions.com',
+  phone: '+91 98100 13940',
+  phoneHref: 'tel:+919810013940',
+  address: {
+    lines: ['66, Gulmohar, off Pancard Club Road', 'Veerbhadra Nagar, Baner', 'Pune, Maharashtra 411069'],
+    street: '66, Gulmohar, off Pancard Club Road, Veerbhadra Nagar, Baner',
+    locality: 'Pune',
+    region: 'Maharashtra',
+    postalCode: '411069',
+    country: 'IN',
+  },
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=66+Gulmohar+Pancard+Club+Road+Veerbhadra+Nagar+Baner+Pune+411069',
+};
+
 const suffix = ` | ${SITE.name}`;
 
 // Engineering capability pages (the "Engineering" dropdown).
@@ -27,9 +43,9 @@ export const capabilityPages = [
     h1: 'Engineering Simulation',
     title: `Engineering Simulation Services: CFD & FEA${suffix}`,
     description:
-      'CFD, FEA and multiphysics analysis to understand complex flow, thermal, structural and equipment behaviour in industrial processes.',
+      'CFD, FEA, multiphase, combustion and multiphysics simulation to understand complex physical processes and improve equipment and process performance.',
     intro:
-      'CFD, FEA and multiphysics analysis to understand complex flow, thermal, structural and equipment behaviour.',
+      'Understanding Complex Physical Processes. Improving Engineering Performance.',
   },
   {
     path: '/machine-learning-data-intelligence/',
@@ -75,21 +91,12 @@ export const capabilityPages = [
 export const industryPages = [
   {
     path: '/industries/chemical-process/',
-    label: 'Chemical & Process',
+    label: 'Chemical Process',
     h1: 'Chemical & Process Industry',
     title: `Chemical Process Engineering Solutions${suffix}`,
     description:
       'Engineering solutions for chemical and process industries: process and equipment design, performance improvement, quality and digital twins.',
     intro: 'Engineering Better Processes. Driving Performance.',
-  },
-  {
-    path: '/industries/pharmaceuticals/',
-    label: 'Pharmaceuticals',
-    h1: 'Pharmaceutical Industry',
-    title: `Pharmaceutical Process & Reactor Modelling${suffix}`,
-    description:
-      'Reactor and bioreactor engineering, scale-up, crystallisation, process modelling and performance prediction for pharmaceutical manufacturing.',
-    intro: 'Improving Process Understanding. Enabling Better Manufacturing Decisions.',
   },
   {
     path: '/industries/cement/',
@@ -101,13 +108,13 @@ export const industryPages = [
     intro: 'Improving Plant Performance. Reducing Energy Consumption and Emissions.',
   },
   {
-    path: '/industries/steel-metals/',
-    label: 'Steel & Metals',
-    h1: 'Steel & Metals Industry',
-    title: `Steel & Metals Engineering Solutions${suffix}`,
+    path: '/industries/pharmaceuticals/',
+    label: 'Pharmaceuticals',
+    h1: 'Pharmaceutical Industry',
+    title: `Pharmaceutical Process & Reactor Modelling${suffix}`,
     description:
-      'Engineering solutions for steel and metals: thermal process optimisation, furnaces, process monitoring and operating performance.',
-    intro: 'Engineering Smarter Production. Strengthening Performance.',
+      'Reactor and bioreactor engineering, scale-up, crystallisation, process modelling and performance prediction for pharmaceutical manufacturing.',
+    intro: 'Improving Process Understanding. Enabling Better Manufacturing Decisions.',
   },
   {
     path: '/industries/oil-gas/',
@@ -117,6 +124,15 @@ export const industryPages = [
     description:
       'Separators, tank mixing, multiphase equipment, combustion, fire modelling and structural analysis for oil and gas facilities.',
     intro: 'Understanding Complex Engineering Challenges. Improving Equipment and Process Performance.',
+  },
+  {
+    path: '/industries/steel-metals/',
+    label: 'Steel & Metals',
+    h1: 'Steel & Metals Industry',
+    title: `Steel & Metals Engineering Solutions${suffix}`,
+    description:
+      'Engineering solutions for steel and metals: thermal process optimisation, furnaces, process monitoring and operating performance.',
+    intro: 'Engineering Smarter Production. Strengthening Performance.',
   },
   {
     path: '/industries/automotive/',
@@ -157,7 +173,7 @@ export const industryPages = [
 ];
 
 export const aboutPage = {
-  path: '/about-us/',
+  path: '/about/',
   label: 'About Us',
   h1: 'About FluiDimensions',
   title: `About Us: Engineering Expertise & Approach${suffix}`,
@@ -181,9 +197,9 @@ export const technologiesPage = {
 
 export const cafePage = {
   path: '/engineering-cafe/',
-  label: 'Engineering Cafe',
-  h1: 'Engineering Cafe',
-  title: `Engineering Cafe: Technical Conversations${suffix}`,
+  label: 'Engineering Café',
+  h1: 'Engineering Café',
+  title: `Engineering Café: Technical Conversations${suffix}`,
   description:
     'A space for engineering conversations, technical questions and the exchange of ideas on process, modelling and equipment challenges.',
   intro:

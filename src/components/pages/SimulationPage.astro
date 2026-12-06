@@ -1,0 +1,280 @@
+---
+import OnThisPage from './OnThisPage.astro';
+// Engineering Simulation page body. Content lives in src/data/simulation.js.
+import { Icon } from 'astro-icon/components';
+import Cta from './Cta.astro';
+import { CONTACT_BUSINESS } from '../../data/site';
+import DocSection from './DocSection.astro';
+import { simServicesIntro, simServices } from '../../data/engineering-docs';
+import { simIntro, simWhy, simApproach, simNeeds, simDeliver, simIndustries, simRelated, simFaq, simCta } from '../../data/simulation';
+
+const tones = [
+  { num: 'bg-sky-600', head: 'bg-sky-50', border: 'border-sky-200', bar: 'border-t-sky-500', text: 'text-sky-700' },
+  { num: 'bg-emerald-600', head: 'bg-emerald-50', border: 'border-emerald-200', bar: 'border-t-emerald-500', text: 'text-emerald-700' },
+  { num: 'bg-violet-600', head: 'bg-violet-50', border: 'border-violet-200', bar: 'border-t-violet-500', text: 'text-violet-700' },
+  { num: 'bg-amber-600', head: 'bg-amber-50', border: 'border-amber-200', bar: 'border-t-amber-500', text: 'text-amber-700' },
+  { num: 'bg-rose-600', head: 'bg-rose-50', border: 'border-rose-200', bar: 'border-t-rose-500', text: 'text-rose-700' },
+  { num: 'bg-cyan-600', head: 'bg-cyan-50', border: 'border-cyan-200', bar: 'border-t-cyan-500', text: 'text-cyan-700' },
+];
+const tone = (i: number) => tones[i % tones.length];
+
+// Split a service's blocks into short topic tabs. A heading attaches to the block that follows it.
+const groupBlocks = (blocks: any[]) => {
+  const order = ['Overview', 'Capabilities', 'Challenges', 'Applications', 'Our approach'];
+  const map: Record<string, any[]> = {};
+  const labelOf = (b: any) =>
+    b.kind === 'cards' ? 'Capabilities'
+    : b.kind === 'callout' ? 'Our approach'
+    : (b.kind === 'list' || b.kind === 'groups') && /challenge/i.test(b.title ?? '') ? 'Challenges'
+    : (b.kind === 'list' || b.kind === 'groups') && /application/i.test(b.title ?? '') ? 'Applications'
+    : 'Overview';
+  let pending: any[] = [];
+  for (const b of blocks) {
+    if (b.kind === 'h') { pending.push(b); continue; }
+    const k = labelOf(b);
+    (map[k] ??= []).push(...pending, b);
+    pending = [];
+  }
+  return order.filter((k) => map[k]).map((k) => ({ key: k.toLowerCase().replace(/\s+/g, '-'), label: k, blocks: map[k] }));
+};
+
+const toc = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'why', label: 'Why simulation' },
+  { id: 'services', label: 'Our services' },
+  { id: 'approach', label: 'Our approach' },
+  { id: 'information', label: 'Information we need' },
+  { id: 'deliver', label: 'What we deliver' },
+  { id: 'industries', label: 'Across industries' },
+  { id: 'related', label: 'Related services' },
+  { id: 'faq', label: 'FAQ' },
+];
+
+// Main points only: the page shows a short selection of the content in src/data/simulation.js.
+const TOP = 6;
+const faq = [0, 1, 3, 4, simFaq.length - 1].map((k) => simFaq[k]);
+const deliverItems = [0, 3, 4, 5, 6, 7].map((k) => simDeliver.items[k]);
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+
+const h2 = 'font-heading text-2xl font-bold text-primary sm:text-3xl';
+const eyebrow = 'text-sm font-bold uppercase tracking-widest text-accent';
+const body = 'font-body text-base leading-relaxed text-slate-700';
+const check = 'flex gap-2.5';
+---
+<script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+<div class="grid grid-cols-1 gap-10 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-12">
+  <OnThisPage entries={toc} />
+
+  <div class="min-w-0 space-y-16">
+    <!-- Overview -->
+    <section id="overview" class="scroll-mt-28 rounded-2xl border border-sky-200 bg-sky-50 p-6 sm:p-8">
+      <h2 class={eyebrow}>Overview</h2>
+      <div class={`${body} mt-3 space-y-3`}>{simIntro.paragraphs.filter((_, k) => k !== 1).map((p) => <p>{p}</p>)}</div>
+      <ol class="mt-6 flex flex-wrap items-center gap-2" aria-label="Our approach in four words">
+        {simIntro.tagline.map((word, i) => (
+          <li class="flex items-center gap-2">
+            <span class={`rounded-full px-3.5 py-1.5 font-heading text-sm font-bold text-white ${tone(i).num}`}>{word}</span>
+            {i < simIntro.tagline.length - 1 && <Icon name="ion:arrow-forward" class="h-4 w-4 text-slate-400" aria-hidden="true" />}
+          </li>
+        ))}
+      </ol>
+      <div class="mt-7 flex flex-col gap-3 min-[480px]:flex-row">
+        <a href={CONTACT_BUSINESS} class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent px-6 font-heading text-sm font-semibold text-white shadow-md transition hover:bg-accent-dark">Discuss an Engineering Challenge <Icon name="ion:arrow-forward" class="h-4 w-4" aria-hidden="true" /></a>
+        <a href="/#capabilities" class="inline-flex min-h-12 items-center justify-center rounded-lg border border-primary/25 bg-white px-6 font-heading text-sm font-semibold text-primary transition hover:border-accent hover:text-accent">Explore Our Engineering Services</a>
+      </div>
+    </section>
+
+    <!-- Why simulation -->
+    <section id="why" class="scroll-mt-28">
+      <p class={eyebrow}>Why simulation</p>
+      <h2 class={`${h2} mt-2`}>{simWhy.heading}</h2>
+      <div class={`${body} mt-4 max-w-3xl space-y-3`}>{simWhy.paragraphs.slice(0, 1).map((p) => <p>{p}</p>)}</div>
+      <div class="mt-6 rounded-2xl border border-slate-300 bg-white p-6 shadow-sm">
+        <p class="font-heading text-base font-bold text-primary">{simWhy.helpIntro}</p>
+        <ul class="mt-4 grid gap-x-8 gap-y-2.5 font-body text-sm text-slate-700 md:grid-cols-2">
+          {simWhy.help.slice(0, TOP).map((x) => <li class={check}><Icon name="ion:checkmark-circle" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />{x}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Services: pick a service, then a topic, so only one short panel is on screen at a time -->
+    <section id="services" class="scroll-mt-28" aria-labelledby="caps-heading" data-svc-root>
+      <p class={eyebrow}>{simServicesIntro.eyebrow}</p>
+      <h2 id="caps-heading" class={`${h2} mt-2`}>{simServicesIntro.heading}</h2>
+      <p class={`${body} mt-3 max-w-3xl`}>{simServicesIntro.lead} Choose a service to explore it.</p>
+
+      <div role="tablist" aria-label="Engineering simulation services" class="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7" data-svc-list hidden>
+        {simServices.map((c, i) => (
+          <button type="button" role="tab" id={`svc-tab-${c.id}`} aria-controls={`svc-panel-${c.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-svc-tab class="svc-tab flex min-h-[5.5rem] flex-col items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-2 py-3 text-center font-heading text-xs font-semibold leading-tight text-primary shadow-sm transition hover:border-accent/50 sm:text-[0.8rem]">
+            <span class={`flex h-9 w-9 items-center justify-center rounded-lg text-white ${tone(i).num}`}><Icon name={c.icon} class="h-5 w-5" aria-hidden="true" /></span>
+            {c.short}
+          </button>
+        ))}
+      </div>
+
+      <div class="mt-6 space-y-8">
+        {simServices.map((c, i) => {
+          const groups = groupBlocks(c.blocks);
+          return (
+            <article id={`svc-panel-${c.id}`} role="tabpanel" aria-labelledby={`svc-tab-${c.id}`} data-svc-panel class="overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-sm" data-sub-root>
+              <header class={`flex items-center gap-4 border-b px-6 py-5 ${tone(i).head} ${tone(i).border}`}>
+                <span class="h-9 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
+                <div class="min-w-0">
+                  <h3 class="font-heading text-xl font-bold text-primary">{c.title}</h3>
+                  <p class="font-body text-sm font-medium text-slate-600">{c.subtitle}</p>
+                </div>
+                <Icon name={c.icon} class={`ml-auto hidden h-8 w-8 shrink-0 sm:block ${tone(i).text}`} aria-hidden="true" />
+              </header>
+              <div class="p-5 sm:p-7">
+                {groups.length > 1 && (
+                  <div role="tablist" aria-label={`${c.short} topics`} class="-mx-1 mb-6 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-sub-list hidden>
+                    {groups.map((g, j) => (
+                      <button type="button" role="tab" id={`${c.id}--tab-${g.key}`} aria-controls={`${c.id}--${g.key}`} aria-selected={j === 0 ? 'true' : 'false'} data-sub-tab class="sub-tab shrink-0 rounded-lg border border-slate-300 bg-white px-4 py-2 font-heading text-sm font-semibold text-primary transition hover:border-accent/50">{g.label}</button>
+                    ))}
+                  </div>
+                )}
+                <div class="space-y-8">
+                  {groups.map((g) => (
+                    <div id={`${c.id}--${g.key}`} role={groups.length > 1 ? 'tabpanel' : undefined} data-sub-panel><DocSection blocks={g.blocks} tone={i} /></div>
+                  ))}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Approach -->
+    <section id="approach" class="scroll-mt-28">
+      <p class={eyebrow}>Our approach</p>
+      <h2 class={`${h2} mt-2`}>{simApproach.heading}</h2>
+      <div class={`${body} mt-4 max-w-3xl space-y-3`}>{simApproach.paragraphs.slice(0, 1).map((p) => <p>{p}</p>)}</div>
+      <ol class="mt-8 grid gap-5 md:grid-cols-2">
+        {simApproach.steps.map(([title, paras], i) => (
+          <li class={`rounded-2xl border border-slate-300 border-t-4 bg-white p-6 shadow-sm ${tone(i).bar}`}>
+            <div class="flex items-center gap-3"><span class={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-heading text-sm font-bold text-white ${tone(i).num}`}>{i + 1}</span><h3 class="font-heading text-base font-bold text-primary">{title}</h3></div>
+            <div class="mt-3 space-y-2 font-body text-sm leading-relaxed text-slate-600">{(paras as string[]).slice(0, 1).map((p) => <p>{p}</p>)}</div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Information we need -->
+    <section id="information" class="scroll-mt-28">
+      <p class={eyebrow}>Getting started</p>
+      <h2 class={`${h2} mt-2`}>{simNeeds.heading}</h2>
+      <div class={`${body} mt-4 max-w-3xl space-y-3`}>{simNeeds.paragraphs.slice(0, 1).map((p) => <p>{p}</p>)}</div>
+      <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-300 bg-white shadow-sm">
+        <table class="w-full min-w-[34rem] text-left text-sm">
+          <thead class="bg-primary text-xs font-bold uppercase tracking-wider text-white"><tr><th scope="col" class="px-5 py-3.5">Information</th><th scope="col" class="px-5 py-3.5">Examples</th></tr></thead>
+          <tbody class="divide-y divide-slate-200">
+            {simNeeds.rows.map(([info, ex], i) => <tr class={i % 2 ? 'bg-sky-50/60' : ''}><th scope="row" class="px-5 py-4 font-semibold text-primary">{info}</th><td class="px-5 py-4 text-slate-700">{ex}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- What we deliver -->
+    <section id="deliver" class="scroll-mt-28 rounded-2xl bg-primary px-6 py-10 text-white sm:px-10">
+      <p class="text-sm font-bold uppercase tracking-widest text-accent">Deliverables</p>
+      <h2 class="mt-2 font-heading text-2xl font-bold sm:text-3xl">{simDeliver.heading}</h2>
+      <div class="mt-4 max-w-3xl space-y-2 font-body text-base leading-relaxed text-slate-300">{simDeliver.paragraphs.slice(0, 1).map((p) => <p>{p}</p>)}</div>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {deliverItems.map((x) => <li class="flex gap-2.5 rounded-xl border border-white/15 bg-white/10 p-4 font-body text-sm text-slate-100"><Icon name="ion:checkmark-circle" class="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{x}</li>)}
+      </ul>
+    </section>
+
+    <!-- Industries -->
+    <section id="industries" class="scroll-mt-28">
+      <p class={eyebrow}>Industries</p>
+      <h2 class={`${h2} mt-2`}>{simIndustries.heading}</h2>
+      <p class={`${body} mt-4 max-w-3xl`}>{simIndustries.intro}</p>
+      <ul class="mt-6 grid gap-5 md:grid-cols-2">
+        {simIndustries.items.map(([title, text, to, icon], i) => (
+          <li><a href={to} class={`group flex h-full gap-4 rounded-2xl border border-slate-300 border-t-4 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg ${tone(i).bar}`}>
+            <span class={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white ${tone(i).num}`}><Icon name={icon} class="h-5 w-5" aria-hidden="true" /></span>
+            <span><span class="block font-heading text-base font-bold text-primary group-hover:text-accent">{title}</span><span class="mt-1.5 block font-body text-sm leading-relaxed text-slate-600">{text}</span></span>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Related -->
+    <section id="related" class="scroll-mt-28">
+      <p class={eyebrow}>Related services</p>
+      <h2 class={`${h2} mt-2`}>{simRelated.heading}</h2>
+      <p class={`${body} mt-4 max-w-3xl`}>{simRelated.intro}</p>
+      <ul class="mt-6 grid gap-5 md:grid-cols-2">
+        {simRelated.items.map(([title, text, to], i) => (
+          <li><a href={to} class={`group flex h-full flex-col rounded-2xl border border-slate-300 border-t-4 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg ${tone(i + 2).bar}`}>
+            <span class="font-heading text-base font-bold text-primary group-hover:text-accent">{title}</span>
+            <span class="mt-2 flex-1 font-body text-sm leading-relaxed text-slate-600">{text}</span>
+            <span class="mt-4 inline-flex items-center gap-1 font-heading text-sm font-bold text-secondary group-hover:text-accent">Learn more <Icon name="ion:arrow-forward" class="h-4 w-4" aria-hidden="true" /></span>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="scroll-mt-28">
+      <p class={eyebrow}>FAQ</p>
+      <h2 class={`${h2} mt-2`}>Frequently Asked Questions</h2>
+      <div class="mt-6 divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-sm">
+        {faq.map(([q, a], i) => (
+          <details class="group" open={i === 0}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-heading text-base font-semibold text-primary transition hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
+              {q}
+              <Icon name="ion:chevron-down" class="h-5 w-5 shrink-0 text-slate-400 transition group-open:rotate-180 group-open:text-accent" aria-hidden="true" />
+            </summary>
+            <p class="px-6 pb-5 font-body text-sm leading-relaxed text-slate-700">
+              {i === faq.length - 1 ? <>The software and numerical methods are selected according to the application and project requirements. Visit our <a href="/engineering-technologies-software/" class="font-semibold text-secondary underline underline-offset-2 hover:text-accent">Engineering Technologies &amp; Software</a> section to learn more about the engineering platforms and tools we work with.</> : a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</div>
+<Cta heading={simCta.heading} text={simCta.text} label={simCta.label} />
+
+
+<style is:global>
+  .svc-tab[aria-selected='true'] { border-color: rgb(255 107 0 / .6); background: #fff7f0; box-shadow: 0 4px 14px rgb(75 78 83 / .12); }
+  .sub-tab[aria-selected='true'] { background: #4B4E53; border-color: #4B4E53; color: #fff; }
+</style>
+
+<script>
+  // Progressive enhancement: without JavaScript every service and topic shows stacked; with it, one at a time.
+  function wire(root: HTMLElement, listSel: string, tabSel: string, panelSel: string) {
+    const list = root.querySelector<HTMLElement>(listSel);
+    if (!list) return;
+    const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>(tabSel));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>(panelSel)).filter((p) => tabs.some((t) => t.getAttribute('aria-controls') === p.id));
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+      panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+      });
+    });
+    list.hidden = false;
+    select(tabs[0]);
+  }
+  document.querySelectorAll<HTMLElement>('[data-svc-root]').forEach((root) => {
+    wire(root, '[data-svc-list]', '[data-svc-tab]', '[data-svc-panel]');
+    root.querySelectorAll<HTMLElement>('[data-sub-root]').forEach((sub) => wire(sub, '[data-sub-list]', '[data-sub-tab]', '[data-sub-panel]'));
+  });
+</script>
