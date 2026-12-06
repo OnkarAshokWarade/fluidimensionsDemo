@@ -1,25 +1,19 @@
 ---
-// Right-hand showcase for the cement page: four live 3D simulations (kiln burner flame, calciner, cyclone, ESP).
+// Right-hand showcase for the industry pages: simulation result images (data in src/data/showcase-industries.js).
 // One at a time; a new one swings in every 3 seconds while the previous one swings out.
-import Sim3D from '../Sim3D.astro';
-import CycloneViz from '../CycloneViz.astro';
 
-const slides = [
-  { key: 'kiln', tag: 'Combustion', title: 'Kiln burner flame', text: 'Flame shape and temperature along the rotary kiln', label: 'Animated 3D rotary cement kiln with the burner flame along its axis, coloured from white-hot to dark red.' },
-  { key: 'calciner', tag: 'Emissions', title: 'Calciner', text: 'Tertiary air, coal and raw meal mixing as gas rises through the calciner', label: 'Animated 3D calciner with gas swirling up the riser from the tertiary air duct, coloured by temperature.' },
-  { key: 'cyclone', tag: 'Equipment', title: 'Preheater cyclone', text: 'Gas spiralling in a cyclone while collected dust falls to the hopper', label: '' },
-  { key: 'esp', tag: 'Equipment', title: 'ESP inlet flow', text: 'Guide vanes and a distribution screen spreading gas across the precipitator', label: 'Animated 3D electrostatic precipitator inlet with guide vanes and a distribution screen spreading the gas flow, coloured by speed.' },
-] as const;
+interface Props { slides: any[]; sub?: string }
+const { slides, sub = 'Simulation views of industrial equipment' } = Astro.props;
 ---
-<aside class="cement-sim ml-auto w-full max-w-sm overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-xl" data-sim-show aria-label="Simulation examples">
+<aside class="ml-auto w-full max-w-sm overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-xl" data-sim-show aria-label="Simulation examples">
   <div class="border-b border-slate-200 px-5 py-3">
     <p class="font-heading text-xs font-bold uppercase tracking-widest text-accent">Simulation examples</p>
-    <p class="mt-1 font-body text-xs text-slate-500">Live 3D views of cement equipment</p>
+    <p class="mt-1 font-body text-xs text-slate-500">{sub}</p>
   </div>
-  <div class="relative aspect-[16/9] overflow-hidden bg-ink [perspective:900px]">
+  <div class="relative aspect-[16/9] overflow-hidden bg-white [perspective:900px]">
     {slides.map((s, i) => (
       <div class="sim-slide absolute inset-0" data-slide data-active={i === 0 ? '' : undefined} hidden={i !== 0} role="group" aria-label={`${i + 1} of ${slides.length}: ${s.title}`}>
-        {s.key === 'cyclone' ? <CycloneViz fill /> : <Sim3D kind={s.key} label={s.label} />}
+        <div class="flex h-full w-full items-center justify-center bg-white p-2"><img src={s.img} alt={s.label} width={s.w} height={s.h} loading="lazy" decoding="async" class="max-h-full max-w-full object-contain" /></div>
       </div>
     ))}
   </div>
