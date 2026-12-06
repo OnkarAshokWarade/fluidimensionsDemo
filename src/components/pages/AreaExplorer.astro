@@ -1,0 +1,134 @@
+---
+// "Five areas" explorer, built like the homepage industries explorer: area list on the left, detail panel on the right,
+// and on large screens the card pins while scrolling steps through the areas.
+import { Icon } from 'astro-icon/components';
+
+interface Props { areas: any[]; tones: Record<string, any>; shortTitle: Record<string, string> }
+const { areas, tones, shortTitle } = Astro.props;
+const bands = 'from-[#5C6066] to-primary';
+---
+<div class="mt-6">
+<div data-ar-track>
+<div class="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg" data-ar-explorer>
+  <div class="hidden items-center gap-4 border-b border-slate-200 bg-white px-5 py-3" data-ar-progress>
+    <span class="flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-widest text-slate-500"><Icon name="ion:arrow-down" class="h-4 w-4 text-accent motion-safe:animate-bounce" aria-hidden="true" />Scroll to move through the five areas</span>
+    <span class="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100"><span class="block h-full w-0 rounded-full bg-accent transition-[width] duration-300" data-ar-bar></span></span>
+  </div>
+  <div class="grid min-h-0 flex-1 lg:grid-cols-[16rem_minmax(0,1fr)]">
+    <div class="ar-list border-b border-slate-200 bg-slate-50 p-3 lg:border-b-0 lg:border-r lg:p-4">
+      <p class="hidden px-3 pb-2 pt-1 text-xs font-bold uppercase tracking-widest text-slate-500 lg:block">Choose an area</p>
+      <div role="tablist" aria-label="Technology areas" aria-orientation="vertical" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:flex lg:flex-col">
+        {areas.map((a, i) => (
+          <button type="button" role="tab" id={`ar-tab-${a.id}`} aria-controls={`ar-panel-${a.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="ar-tab group flex min-h-[4.5rem] items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-left transition hover:border-slate-300">
+            <span class={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white ${tones[a.tone].solid}`}><Icon name={a.icon} class="h-5 w-5" aria-hidden="true" /></span>
+            <span class="font-heading text-xs font-semibold leading-tight text-primary lg:text-sm">{shortTitle[a.id]}</span>
+            <Icon name="ion:chevron-forward" class="ml-auto hidden h-4 w-4 shrink-0 text-slate-400 transition group-aria-selected:translate-x-0.5 group-aria-selected:text-accent lg:block" aria-hidden="true" />
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="ar-panels min-w-0">
+      {areas.map((a, i) => { const c = tones[a.tone]; return (
+        <div role="tabpanel" id={a.id} aria-labelledby={`ar-tab-${a.id}`} class:list={['ar-panel scroll-mt-20', i === 0 && 'is-active']} tabindex="0">
+          <div class={`ar-band bg-gradient-to-br px-6 py-6 text-white sm:px-8 ${bands}`}>
+            <div class="flex items-center gap-4">
+              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15"><Icon name={a.icon} class="h-8 w-8" aria-hidden="true" /></span>
+              <h3 class="font-heading text-xl font-bold leading-tight sm:text-2xl">{a.title}</h3>
+            </div>
+          </div>
+          <div class="p-5 sm:p-6">
+            <p class="max-w-3xl font-body text-sm leading-6 text-slate-600">{a.lead}</p>
+            {a.link && <a href={a.link[0]} class="mt-3 inline-flex min-h-10 items-center gap-2 rounded-lg bg-accent px-6 font-heading text-sm font-semibold text-white shadow-md transition hover:bg-accent-dark">{a.link[1].replace('Explore our ', 'Explore ')} <Icon name="ion:arrow-forward" class="h-4 w-4" aria-hidden="true" /></a>}
+
+            <p class="mt-4 text-xs font-bold uppercase tracking-widest text-slate-500">Key focus areas</p>
+            <ul class="mt-3 grid gap-2.5 sm:grid-cols-2">
+              {a.items.map((f: string) => (
+                <li class={`flex items-start gap-2.5 rounded-lg border px-2.5 py-2 font-body text-[13px] font-medium leading-snug ${c.soft} ${c.border}`}><Icon name="ion:checkmark-circle" class="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />{f}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ); })}
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<style is:global>
+  .js .ar-panel:not(.is-active) { display: none; }
+  .ar-tab[aria-selected='true'] { background: #fff; border-color: rgb(255 107 0 / .45); box-shadow: 0 4px 14px rgb(75 78 83 / .08); }
+  .ar-panel:focus-visible { outline: 3px solid #7FB0F0; outline-offset: -3px; }
+  .ar-panel.is-active { animation: ar-in .35s ease both; }
+  @keyframes ar-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .ar-panel.is-active { animation: none; } }
+  /* Pinned scroll mode (large screens, JavaScript on) */
+  [data-ar-explorer].is-pinned { position: sticky; top: 5.5rem; height: min(38rem, calc(100vh - 7rem)); }
+  [data-ar-explorer].is-pinned [data-ar-progress] { display: flex; }
+  /* No inner scrolling while pinned: every wheel turn moves the page, so the visitor steps through areas. */
+  [data-ar-explorer].is-pinned .ar-list, [data-ar-explorer].is-pinned .ar-panels { overflow: hidden; }
+  [data-ar-explorer].is-pinned .ar-list { padding-block: .5rem; }
+  [data-ar-explorer].is-pinned .ar-list [role='tablist'] { gap: .15rem; }
+  [data-ar-explorer].is-pinned .ar-tab { min-height: 0; padding-block: .4rem; }
+  [data-ar-explorer].is-pinned .ar-band { padding-block: .8rem; }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-ar-explorer]');
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('.ar-panel')];
+    const select = (index: number, focus = false) => {
+      if (root.classList.contains('is-pinned') && focus && index !== cur) { scrollToIndex(index); }
+      tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1; });
+      panels.forEach((panel, i) => panel.classList.toggle('is-active', i === index));
+      if (focus) tabs[index].focus();
+    };
+    // Scroll-driven mode: the card pins below the header and each scroll step moves to the next area.
+    // After the last area the page carries on scrolling normally.
+    const track = document.querySelector<HTMLElement>('[data-ar-track]')!;
+    const bar = root.querySelector<HTMLElement>('[data-ar-bar]')!;
+    const wide = window.matchMedia('(min-width: 1024px) and (min-height: 600px)');
+    const n = tabs.length;
+    let cur = 0, step = 0;
+    const pinTop = () => parseFloat(getComputedStyle(root).top) || 88;
+    const sync = () => {
+      if (!root.classList.contains('is-pinned')) return;
+      const passed = pinTop() - track.getBoundingClientRect().top;
+      const idx = Math.max(0, Math.min(n - 1, Math.floor((passed + step * 0.35) / step)));
+      if (idx !== cur) { cur = idx; select(idx); }
+      bar.style.width = `${Math.max(0, Math.min(1, passed / (step * (n - 1)))) * 100}%`;
+    };
+    const layout = () => {
+      if (!wide.matches) { root.classList.remove('is-pinned'); track.style.height = ''; return; }
+      root.classList.add('is-pinned');
+      step = Math.max(260, window.innerHeight * 0.5);
+      track.style.height = `${root.offsetHeight + step * (n - 1)}px`;
+      sync();
+    };
+    const scrollToIndex = (i: number) => {
+      const top = window.scrollY + track.getBoundingClientRect().top - pinTop() + i * step + 2;
+      window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', layout);
+    wide.addEventListener('change', layout);
+    layout();
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => {
+        if (root.classList.contains('is-pinned')) { scrollToIndex(i); return; }
+        select(i);
+        // On phones and small tablets the detail sits below the tiles, so bring it into view.
+        if (window.matchMedia('(max-width: 1023px)').matches) panels[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      tab.addEventListener('keydown', (e) => {
+        const key = (e as KeyboardEvent).key;
+        if (key === 'ArrowDown' || key === 'ArrowRight') { e.preventDefault(); select((i + 1) % tabs.length, true); }
+        if (key === 'ArrowUp' || key === 'ArrowLeft') { e.preventDefault(); select((i - 1 + tabs.length) % tabs.length, true); }
+        if (key === 'Home') { e.preventDefault(); select(0, true); }
+        if (key === 'End') { e.preventDefault(); select(tabs.length - 1, true); }
+      });
+    });
+  }
+</script>
