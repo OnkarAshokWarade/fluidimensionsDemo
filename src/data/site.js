@@ -91,21 +91,12 @@ export const capabilityPages = [
 export const industryPages = [
   {
     path: '/industries/chemical-process/',
-    label: 'Chemical & Process',
+    label: 'Chemical Process',
     h1: 'Chemical & Process Industry',
     title: `Chemical Process Engineering Solutions${suffix}`,
     description:
       'Engineering solutions for chemical and process industries: process and equipment design, performance improvement, quality and digital twins.',
     intro: 'Engineering Better Processes. Driving Performance.',
-  },
-  {
-    path: '/industries/pharmaceuticals/',
-    label: 'Pharmaceuticals',
-    h1: 'Pharmaceutical Industry',
-    title: `Pharmaceutical Process & Reactor Modelling${suffix}`,
-    description:
-      'Reactor and bioreactor engineering, scale-up, crystallisation, process modelling and performance prediction for pharmaceutical manufacturing.',
-    intro: 'Improving Process Understanding. Enabling Better Manufacturing Decisions.',
   },
   {
     path: '/industries/cement/',
@@ -117,13 +108,13 @@ export const industryPages = [
     intro: 'Improving Plant Performance. Reducing Energy Consumption and Emissions.',
   },
   {
-    path: '/industries/steel-metals/',
-    label: 'Steel & Metals',
-    h1: 'Steel & Metals Industry',
-    title: `Steel & Metals Engineering Solutions${suffix}`,
+    path: '/industries/pharmaceuticals/',
+    label: 'Pharmaceuticals',
+    h1: 'Pharmaceutical Industry',
+    title: `Pharmaceutical Process & Reactor Modelling${suffix}`,
     description:
-      'Engineering solutions for steel and metals: thermal process optimisation, furnaces, process monitoring and operating performance.',
-    intro: 'Engineering Smarter Production. Strengthening Performance.',
+      'Reactor and bioreactor engineering, scale-up, crystallisation, process modelling and performance prediction for pharmaceutical manufacturing.',
+    intro: 'Improving Process Understanding. Enabling Better Manufacturing Decisions.',
   },
   {
     path: '/industries/oil-gas/',
@@ -133,6 +124,15 @@ export const industryPages = [
     description:
       'Separators, tank mixing, multiphase equipment, combustion, fire modelling and structural analysis for oil and gas facilities.',
     intro: 'Understanding Complex Engineering Challenges. Improving Equipment and Process Performance.',
+  },
+  {
+    path: '/industries/steel-metals/',
+    label: 'Steel & Metals',
+    h1: 'Steel & Metals Industry',
+    title: `Steel & Metals Engineering Solutions${suffix}`,
+    description:
+      'Engineering solutions for steel and metals: thermal process optimisation, furnaces, process monitoring and operating performance.',
+    intro: 'Engineering Smarter Production. Strengthening Performance.',
   },
   {
     path: '/industries/automotive/',
@@ -197,9 +197,9 @@ export const technologiesPage = {
 
 export const cafePage = {
   path: '/engineering-cafe/',
-  label: 'Engineering Cafe',
-  h1: 'Engineering Cafe',
-  title: `Engineering Cafe: Technical Conversations${suffix}`,
+  label: 'Engineering Café',
+  h1: 'Engineering Café',
+  title: `Engineering Café: Technical Conversations${suffix}`,
   description:
     'A space for engineering conversations, technical questions and the exchange of ideas on process, modelling and equipment challenges.',
   intro:

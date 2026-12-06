@@ -9,10 +9,10 @@ export const CAPS=[
 ];
 export const INDS=[
  {id:"chemical",t:"Chemical & Process",tag:"Engineering Better Processes. Driving Performance."},
- {id:"pharma",t:"Pharmaceuticals",tag:"Improving Process Understanding. Enabling Better Manufacturing Decisions."},
  {id:"cement",t:"Cement",tag:"Improving Plant Performance. Reducing Energy Consumption and Emissions."},
- {id:"steel",t:"Steel & Metals",tag:"Engineering Smarter Production. Strengthening Performance."},
+ {id:"pharma",t:"Pharmaceuticals",tag:"Improving Process Understanding. Enabling Better Manufacturing Decisions."},
  {id:"oil-gas",t:"Oil & Gas",tag:"Understanding Complex Engineering Challenges. Improving Equipment and Process Performance."},
+ {id:"steel",t:"Steel & Metals",tag:"Engineering Smarter Production. Strengthening Performance."},
  {id:"automotive",t:"Automotive",tag:"Engineering Innovation. Advancing Product Performance."},
  {id:"aerospace",t:"Aerospace",tag:"Engineering Precision. Advancing Performance & Reliability."},
  {id:"marine",t:"Marine",tag:"Advancing Marine Engineering. Enhancing Vessel Performance."},
@@ -27,10 +27,10 @@ export const APPROACH=[
 export const PROOF=[
  {sec:"Cement",cap:"Process & equipment",big:"53% · 10% · 15%",t:"Predicted pressure-drop reductions across three duct sections",d:"A duct network optimisation study for a cement plant identified modifications with predicted pressure-drop reductions of 53%, 10% and 15%, and improved flow distribution.",to:"cement"},
  {sec:"Cement",cap:"Software & Automation",big:"Automated",t:"Cyclone design and CFD application for a cement R&D team",d:"A custom application let plant engineers evaluate cyclone design parameters and automate simulation workflows without specialist CFD knowledge.",to:"software"},
- {sec:"Pharmaceuticals",cap:"Simulation + Data",big:"CFD to ROM",t:"Reactor performance prediction without a new simulation each time",d:"Detailed reactor simulations were converted into reduced-order models that predict average shear, mixing time and power consumption in a custom interface.",to:"pharma"},
+ {sec:"Pharmaceuticals",cap:"Simulation + Data",big:"CFD to ROM",t:"Reactor performance prediction from a single set of simulations",d:"Detailed reactor simulations were converted into reduced-order models that predict average shear, mixing time and power consumption in a custom interface.",to:"pharma"},
  {sec:"Oil & Gas",cap:"Simulation",big:"Tank mixing",t:"Rotating jet mixing analysis for heavy-oil storage tanks",d:"Modelling of tank circulation and jet configuration, alongside work on separators, inline mixers, roasters and pool-fire consequence analysis.",to:"oil-gas"},
  {sec:"Cement",cap:"Simulation + Design",big:"Cyclones",t:"Cyclone redesign aimed at lower pressure drop and sustained collection performance",d:"CFD predictions were validated against experimental data, and in several projects recommendations for inlet and dip-tube changes were implemented by cement plants.",to:"cement"},
- {sec:"Pharmaceuticals",cap:"Data Intelligence · Demonstration",big:"Ferment IQ",t:"A process-intelligence demonstration for fermentation",d:"Shows how monitoring, Golden Batch comparison, machine learning and an AI process assistant can work together. Presented as a demonstration, not a validated product.",to:"pharma"}
+ {sec:"Pharmaceuticals",cap:"Data Intelligence · Demonstration",big:"Ferment IQ",t:"A process-intelligence demonstration for fermentation",d:"Shows how monitoring, Golden Batch comparison, machine learning and an AI process assistant can work together. Presented as a demonstration of what is possible.",to:"pharma"}
 ];
 export const VALUES=[
  ["Passion","Driven by curiosity. Inspired by engineering.","We enjoy exploring challenging engineering problems, questioning conventional approaches and discovering better ways to solve them."],
@@ -58,7 +58,7 @@ export const MLCAP=[
  ["Data-driven modelling & predictive analytics","Models that relate process variables, operating conditions and equipment performance, including surrogate models for computationally intensive simulations.",["Predictive modelling of process and equipment performance","Engineering correlations from process and simulation data","Prediction of product quality and critical parameters"]],
  ["Process optimisation & intelligent operations","Machine learning and optimisation to find better operating strategies within constraints and competing objectives.",["Operating conditions, energy efficiency and throughput","Multi-objective optimisation of productivity, quality, energy and emissions","Operating windows and process constraints"]],
  ["Predictive maintenance & equipment monitoring","Using equipment data to establish normal behaviour and detect deterioration.",["Performance assessment and operating trends","Abnormal behaviour and deterioration","Degradation prediction where suitable history exists"]],
- ["Anomaly detection & fault diagnosis","Patterns across many variables that single measurements do not reveal.",["Abnormal conditions and deviations","Relationships between variables during upsets","Support for root-cause troubleshooting"]],
+ ["Anomaly detection & fault diagnosis","Patterns across many variables that single measurements miss.",["Abnormal conditions and deviations","Relationships between variables during upsets","Support for root-cause troubleshooting"]],
  ["Hybrid modelling & digital twins","Physics-based, data-driven and hybrid models combined while keeping a link to engineering principles.",["Physics-informed machine learning","Reduced-order and surrogate models from CFD","Digital twins for prediction, analysis and optimisation"]],
  ["Soft sensors, golden batch & dashboards","Estimate hard-to-measure variables and compare operations against high-performing references.",["Soft sensors and Golden Batch analysis","Golden reference periods","Integrated dashboards and operator advisory"]]
 ];
@@ -71,7 +71,7 @@ export const STAGES=[
 ];
 export const SWCAP=[
  ["Automated engineering simulation workflows","From geometry preparation and meshing to solving, post-processing and reporting, with engineering knowledge built in.",["Application-specific interfaces and meshing strategies","Automated physics, boundary conditions and solver settings","Automatic graphs, images, indicators and reports"]],
- ["Custom engineering software","Specialised applications where standard commercial software does not fit.",["Reactor design and simulation codes in Python","Design, analysis and calculation tools","Integration with commercial engineering software"]],
+ ["Custom engineering software","Specialised applications tailored to needs that standard commercial software leaves open.",["Reactor design and simulation codes in Python","Design, analysis and calculation tools","Integration with commercial engineering software"]],
  ["Machine learning applications","Models deployed through interfaces that engineers and operators can use.",["Interactive applications for predictions and recommendations","Streamlit-based tools","Soft sensors, analytics and optimisation in one workflow"]],
  ["Industrial data integration","Connecting analytics to plant databases and control environments.",["Plant databases, DCS and SCADA connectivity","Data exchange between systems and analytical applications","A development path towards supervised control"]],
  ["Digital twins & software integration","Equipment-level and process-level models combined with data-driven models.",["CFD results with process models","Integration with process simulation such as gPROMS","Molecular modelling applications, including Siemens CULGI"]],
@@ -142,7 +142,7 @@ export const STUB_AREAS = {
 
 // Capability-based pages for industries the document only names. They apply capabilities the document
 // describes to the industry; they do NOT claim completed projects. `basis` is shown on the page.
-const BASIS = 'This page describes how our documented engineering services apply to this industry. It is not a list of completed projects. Project examples will be added as they are confirmed and approved for publication.';
+const BASIS = 'This page describes how our documented engineering services apply to this industry. Project examples will be added as they are confirmed and approved for publication.';
 
 IND.steel = {
   basis: BASIS,

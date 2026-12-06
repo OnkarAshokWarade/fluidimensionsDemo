@@ -13,7 +13,7 @@ const info = [
     : { icon: 'ion:mail-outline', label: 'Write to us', value: 'Use the form below', note: 'Choose an enquiry type and send a short description.', href: '#enquiry-tabs' },
   { icon: 'ion:call-outline', label: 'Phone', value: CONTACT.phone, note: 'Call to talk through your engineering challenge.', href: CONTACT.phoneHref },
   { icon: 'ion:location-outline', label: 'Office', value: 'Baner, Pune', note: CONTACT.address.lines.join(', '), href: CONTACT.mapsUrl, external: true },
-  { icon: 'ion:chatbubbles-outline', label: 'Engineering Cafe', value: 'Open conversation', note: 'No project brief needed. Share a question or an idea.', href: '/engineering-cafe/' },
+  { icon: 'ion:chatbubbles-outline', label: 'Engineering Café', value: 'Open conversation', note: 'Come as you are. Share a question or an idea.', href: '/engineering-cafe/' },
   { icon: 'ion:logo-linkedin', label: 'LinkedIn', value: 'Follow FluiDimensions', note: 'News, insights and engineering updates.', href: 'https://www.linkedin.com' },
   { icon: 'ion:shield-checkmark-outline', label: 'Confidentiality', value: 'Handled with care', note: 'Details are used only to respond to your message.', href: '/privacy-policy/' },
 ];
@@ -30,7 +30,7 @@ const steps = [
 ];
 ---
 <PageLayout page={contactPage} banner compact badge="Get in touch" lead="Tell us about the problem you are trying to solve. An engineer, not a call centre, reads every message.">
-  <!-- Same layout as the Engineering Cafe form: contact tiles on the left, form card on the right -->
+  <!-- Same layout as the Engineering Café form: contact tiles on the left, form card on the right -->
   <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
     <!-- Left: ways to reach us, six colour-topped tiles in two columns -->
     <section aria-labelledby="reach-heading" class="order-2 lg:sticky lg:top-24 lg:order-1">
@@ -52,7 +52,7 @@ const steps = [
       </ul>
     </section>
 
-    <!-- Right: form card with the same dark header band as the Engineering Cafe form -->
+    <!-- Right: form card with the same dark header band as the Engineering Café form -->
     <section aria-labelledby="choose-heading" class="order-1 min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg lg:order-2">
       <div class="bg-primary px-5 py-5 sm:px-7 sm:py-6">
         <div class="flex items-center gap-3">

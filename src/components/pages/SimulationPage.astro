@@ -4,7 +4,9 @@ import OnThisPage from './OnThisPage.astro';
 import { Icon } from 'astro-icon/components';
 import Cta from './Cta.astro';
 import { CONTACT_BUSINESS } from '../../data/site';
-import { simIntro, simWhy, simCapabilities, simApproach, simNeeds, simDeliver, simIndustries, simRelated, simFaq, simCta } from '../../data/simulation';
+import DocSection from './DocSection.astro';
+import { simServicesIntro, simServices } from '../../data/engineering-docs';
+import { simIntro, simWhy, simApproach, simNeeds, simDeliver, simIndustries, simRelated, simFaq, simCta } from '../../data/simulation';
 
 const tones = [
   { num: 'bg-sky-600', head: 'bg-sky-50', border: 'border-sky-200', bar: 'border-t-sky-500', text: 'text-sky-700' },
@@ -16,10 +18,30 @@ const tones = [
 ];
 const tone = (i: number) => tones[i % tones.length];
 
+// Split a service's blocks into short topic tabs. A heading attaches to the block that follows it.
+const groupBlocks = (blocks: any[]) => {
+  const order = ['Overview', 'Capabilities', 'Challenges', 'Applications', 'Our approach'];
+  const map: Record<string, any[]> = {};
+  const labelOf = (b: any) =>
+    b.kind === 'cards' ? 'Capabilities'
+    : b.kind === 'callout' ? 'Our approach'
+    : (b.kind === 'list' || b.kind === 'groups') && /challenge/i.test(b.title ?? '') ? 'Challenges'
+    : (b.kind === 'list' || b.kind === 'groups') && /application/i.test(b.title ?? '') ? 'Applications'
+    : 'Overview';
+  let pending: any[] = [];
+  for (const b of blocks) {
+    if (b.kind === 'h') { pending.push(b); continue; }
+    const k = labelOf(b);
+    (map[k] ??= []).push(...pending, b);
+    pending = [];
+  }
+  return order.filter((k) => map[k]).map((k) => ({ key: k.toLowerCase().replace(/\s+/g, '-'), label: k, blocks: map[k] }));
+};
+
 const toc = [
   { id: 'overview', label: 'Overview' },
   { id: 'why', label: 'Why simulation' },
-  ...simCapabilities.map((c) => ({ id: c.id, label: c.short })),
+  { id: 'services', label: 'Our services' },
   { id: 'approach', label: 'Our approach' },
   { id: 'information', label: 'Information we need' },
   { id: 'deliver', label: 'What we deliver' },
@@ -32,13 +54,6 @@ const toc = [
 const TOP = 6;
 const faq = [0, 1, 3, 4, simFaq.length - 1].map((k) => simFaq[k]);
 const deliverItems = [0, 3, 4, 5, 6, 7].map((k) => simDeliver.items[k]);
-
-// Tabs per capability; each tab is shown stacked when JavaScript is off.
-const tabsFor = (c: (typeof simCapabilities)[number]) => [
-  ...(c.problems ? [{ key: 'problems', label: 'Problems we address', icon: 'ion:alert-circle-outline' }] : []),
-  ...(c.examples ? [{ key: 'examples', label: 'Examples', icon: 'ion:layers-outline' }] : []),
-  { key: 'outputs', label: 'Outputs & deliverables', icon: 'ion:document-text-outline' },
-];
 
 const faqLd = {
   '@context': 'https://schema.org',
@@ -88,15 +103,26 @@ const check = 'flex gap-2.5';
       </div>
     </section>
 
-    <!-- Capabilities -->
-    <section aria-labelledby="caps-heading">
-      <p class={eyebrow}>Services</p>
-      <h2 id="caps-heading" class={`${h2} mt-2`}>Our Engineering Simulation Services</h2>
-      <div class="mt-8 space-y-8">
-        {simCapabilities.map((c, i) => {
-          const tabs = tabsFor(c);
+    <!-- Services: pick a service, then a topic, so only one short panel is on screen at a time -->
+    <section id="services" class="scroll-mt-28" aria-labelledby="caps-heading" data-svc-root>
+      <p class={eyebrow}>{simServicesIntro.eyebrow}</p>
+      <h2 id="caps-heading" class={`${h2} mt-2`}>{simServicesIntro.heading}</h2>
+      <p class={`${body} mt-3 max-w-3xl`}>{simServicesIntro.lead} Choose a service to explore it.</p>
+
+      <div role="tablist" aria-label="Engineering simulation services" class="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7" data-svc-list hidden>
+        {simServices.map((c, i) => (
+          <button type="button" role="tab" id={`svc-tab-${c.id}`} aria-controls={`svc-panel-${c.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-svc-tab class="svc-tab flex min-h-[5.5rem] flex-col items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-2 py-3 text-center font-heading text-xs font-semibold leading-tight text-primary shadow-sm transition hover:border-accent/50 sm:text-[0.8rem]">
+            <span class={`flex h-9 w-9 items-center justify-center rounded-lg text-white ${tone(i).num}`}><Icon name={c.icon} class="h-5 w-5" aria-hidden="true" /></span>
+            {c.short}
+          </button>
+        ))}
+      </div>
+
+      <div class="mt-6 space-y-8">
+        {simServices.map((c, i) => {
+          const groups = groupBlocks(c.blocks);
           return (
-            <article id={c.id} class="scroll-mt-28 overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-sm" data-sim-tabs>
+            <article id={`svc-panel-${c.id}`} role="tabpanel" aria-labelledby={`svc-tab-${c.id}`} data-svc-panel class="overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-sm" data-sub-root>
               <header class={`flex items-center gap-4 border-b px-6 py-5 ${tone(i).head} ${tone(i).border}`}>
                 <span class="h-9 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
                 <div class="min-w-0">
@@ -105,35 +131,18 @@ const check = 'flex gap-2.5';
                 </div>
                 <Icon name={c.icon} class={`ml-auto hidden h-8 w-8 shrink-0 sm:block ${tone(i).text}`} aria-hidden="true" />
               </header>
-              <div class="p-6 sm:p-8">
-                <div class={`${body} space-y-3`}>{c.paragraphs.slice(0, 1).map((p) => <p>{p}</p>)}</div>
-
-                <div role="tablist" aria-label={`${c.short} details`} class="-mx-1 mt-7 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-tablist hidden>
-                  {tabs.map((t, j) => (
-                    <button type="button" role="tab" id={`${c.id}-tab-${t.key}`} aria-controls={`${c.id}-${t.key}`} aria-selected={j === 0 ? 'true' : 'false'} class="flex shrink-0 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-heading text-xs font-semibold text-slate-700 transition hover:border-accent hover:text-accent aria-selected:border-primary aria-selected:bg-primary aria-selected:text-white sm:text-sm">
-                      <Icon name={t.icon} class="h-4 w-4" aria-hidden="true" />{t.label}
-                    </button>
-                  ))}
-                </div>
-
-                <div class="mt-4 space-y-5">
-                  {c.problems && (
-                    <div id={`${c.id}-problems`} role="tabpanel" aria-labelledby={`${c.id}-tab-problems`} data-panel class="rounded-xl border border-amber-200 bg-amber-50 p-5">
-                      <p class="font-heading text-sm font-bold text-amber-900">Engineering problems we address</p>
-                      <ul class="mt-3 grid gap-x-6 gap-y-2 font-body text-sm text-slate-700 md:grid-cols-2">{c.problems.slice(0, TOP).map((x) => <li class={check}><Icon name="ion:chevron-forward" class="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />{x}</li>)}</ul>
-                    </div>
-                  )}
-                  {c.examples && (
-                    <div id={`${c.id}-examples`} role="tabpanel" aria-labelledby={`${c.id}-tab-examples`} data-panel class="space-y-4 rounded-xl border border-sky-200 bg-sky-50 p-5">
-                      <p class="font-heading text-sm font-bold text-sky-900">{c.examplesTitle}</p>
-                      <ul class="grid gap-x-6 gap-y-2 font-body text-sm text-slate-700 md:grid-cols-2">{c.examples.slice(0, TOP).map((x) => <li class={check}><Icon name="ion:chevron-forward" class="mt-0.5 h-4 w-4 shrink-0 text-sky-600" aria-hidden="true" />{x}</li>)}</ul>
-                    </div>
-                  )}
-                  <div id={`${c.id}-outputs`} role="tabpanel" aria-labelledby={`${c.id}-tab-outputs`} data-panel class="rounded-xl border border-emerald-200 bg-emerald-50 p-5">
-                    <p class="font-heading text-sm font-bold text-emerald-900">{c.outputsTitle}</p>
-                    {c.outputsIntro && <p class="mt-1 font-body text-sm text-slate-600">{c.outputsIntro}</p>}
-                    <ul class="mt-3 grid gap-x-6 gap-y-2 font-body text-sm text-slate-700 md:grid-cols-2">{c.outputs.slice(0, TOP).map((x) => <li class={check}><Icon name="ion:checkmark-circle" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />{x}</li>)}</ul>
+              <div class="p-5 sm:p-7">
+                {groups.length > 1 && (
+                  <div role="tablist" aria-label={`${c.short} topics`} class="-mx-1 mb-6 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-sub-list hidden>
+                    {groups.map((g, j) => (
+                      <button type="button" role="tab" id={`${c.id}--tab-${g.key}`} aria-controls={`${c.id}--${g.key}`} aria-selected={j === 0 ? 'true' : 'false'} data-sub-tab class="sub-tab shrink-0 rounded-lg border border-slate-300 bg-white px-4 py-2 font-heading text-sm font-semibold text-primary transition hover:border-accent/50">{g.label}</button>
+                    ))}
                   </div>
+                )}
+                <div class="space-y-8">
+                  {groups.map((g) => (
+                    <div id={`${c.id}--${g.key}`} role={groups.length > 1 ? 'tabpanel' : undefined} data-sub-panel><DocSection blocks={g.blocks} tone={i} /></div>
+                  ))}
                 </div>
               </div>
             </article>
@@ -235,26 +244,37 @@ const check = 'flex gap-2.5';
 </div>
 <Cta heading={simCta.heading} text={simCta.text} label={simCta.label} />
 
+
+<style is:global>
+  .svc-tab[aria-selected='true'] { border-color: rgb(255 107 0 / .6); background: #fff7f0; box-shadow: 0 4px 14px rgb(75 78 83 / .12); }
+  .sub-tab[aria-selected='true'] { background: #4B4E53; border-color: #4B4E53; color: #fff; }
+</style>
+
 <script>
-  // Progressive enhancement: without JS every detail block is shown stacked; with JS each capability gets tabs.
-  document.querySelectorAll<HTMLElement>('[data-sim-tabs]').forEach((card) => {
-    const list = card.querySelector<HTMLElement>('[data-tablist]');
+  // Progressive enhancement: without JavaScript every service and topic shows stacked; with it, one at a time.
+  function wire(root: HTMLElement, listSel: string, tabSel: string, panelSel: string) {
+    const list = root.querySelector<HTMLElement>(listSel);
     if (!list) return;
-    const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-    const panels = Array.from(card.querySelectorAll<HTMLElement>('[data-panel]'));
-    const select = (tab: HTMLButtonElement) => {
+    const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>(tabSel));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>(panelSel)).filter((p) => tabs.some((t) => t.getAttribute('aria-controls') === p.id));
+    const select = (tab: HTMLButtonElement, focus = false) => {
       tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
       panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      if (focus) tab.focus();
     };
     tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => select(tab));
       tab.addEventListener('keydown', (e) => {
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-        next.focus(); select(next);
+        e.preventDefault();
+        select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
       });
     });
     list.hidden = false;
     select(tabs[0]);
+  }
+  document.querySelectorAll<HTMLElement>('[data-svc-root]').forEach((root) => {
+    wire(root, '[data-svc-list]', '[data-svc-tab]', '[data-svc-panel]');
+    root.querySelectorAll<HTMLElement>('[data-sub-root]').forEach((sub) => wire(sub, '[data-sub-list]', '[data-sub-tab]', '[data-sub-panel]'));
   });
 </script>

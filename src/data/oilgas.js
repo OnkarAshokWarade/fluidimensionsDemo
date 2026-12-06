@@ -182,7 +182,7 @@ export const oilgasTabs = [
     tab: 'Beyond Conventional Simulation: Extending Engineering and Digital Capabilities',
     title: 'Beyond Conventional Simulation: Extending Engineering and Digital Capabilities',
     blocks: [
-      { p: 'The engineering challenges in oil and gas are not limited to individual equipment or simulation studies. There are opportunities to combine process understanding, physics-based models, operational data and software to improve the way equipment and facilities are monitored, evaluated and operated.' },
+      { p: 'The engineering challenges in oil and gas extend well beyond individual equipment or simulation studies. There are opportunities to combine process understanding, physics-based models, operational data and software to improve the way equipment and facilities are monitored, evaluated and operated.' },
       { p: 'FluiDimensions has developed broader capabilities in process modelling, engineering software, automation, machine learning and data intelligence through work across different industries. These capabilities can be explored and applied to relevant oil and gas challenges.' },
       { h: 'Process Modelling and Engineering Integration' },
       { p: 'Process models can help evaluate operating conditions, process alternatives and interactions between equipment across a system.' },

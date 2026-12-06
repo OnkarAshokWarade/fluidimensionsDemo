@@ -1,11 +1,11 @@
 ---
 import { Icon } from 'astro-icon/components';
 import SectionHeading from './SectionHeading.astro';
-import { industriesSection as content } from '../../data/home';
+import { industriesSection as content, industrySummaries } from '../../data/home';
 import { INDS, IND } from '../../data/doc';
 import { industryPages } from '../../data/site';
 
-const icons = ['ion:flask-outline', 'ion:medkit-outline', 'ion:business-outline', 'ion:flame-outline', 'ion:water-outline', 'ion:car-sport-outline', 'ion:airplane-outline', 'ion:boat-outline', 'ion:nutrition-outline'];
+const icons = ['ion:flask-outline', 'ion:business-outline', 'ion:medkit-outline', 'ion:water-outline', 'ion:hammer-outline', 'ion:car-sport-outline', 'ion:airplane-outline', 'ion:boat-outline', 'ion:nutrition-outline'];
 // Static class strings so Tailwind can see them.
 const tones = [
   { num: 'bg-sky-600', soft: 'bg-sky-50 text-sky-900 border-sky-200', band: 'from-[#5C6066] to-primary' },
@@ -20,7 +20,7 @@ const items = INDS.map((ind, i) => ({
   label: industryPages[i].label,
   path: industryPages[i].path,
   tag: ind.tag,
-  intro: (IND as any)[ind.id]?.intro?.[0] ?? industryPages[i].description,
+  intro: (industrySummaries as Record<string, string>)[industryPages[i].path] ?? (IND as any)[ind.id]?.intro?.[0] ?? industryPages[i].description,
   focus: ((IND as any)[ind.id]?.areas ?? []).slice(0, 4).map((a: any) => a.t),
   icon: icons[i],
   tone: tones[i % tones.length],

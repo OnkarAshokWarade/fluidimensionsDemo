@@ -317,7 +317,7 @@ export const simCapabilities = [
 export const simApproach = {
   heading: 'How We Approach an Engineering Simulation Study',
   paragraphs: [
-    'A successful simulation study begins with a clear engineering question. The numerical model is developed to answer that question, rather than allowing the availability of software or computational resources to dictate the analysis.',
+    'A successful simulation study begins with a clear engineering question. The numerical model is developed to answer that question, so that the question, and not the software, guides the analysis.',
     'Our general approach follows a structured and iterative workflow.',
   ],
   steps: [
@@ -334,7 +334,7 @@ export const simApproach = {
 export const simNeeds = {
   heading: 'What Information Do We Need From You?',
   paragraphs: [
-    'The information required depends on the type and complexity of the simulation. You do not need to have a complete simulation-ready data package before approaching us.',
+    'The information required depends on the type and complexity of the simulation. You can approach us at any stage; we will help you gather and prepare what the study needs.',
     'A useful starting point is:',
   ],
   rows: [
@@ -368,7 +368,7 @@ export const simDeliver = {
   ],
   notes: [
     'The specific deliverables are defined according to the project objectives and agreed scope.',
-    'Our emphasis is on explaining the engineering significance of the results, not simply presenting contour plots or numerical data.',
+    'Our emphasis is on explaining the engineering significance of the results, going beyond contour plots and numerical data.',
   ],
 };
 

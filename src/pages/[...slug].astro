@@ -10,6 +10,7 @@ import { chemicalHero } from '../data/chemical';
 import IndustryTabsPage from '../components/pages/IndustryTabsPage.astro';
 import { pharmaHero, pharmaOverview, pharmaHelpHeading, pharmaTabs, pharmaPartner } from '../data/pharma';
 import { oilgasHero, oilgasOverview, oilgasHelpHeading, oilgasTabs, oilgasPartner } from '../data/oilgas';
+import { mlDoc, softwareDoc } from '../data/engineering-docs';
 import { contentPages, capabilityPages, industryPages } from '../data/site';
 
 export function getStaticPaths() {
@@ -36,7 +37,7 @@ const isCap = capabilityPages.some((p) => p.path === page.path);
 const isInd = industryPages.some((p) => p.path === page.path);
 const kind = isCap ? 'capability' : 'industry';
 const chipsById: Record<string, string[]> = {
-  simulation: ['CFD', 'FEA', 'Multiphase flow', 'Combustion & thermal', 'Multiphysics'],
+  simulation: ['CFD', 'FEA', 'Multiphase flow', 'Combustion & reactive flows', 'Heat & mass transfer', 'Mixing & multiphase reactors', 'Other applications'],
   ml: ['Predictive models', 'Soft sensors', 'Anomaly detection', 'Digital twins', 'Golden batch'],
   software: ['Simulation automation', 'Custom applications', 'ML applications', 'Data integration', 'Digital twins'],
   design: ['Process design', 'Equipment design', 'Scale-up', 'Retrofits'],
@@ -44,8 +45,8 @@ const chipsById: Record<string, string[]> = {
   chemical: ['Process design', 'Reactors', 'Heat & mass transfer', 'Digital twins'],
   pharma: ['Bioreactors', 'Scale-up', 'Crystallisation', 'Process modelling'],
   cement: ['Pyro-process', 'Combustion', 'Cyclones', 'ESP & bag filters'],
-  steel: ['Furnaces', 'Thermal processes', 'Monitoring'],
   'oil-gas': ['Separators', 'Tank mixing', 'Fire modelling', 'FEA'],
+  steel: ['Furnaces', 'Thermal processes', 'Monitoring'],
   automotive: ['Fuel sprays', 'SCR', 'Motor cooling'],
   aerospace: ['Atomisation', 'Propellant', 'Icing'],
   marine: ['Hull hydrodynamics', 'Waves'],
@@ -53,7 +54,7 @@ const chipsById: Record<string, string[]> = {
 };
 const id = isCap ? capIds[page.path] : indIds[page.path.split('/')[2]];
 ---
-<PageLayout page={id === 'cement' ? { ...page, h1: cementHero.h1 } : id === 'chemical' ? { ...page, h1: chemicalHero.h1 } : id === 'pharma' ? { ...page, h1: pharmaHero.h1 } : id === 'oil-gas' ? { ...page, h1: oilgasHero.h1 } : page} lead={id === 'cement' ? cementHero.lead : id === 'chemical' ? chemicalHero.lead : id === 'pharma' ? pharmaHero.lead : id === 'oil-gas' ? oilgasHero.lead : undefined} compact={['cement', 'chemical', 'pharma', 'oil-gas'].includes(id)} banner={isCap || isInd} chips={['cement', 'chemical', 'pharma', 'oil-gas'].includes(id) ? [] : chipsById[id] ?? []}>
+<PageLayout page={id === 'cement' ? { ...page, h1: cementHero.h1 } : id === 'chemical' ? { ...page, h1: chemicalHero.h1 } : id === 'pharma' ? { ...page, h1: pharmaHero.h1 } : id === 'oil-gas' ? { ...page, h1: oilgasHero.h1 } : page} lead={id === 'ml' ? mlDoc.lead : id === 'software' ? softwareDoc.lead : id === 'cement' ? cementHero.lead : id === 'chemical' ? chemicalHero.lead : id === 'pharma' ? pharmaHero.lead : id === 'oil-gas' ? oilgasHero.lead : undefined} compact={['cement', 'chemical', 'pharma', 'oil-gas'].includes(id)} banner={isCap || isInd} chips={['cement', 'chemical', 'pharma', 'oil-gas'].includes(id) ? [] : chipsById[id] ?? []}>
   {id === 'cement' && <CementSimShowcase slot="aside" />}
   {id === 'simulation' ? <SimulationPage /> : id === 'cement' ? <CementPage /> : id === 'chemical' ? <ChemicalPage /> : id === 'pharma' ? <IndustryTabsPage overview={pharmaOverview} helpHeading={pharmaHelpHeading} tabs={pharmaTabs} partner={pharmaPartner} /> : id === 'oil-gas' ? <IndustryTabsPage overview={oilgasOverview} helpHeading={oilgasHelpHeading} tabs={oilgasTabs} partner={oilgasPartner} /> : (isCap || isInd) && <DocPage kind={kind} id={id} />}
 </PageLayout>

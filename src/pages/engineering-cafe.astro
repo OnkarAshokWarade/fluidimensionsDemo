@@ -34,13 +34,13 @@ const steps = [
 const expect = [
   ['ion:videocam-outline', 'Online by default', 'In-person discussions can be arranged when appropriate.'],
   ['ion:time-outline', '30 to 45 minutes', 'A reasonable length for an initial technical conversation.'],
-  ['ion:chatbubbles-outline', 'Informal and open', 'An initial technical discussion, not a commitment to a paid assignment. A detailed investigation can be scoped separately.'],
+  ['ion:chatbubbles-outline', 'Informal and open', 'An initial technical discussion, freely offered. A detailed investigation can be scoped separately.'],
   ['ion:lock-closed-outline', 'Confidential', 'Please avoid sharing proprietary documents or sensitive process data until confidentiality arrangements are in place.'],
 ];
 const eyebrow = 'text-sm font-bold uppercase tracking-widest text-accent';
 const h2 = 'font-heading text-2xl font-bold text-primary sm:text-3xl';
 ---
-<PageLayout page={cafePage} banner badge="Open conversations" chips={['Challenges', 'Ideas', 'Solutions', 'No project brief needed']} lead="An open, informal space for technical conversations, exchange of ideas and exploration of engineering possibilities. You do not need a fully defined project or a ready-made scope of work.">
+<PageLayout page={cafePage} banner badge="Open conversations" chips={['Challenges', 'Ideas', 'Solutions', 'Open to every idea']} lead="An open, informal space for technical conversations, exchange of ideas and exploration of engineering possibilities. Come with a question, an observation or an early idea; a defined scope can follow.">
   <div slot="aside" class="rounded-2xl border border-white/20 bg-white/10 p-6 shadow-2xl backdrop-blur">
     <p class="text-xs font-bold uppercase tracking-widest text-accent">What you can talk about</p>
     <ul class="mt-4 space-y-3">
@@ -57,7 +57,7 @@ const h2 = 'font-heading text-2xl font-bold text-primary sm:text-3xl';
     <div>
       <p class={eyebrow}>Why the Cafe exists</p>
       <h2 class={`${h2} mt-2`}>Good engineering solutions often start with a good conversation</h2>
-      <p class="mt-4 font-body text-base leading-relaxed text-slate-700">Not every engineering problem begins with a clearly defined solution. Sometimes it starts with an observation, an unexpected result, a design concern or simply a question about how a process or equipment system behaves. Sometimes, all it takes is a conversation with someone who understands the engineering behind the problem.</p>
+      <p class="mt-4 font-body text-base leading-relaxed text-slate-700">Many engineering problems begin before a solution is clearly defined. Sometimes it starts with an observation, an unexpected result, a design concern or simply a question about how a process or equipment system behaves. Sometimes, all it takes is a conversation with someone who understands the engineering behind the problem.</p>
     </div>
     <p class="rounded-2xl bg-white p-6 font-heading text-xl font-bold leading-snug text-primary shadow-sm">“Bring a challenge. Share an idea. Explore a solution.”</p>
   </section>
@@ -134,7 +134,7 @@ const h2 = 'font-heading text-2xl font-bold text-primary sm:text-3xl';
   <section id="start" class="mt-20 scroll-mt-28">
     <p class={eyebrow}>Let’s start a conversation</p>
     <h2 class={`${h2} mt-2`}>Let’s talk engineering</h2>
-    <p class="mt-3 max-w-3xl font-body text-base leading-relaxed text-slate-700">No elaborate presentations. No need for a fully defined project. Tell us what you have in mind and we will get back to you to arrange a convenient time.</p>
+    <p class="mt-3 max-w-3xl font-body text-base leading-relaxed text-slate-700">Keep it simple: a short note is enough. Tell us what you have in mind and we will get back to you to arrange a convenient time.</p>
     <div class="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
       <!-- Left: what to expect, as colour-topped tiles (same style as the Contact page) -->
       <ul class="order-2 grid gap-3 sm:grid-cols-2 lg:sticky lg:top-24 lg:order-1 lg:grid-cols-1">

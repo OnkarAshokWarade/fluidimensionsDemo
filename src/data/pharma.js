@@ -8,7 +8,7 @@ export const pharmaHero = {
 };
 
 export const pharmaOverview = [
-  'Pharmaceutical manufacturing demands a high level of process control and consistency. Product quality depends not only on the formulation and materials used, but also on how processes behave inside reactors, bioreactors and other production equipment.',
+  'Pharmaceutical manufacturing demands a high level of process control and consistency. Product quality depends on the formulation and materials used, and equally on how processes behave inside reactors, bioreactors and other production equipment.',
   'Challenges such as batch-to-batch variation, scale-up, technology transfer, mixing, heat and mass transfer, crystallisation and equipment performance can affect product quality, production efficiency and manufacturing flexibility.',
   'FluiDimensions combines chemical engineering, process modelling, computational fluid dynamics (CFD), equipment engineering and software development to help pharmaceutical and biopharmaceutical companies understand these challenges and evaluate practical solutions.',
   'Our focus is on connecting engineering insight with manufacturing needs—from process development and equipment design to scale-up, performance prediction and process intelligence.',
@@ -78,7 +78,7 @@ export const pharmaTabs = [
     tab: 'Scale-up, Scale-down and Technology Transfer',
     title: 'Scale-up, Scale-down and Technology Transfer',
     blocks: [
-      { p: 'Moving a process from laboratory development to pilot and commercial production is not simply a matter of increasing equipment size. Differences in vessel geometry, impeller arrangement, mixing patterns, shear, gas dispersion and heat and mass transfer can change how the process behaves.' },
+      { p: 'Moving a process from laboratory development to pilot and commercial production calls for more than increasing equipment size. Differences in vessel geometry, impeller arrangement, mixing patterns, shear, gas dispersion and heat and mass transfer can change how the process behaves.' },
       { p: 'Conventional scale-up criteria may not capture every important aspect of a complex process. A better understanding of the underlying hydrodynamics and transport phenomena can help identify which parameters need to be maintained and which operating conditions need to be adjusted.' },
       { p: 'FluiDimensions uses CFD and process modelling to investigate equipment behaviour across scales and evaluate the implications of different scale-up strategies.' },
       { pair: [
@@ -173,7 +173,7 @@ export const pharmaTabs = [
         'Which equipment and operating combination is likely to meet the required process conditions?',
       ] } },
       { p: 'This approach can support faster engineering evaluations and production planning by making detailed engineering knowledge more accessible.' },
-      { note: 'The application described here is a model-based prediction and decision-support tool, rather than a live digital twin connected to plant operating data.' },
+      { note: 'The application described here is a model-based prediction and decision-support tool, with scope to extend towards a live digital twin connected to plant operating data.' },
     ],
   },
   {
@@ -192,7 +192,7 @@ export const pharmaTabs = [
         ['Process Assistant', 'Helping interpret process behaviour, understand deviations and explore possible responses.'],
         ['Intelligent Simulator', 'Supporting offline what-if studies and operator learning.'],
       ] } },
-      { note: 'Ferment IQ currently demonstrates this approach in the context of fermentation processes. It is not being presented as a finished, validated pharmaceutical manufacturing solution.' },
+      { note: 'Ferment IQ currently demonstrates this approach in the context of fermentation processes. It is presented as a demonstration of what can be developed for fermentation processes.' },
       { strong: 'The opportunity is to develop applications around your process.' },
       { p: 'The same underlying approach can be explored for other pharmaceutical manufacturing operations—for example, monitoring critical process parameters, identifying deviations, predicting process outcomes or supporting operating decisions.' },
       { p: 'Working with customers, FluiDimensions can identify suitable applications and develop solutions around their specific processes, data, engineering models and operational requirements.' },

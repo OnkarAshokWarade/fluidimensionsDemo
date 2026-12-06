@@ -2,7 +2,9 @@
 import OnThisPage from './OnThisPage.astro';
 import { Icon } from 'astro-icon/components';
 import Cta from './Cta.astro';
-import { CAPS, MLCAP, STAGES, SWCAP, INEFF, EQUIP, IND, INDS, STUB_AREAS } from '../../data/doc';
+import TabbedDoc from './TabbedDoc.astro';
+import { mlDoc, softwareDoc } from '../../data/engineering-docs';
+import { CAPS, INEFF, EQUIP, IND, INDS, STUB_AREAS } from '../../data/doc';
 
 interface Props { kind: 'capability' | 'industry'; id: string }
 const { kind, id } = Astro.props;
@@ -22,11 +24,11 @@ const tones = [
   { chip: 'bg-cyan-100 text-cyan-900 border-cyan-200', num: 'bg-cyan-600', head: 'bg-cyan-50', border: 'border-cyan-200', bar: 'border-t-cyan-500' },
 ];
 const tone = (i: number) => tones[i % tones.length];
+const engDoc = id === 'ml' ? mlDoc : softwareDoc;
 
 // "On this page" menu entries
 let toc: { id: string; label: string }[] = [];
-if (kind === 'capability' && id === 'ml') toc = [{ id: 'capabilities', label: 'Services' }, { id: 'adoption', label: 'Progressive adoption' }, { id: 'related', label: 'Related services' }];
-if (kind === 'capability' && id === 'software') toc = [{ id: 'capabilities', label: 'Services' }, { id: 'experience', label: 'Experience' }, { id: 'related', label: 'Related services' }];
+if (kind === 'capability' && (id === 'ml' || id === 'software')) toc = [{ id: `${id}-explorer`, label: 'Explore the service' }, { id: 'related', label: 'Related services' }];
 if (kind === 'capability' && id === 'design') toc = [{ id: 'overview', label: 'Overview' }, { id: 'equipment', label: 'Equipment' }, { id: 'what', label: 'What we do' }, { id: 'related', label: 'Related services' }];
 if (kind === 'capability' && id === 'process') toc = [{ id: 'consulting', label: 'Consulting' }, { id: 'inefficiency', label: 'Where performance is lost' }, { id: 'related', label: 'Related services' }];
 if (kind === 'industry' && industry) toc = [{ id: 'overview', label: 'Overview' }, ...industry.areas.map((a, i) => ({ id: `item-${i}`, label: a.t.replace(/^[^:]*:\s*/, '') })), ...(id === 'pharma' ? [{ id: 'examples', label: 'Examples' }] : []), { id: 'related', label: 'Related services' }];
@@ -41,43 +43,7 @@ const body = 'font-body text-base leading-relaxed text-slate-700';
 
   <div class="min-w-0 space-y-16">
     {kind === 'capability' && (id === 'ml' || id === 'software') && (
-      <>
-        <section id="capabilities" class="scroll-mt-28">
-          <p class={eyebrow}>Services</p>
-          <h2 class={`${h2} mt-2`}>{id === 'ml' ? 'Transforming process data into engineering insight' : 'Converting engineering knowledge into software'}</h2>
-          <p class={`${body} mt-4 max-w-3xl`}>{id === 'ml' ? 'Machine learning is not treated as an isolated analysis activity. Meaningful insight emerges when process data is interpreted in the context of the underlying physical and chemical phenomena.' : 'We do not treat software as a programming exercise. Solutions are built around the engineering problem, the underlying physics and the intended use.'}</p>
-          <div class="mt-8 grid gap-6 md:grid-cols-2">
-            {(id === 'ml' ? MLCAP : SWCAP).map((m, i) => (
-              <article class={`flex flex-col overflow-hidden rounded-2xl border border-slate-300 border-t-4 bg-white shadow-sm ${tone(i).bar}`}>
-                <header class={`flex items-center gap-3 border-b px-6 py-4 ${tone(i).head} ${tone(i).border}`}><span class="h-9 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span><h3 class="font-heading text-lg font-bold text-primary">{m[0]}</h3></header>
-                <div class="flex flex-1 flex-col gap-4 p-6"><p class="font-body text-sm leading-relaxed text-slate-700">{m[1]}</p>
-                  <ul class="space-y-2 rounded-xl bg-slate-50 p-4 font-body text-sm text-slate-700">{(m[2] as string[]).map((b) => <li class="flex gap-2"><Icon name="ion:checkmark-circle" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />{b}</li>)}</ul>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-        {id === 'ml' && (
-          <section id="adoption" class="scroll-mt-28 rounded-2xl border border-slate-300 bg-white p-6 shadow-sm sm:p-8">
-            <p class={eyebrow}>Progressive adoption</p>
-            <h2 class={`${h2} mt-2`}>From offline analysis to intelligent automation</h2>
-            <p class={`${body} mt-4 max-w-3xl`}>Industrial processes cannot be entrusted to automated intelligence overnight. Confidence in predictive models must be built through validation under real operating conditions, so clients can move towards greater automation as confidence grows.</p>
-            <ol class="mt-8 space-y-3">
-              {STAGES.map((s, i) => (
-                <li class={`flex gap-4 rounded-xl border p-5 ${tone(i).head} ${tone(i).border}`}><span class={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-heading text-sm font-bold text-white ${tone(i).num}`}>{i + 1}</span><div><h3 class="font-heading text-base font-bold text-primary">{s[0]}</h3><p class="mt-1 font-body text-sm leading-relaxed text-slate-700">{s[1]}</p></div></li>
-              ))}
-            </ol>
-          </section>
-        )}
-        {id === 'software' && (
-          <section id="experience" class="scroll-mt-28 rounded-2xl border border-emerald-200 bg-emerald-50 p-6 sm:p-8">
-            <p class={eyebrow}>Experience</p>
-            <h2 class={`${h2} mt-2`}>Automation built from real workflows</h2>
-            <p class={`${body} mt-4`}>We have developed automated simulation workflows for stirred tank reactors, cyclone separators and two-phase separators used in oil and gas. Our automation experience includes integration with commercial CFD platforms such as ANSYS and STAR-CCM+, and GUI-based automation of OpenFOAM workflows.</p>
-            <p class={`${body} mt-3`}>The aim is to encapsulate engineering expertise in structured workflows that make advanced simulation more accessible, consistent and efficient.</p>
-          </section>
-        )}
-      </>
+      <TabbedDoc sections={engDoc.sections} label={`${id === 'ml' ? 'Machine learning' : 'Software and automation'} topics`} prefix={id} />
     )}
 
     {kind === 'capability' && id === 'design' && (
@@ -176,7 +142,7 @@ const body = 'font-body text-base leading-relaxed text-slate-700';
                 <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">Demonstration</span>
                 <h3 class="mt-3 font-heading text-lg font-bold text-primary">Ferment IQ</h3>
                 <p class="mt-2 font-body text-sm leading-relaxed text-slate-700">Monitor critical parameters, compare batches with Golden Batch references, predict KPIs with machine learning, and explore deviations with an AI process assistant and an offline simulator.</p>
-                <p class="mt-4 flex gap-3 rounded-xl border border-slate-300 bg-slate-100 p-4 font-body text-sm text-slate-700"><Icon name="ion:information-circle-outline" class="mt-0.5 h-5 w-5 shrink-0 text-secondary" aria-hidden="true" />Presented as a demonstration of what can be developed around your process, not as a finished, validated pharmaceutical manufacturing solution.</p>
+                <p class="mt-4 flex gap-3 rounded-xl border border-slate-300 bg-slate-100 p-4 font-body text-sm text-slate-700"><Icon name="ion:information-circle-outline" class="mt-0.5 h-5 w-5 shrink-0 text-secondary" aria-hidden="true" />Presented as a demonstration of what can be developed around your process.</p>
               </article>
             </div>
           </section>
@@ -191,13 +157,13 @@ const body = 'font-body text-base leading-relaxed text-slate-700';
         <p class={`${body} mt-3`}>{indMeta?.tag}</p>
         <p class="mt-6 text-sm font-bold uppercase tracking-widest text-secondary">Where our services apply</p>
         <ul class="mt-4 space-y-3">{(STUB_AREAS[id as keyof typeof STUB_AREAS] ?? []).map((x, i) => <li class={`flex gap-3 rounded-xl border p-4 font-body text-sm text-slate-800 ${tone(i).head} ${tone(i).border}`}><span class={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-heading text-xs font-bold text-white ${tone(i).num}`}>{i + 1}</span>{x}</li>)}</ul>
-        <p class="mt-6 flex gap-3 rounded-xl border border-slate-300 bg-white p-4 font-body text-sm text-slate-600"><Icon name="ion:information-circle-outline" class="mt-0.5 h-5 w-5 shrink-0 text-secondary" aria-hidden="true" />These are application areas for our engineering services, not a list of completed projects. A detailed industry page is in preparation.</p>
+        <p class="mt-6 flex gap-3 rounded-xl border border-slate-300 bg-white p-4 font-body text-sm text-slate-600"><Icon name="ion:information-circle-outline" class="mt-0.5 h-5 w-5 shrink-0 text-secondary" aria-hidden="true" />These are application areas for our engineering services. A detailed industry page is in preparation.</p>
       </section>
     )}
 
     <section id="related" class="scroll-mt-28">
       <p class={eyebrow}>Related services</p>
-      <h2 class={`${h2} mt-2`}>Used together, not in isolation</h2>
+      <h2 class={`${h2} mt-2`}>Services that work together</h2>
       <ul class="mt-6 grid gap-5 md:grid-cols-3">
         {(kind === 'industry' ? CAPS.filter((c) => c.t !== 'Digital Engineering').slice(0, 3) : related).map((c, i) => (
           <li><a href={capPath[c.id]} class={`group flex h-full flex-col rounded-2xl border border-slate-300 border-t-4 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg ${tone(i).bar}`}><h3 class="font-heading text-base font-bold text-primary group-hover:text-accent">{c.t}</h3><p class="mt-2 flex-1 font-body text-sm leading-relaxed text-slate-600">{c.d}</p><span class="mt-4 inline-flex items-center gap-1 font-heading text-xs font-bold text-secondary">Explore <Icon name="ion:arrow-forward" class="h-4 w-4" aria-hidden="true" /></span></a></li>

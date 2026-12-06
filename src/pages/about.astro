@@ -72,7 +72,7 @@ const h2 = 'font-heading text-2xl font-bold text-primary sm:text-3xl';
   <section class="mt-20 rounded-3xl bg-sky-100 px-6 py-12 sm:px-10">
     <p class={eyebrow}>Services</p>
     <h2 class={`${h2} mt-2`}>What we bring together</h2>
-    <p class="mt-4 max-w-3xl font-body text-base leading-relaxed text-slate-700">Our services are not offered in isolation. We combine them as appropriate to develop solutions that address the engineering problem as a whole.</p>
+    <p class="mt-4 max-w-3xl font-body text-base leading-relaxed text-slate-700">Our services work together. We combine them as appropriate to develop solutions that address the engineering problem as a whole.</p>
     <ul class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {capabilityCards.map((c, i) => (
         <li><a href={capLink[c.id]} class={`group flex h-full flex-col rounded-2xl border border-t-4 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg ${t(i).border} ${t(i).bar}`}>
@@ -91,9 +91,9 @@ const h2 = 'font-heading text-2xl font-bold text-primary sm:text-3xl';
   <section class="mt-20">
     <p class={eyebrow}>Our philosophy</p>
     <h2 class={`${h2} mt-2 max-w-3xl`}>Technology answers the right question</h2>
-    <p class="mt-4 max-w-3xl font-body text-base leading-relaxed text-slate-700">Advanced technology is valuable only when it helps answer the right engineering question. A sophisticated simulation, a predictive model or a customised software tool is not an end in itself. Its value lies in the understanding it creates, the decisions it supports and the improvements it enables.</p>
+    <p class="mt-4 max-w-3xl font-body text-base leading-relaxed text-slate-700">Advanced technology is most valuable when it helps answer the right engineering question. A sophisticated simulation, a predictive model or a customised software tool is a means to an end. Its value lies in the understanding it creates, the decisions it supports and the improvements it enables.</p>
     <ul class="mt-8 grid gap-5 md:grid-cols-3">
-      {[['Understand the problem', 'Start with the real engineering question, not the tool.'], ['Apply the right engineering', 'Combine fundamental knowledge with appropriate analytical and digital tools.'], ['Deliver a practical solution', 'Translate insight into decisions, designs, models and tools you can use.']].map(([title, text], i) => (
+      {[['Understand the problem', 'Start with the real engineering question; the tool follows.'], ['Apply the right engineering', 'Combine fundamental knowledge with appropriate analytical and digital tools.'], ['Deliver a practical solution', 'Translate insight into decisions, designs, models and tools you can use.']].map(([title, text], i) => (
         <li class={`rounded-2xl border border-t-4 p-6 ${t(i).head} ${t(i).border} ${t(i).bar}`}><h3 class="font-heading text-lg font-bold text-primary">{title}</h3><p class="mt-2 font-body text-sm leading-relaxed text-slate-700">{text}</p></li>
       ))}
     </ul>

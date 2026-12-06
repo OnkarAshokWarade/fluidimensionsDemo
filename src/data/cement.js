@@ -18,7 +18,7 @@ export const cementTabs = [
     tab: 'Process Engineering and Pyro-Process Optimisation',
     title: 'Process Engineering and Pyro-Process Optimisation',
     body: [
-      'The performance of a cement plant’s pyro-section depends on the interaction of its kiln, calciner, preheater cyclones, gas flows, combustion systems and material streams. Looking at individual equipment in isolation may not reveal the factors limiting overall performance.',
+      'The performance of a cement plant’s pyro-section depends on the interaction of its kiln, calciner, preheater cyclones, gas flows, combustion systems and material streams. Looking at the pyro-section as a whole reveals the factors that shape overall performance.',
       'FluiDimensions has developed process models to analyse the performance of the integrated pyro-section. We use process understanding and engineering modelling to investigate operating conditions, identify performance constraints and evaluate potential improvements.',
       { label: 'Areas of work include:' },
       { list: [
@@ -102,7 +102,7 @@ export const cementTabs = [
         'Heat and mass transfer analysis',
         'Process modelling and integrated system analysis',
       ] },
-      'These methods support our process, combustion and equipment engineering work. They are not the end product in themselves: the emphasis is on interpreting the results in the context of actual plant behaviour and translating them into useful engineering decisions.',
+      'These methods support our process, combustion and equipment engineering work. The emphasis is on interpreting the results in the context of actual plant behaviour and translating them into useful engineering decisions.',
     ],
     deliver: [
       'Engineering models and simulation studies',
@@ -118,7 +118,7 @@ export const cementTabs = [
     title: 'Engineering Software and Automation',
     body: [
       'Engineering analysis can involve repetitive calculations, design iterations and simulation workflows. Purpose-built software can make these activities more accessible, consistent and efficient.',
-      'For a cement producer’s R&D team, FluiDimensions developed a customised application for automated cyclone design and CFD simulation. The application enabled plant engineers to evaluate cyclone design parameters and operating conditions, automate parts of the engineering workflow and investigate design alternatives without requiring specialist CFD expertise for every iteration.',
+      'For a cement producer’s R&D team, FluiDimensions developed a customised application for automated cyclone design and CFD simulation. The application enabled plant engineers to evaluate cyclone design parameters and operating conditions, automate parts of the engineering workflow and investigate design alternatives with confidence, putting CFD capability in the hands of the whole team.',
       { label: 'Our broader software and automation capabilities include:' },
       { list: [
         'Custom engineering applications',
