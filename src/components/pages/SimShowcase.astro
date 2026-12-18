@@ -10,7 +10,7 @@ interface Props { slides: any[]; sub?: string }
 const { slides, sub = 'Simulation views of industrial equipment' } = Astro.props;
 const arrow = 'absolute bottom-3 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-ink/80 text-white shadow-md backdrop-blur transition hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent';
 ---
-<aside class="ml-auto w-full max-w-[26rem] rounded-[2rem] border border-white/10 bg-white/[0.04] p-2.5 shadow-2xl ring-1 ring-white/5 backdrop-blur" data-sim-show aria-label="Simulation examples" aria-roledescription="carousel">
+<aside class="w-full lg:ml-auto max-w-[26rem] rounded-[2rem] border border-white/10 bg-white/[0.04] p-2.5 shadow-2xl ring-1 ring-white/5 backdrop-blur" data-sim-show aria-label="Simulation examples" aria-roledescription="carousel">
   <div class="relative h-[15rem] overflow-hidden rounded-[1.5rem] bg-white [perspective:900px] sm:h-[17rem]">
     {slides.map((s, i) => (
       <div class="sim-slide absolute inset-0" data-slide data-active={i === 0 ? '' : undefined} hidden={i !== 0} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}: ${s.title}`}>
