@@ -1,67 +1,70 @@
 ---
 // Right-hand showcase for the industry pages: simulation result images (data in src/data/showcase-industries.js).
-// One at a time; a new one swings in every 3 seconds while the previous one swings out.
+// Same card pattern as the About page's animation card: a dark frame with the image on a white screen inside,
+// and arrows in the two bottom corners to go back and forward. One image at a time; a new one swings in every 4 seconds.
+// The card never changes size: the screen has a fixed height and every caption sits in the same grid cell, so
+// the caption area is always as tall as the longest caption and nothing on the page moves when slides change.
+import { Icon } from 'astro-icon/components';
 
 interface Props { slides: any[]; sub?: string }
 const { slides, sub = 'Simulation views of industrial equipment' } = Astro.props;
+const arrow = 'absolute bottom-3 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-ink/80 text-white shadow-md backdrop-blur transition hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent';
 ---
-<aside class="ml-auto w-full max-w-sm overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-xl" data-sim-show aria-label="Simulation examples">
-  <div class="border-b border-slate-200 px-5 py-3">
-    <p class="font-heading text-xs font-bold uppercase tracking-widest text-accent">Simulation examples</p>
-    <p class="mt-1 font-body text-xs text-slate-500">{sub}</p>
-  </div>
-  <div class="relative aspect-[16/9] overflow-hidden bg-white [perspective:900px]">
+<aside class="ml-auto w-full max-w-[26rem] rounded-[2rem] border border-white/10 bg-white/[0.04] p-2.5 shadow-2xl ring-1 ring-white/5 backdrop-blur" data-sim-show aria-label="Simulation examples" aria-roledescription="carousel">
+  <div class="relative h-[15rem] overflow-hidden rounded-[1.5rem] bg-white [perspective:900px] sm:h-[17rem]">
     {slides.map((s, i) => (
-      <div class="sim-slide absolute inset-0" data-slide data-active={i === 0 ? '' : undefined} hidden={i !== 0} role="group" aria-label={`${i + 1} of ${slides.length}: ${s.title}`}>
-        <div class="flex h-full w-full items-center justify-center bg-white p-2"><img src={s.img} alt={s.label} width={s.w} height={s.h} loading="lazy" decoding="async" class="max-h-full max-w-full object-contain" /></div>
+      <div class="sim-slide absolute inset-0" data-slide data-active={i === 0 ? '' : undefined} hidden={i !== 0} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}: ${s.title}`}>
+        <div class="flex h-full w-full items-center justify-center bg-white px-14 py-3"><img src={s.img} alt={s.label} width={s.w} height={s.h} loading="lazy" decoding="async" class="max-h-full max-w-full object-contain" /></div>
+      </div>
+    ))}
+    <button type="button" data-prev class={`${arrow} left-3`}><Icon name="ion:chevron-back" class="h-3.5 w-3.5" aria-hidden="true" /><span class="sr-only">Previous simulation</span></button>
+    <button type="button" data-next class={`${arrow} right-3`}><Icon name="ion:chevron-forward" class="h-3.5 w-3.5" aria-hidden="true" /><span class="sr-only">Next simulation</span></button>
+  </div>
+
+  <div class="grid px-4 pb-3 pt-4" aria-live="polite">
+    {slides.map((s, i) => (
+      <div class="sim-cap [grid-area:1/1]" data-caption data-off={i !== 0 ? '' : undefined}>
+        <p class="font-heading text-[0.65rem] font-bold uppercase tracking-widest text-[#FF9A55]">{s.tag}<span class="font-body font-medium normal-case tracking-normal text-slate-400"> · {i + 1} / {slides.length}</span></p>
+        <p class="mt-1 font-heading text-base font-bold text-white">{s.title}</p>
+        <p class="mt-1 font-body text-sm leading-snug text-slate-300">{s.text}</p>
       </div>
     ))}
   </div>
-  <div class="px-5 py-3" aria-live="polite">
-    {slides.map((s, i) => (
-      <div data-caption hidden={i !== 0}>
-        <p class="font-heading text-[0.65rem] font-bold uppercase tracking-widest text-secondary">{s.tag}</p>
-        <p class="mt-0.5 font-heading text-base font-bold text-primary">{s.title}</p>
-        <p class="mt-1 font-body text-sm leading-snug text-slate-600">{s.text}</p>
-      </div>
-    ))}
-  </div>
-  <div class="flex items-center justify-center gap-1 border-t border-slate-200 px-5 py-1" data-dots>
-    {slides.map((s, i) => (
-      <button type="button" aria-label={`Show ${s.title}`} aria-current={i === 0 ? 'true' : 'false'} class="group flex h-8 items-center px-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
-        <span class="block h-2 w-2 rounded-full bg-slate-300 transition-all duration-300 group-hover:bg-slate-400 group-aria-[current=true]:w-6 group-aria-[current=true]:bg-accent"></span>
-      </button>
-    ))}
-  </div>
+  <p class="sr-only">{sub}</p>
 </aside>
 
 <style>
   .sim-slide { opacity: 0; transform: rotateY(40deg) translateX(14%) scale(0.92); transition: opacity 0.8s ease, transform 0.8s ease; }
   .sim-slide[data-active] { opacity: 1; transform: none; }
   .sim-slide[data-leaving] { opacity: 0; transform: rotateY(-40deg) translateX(-14%) scale(0.92); }
-  @media (prefers-reduced-motion: reduce) { .sim-slide { transition: opacity 0.3s ease; transform: none !important; } }
+  .sim-slide[data-back] { transform: rotateY(-40deg) translateX(-14%) scale(0.92); }
+  .sim-slide[data-back][data-leaving] { transform: rotateY(40deg) translateX(14%) scale(0.92); }
+  .sim-slide[data-active][data-back] { transform: none; }
+  .sim-cap { transition: opacity 0.4s ease; }
+  .sim-cap[data-off] { visibility: hidden; opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .sim-slide { transition: opacity 0.3s ease; transform: none !important; } .sim-cap { transition: none; } }
 </style>
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-sim-show]').forEach((root) => {
     const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
     const caps = Array.from(root.querySelectorAll<HTMLElement>('[data-caption]'));
-    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-dots] button'));
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const EVERY = 3000;
+    const EVERY = 4000;
     let cur = 0, timer = 0, paused = false, onScreen = true;
 
     const schedule = () => {
       window.clearTimeout(timer);
       if (reduce || paused || !onScreen || document.hidden) return;
-      timer = window.setTimeout(() => go(cur + 1), EVERY);
+      timer = window.setTimeout(() => go(cur + 1, 1), EVERY);
     };
-    const go = (n: number) => {
+    const go = (n: number, dir: 1 | -1) => {
       n = (n + slides.length) % slides.length;
       if (n !== cur) {
         const from = slides[cur];
         const to = slides[n];
-        // Only the visible slide is unhidden, so only one 3D scene renders at a time.
+        // Going back swings the other way. Only the visible slide is unhidden.
+        slides.forEach((s) => s.toggleAttribute('data-back', dir < 0));
         to.removeAttribute('data-leaving');
         to.hidden = false;
         requestAnimationFrame(() => requestAnimationFrame(() => to.setAttribute('data-active', '')));
@@ -69,15 +72,17 @@ const { slides, sub = 'Simulation views of industrial equipment' } = Astro.props
         from.setAttribute('data-leaving', '');
         window.setTimeout(() => { if (!from.hasAttribute('data-active')) { from.removeAttribute('data-leaving'); from.hidden = true; } }, reduce ? 0 : 850);
         cur = n;
-        caps.forEach((c, i) => { c.hidden = i !== n; });
-        dots.forEach((d, i) => d.setAttribute('aria-current', String(i === n)));
+        caps.forEach((c, i) => c.toggleAttribute('data-off', i !== n));
       }
       schedule();
     };
 
-    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    root.querySelector('[data-prev]')!.addEventListener('click', () => go(cur - 1, -1));
+    root.querySelector('[data-next]')!.addEventListener('click', () => go(cur + 1, 1));
     root.addEventListener('pointerenter', () => { paused = true; schedule(); });
     root.addEventListener('pointerleave', () => { paused = false; schedule(); });
+    root.addEventListener('focusin', () => { paused = true; schedule(); });
+    root.addEventListener('focusout', () => { paused = false; schedule(); });
     document.addEventListener('visibilitychange', schedule);
     new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; schedule(); }).observe(root);
     schedule();

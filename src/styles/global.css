@@ -208,3 +208,10 @@ input, select, textarea { max-width: 100%; }
 .post-body figure { margin-block: 2rem; }
 .post-body img { width: 100%; border-radius: 1rem; height: auto; }
 .post-body figcaption { margin-top: .5rem; text-align: center; font-size: .875rem; color: #64748b; }
+
+/* Industry pages, "Where we can help": selected tab, and panels stacked in one grid cell so the box keeps the
+   height of the longest panel and the page does not jump between tabs (see src/scripts/industry-tabs.ts). */
+.ind-tab[aria-selected='true'] { background: #fff7f0; box-shadow: 0 0 0 2px rgb(255 107 0 / .55), 0 6px 18px rgb(75 78 83 / .14); }
+[data-tab-stack].is-stacked { display: grid; }
+[data-tab-stack].is-stacked > [role='tabpanel'] { grid-area: 1 / 1; margin: 0; }
+[data-tab-stack].is-stacked > [data-off] { visibility: hidden; }
