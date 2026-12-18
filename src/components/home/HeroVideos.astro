@@ -1,0 +1,89 @@
+---
+// Home hero: the studio's own CFD animations, played one after another as they were rendered.
+// Each clip is the first 25 s of the render (or all of it when shorter), cropped so no software name,
+// colour legend or axis marker shows. Clips keep their white render background: the card is a dark
+// frame in the site's ink colour, with the video on a white screen inside it. Only the clip on screen loads and plays; the next one starts when it ends.
+import { Icon } from 'astro-icon/components';
+
+interface Props { class?: string; stage?: string }
+const { class: size = '', stage = 'aspect-[16/11]' } = Astro.props;
+
+const clips = [
+  'stirred-reactor',
+  'mixing-tank',
+  'impeller-flow',
+  'flow-lines',
+  'cyclone',
+];
+---
+<div class:list={['hero-videos relative w-full overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] p-2.5 shadow-2xl ring-1 ring-white/5 backdrop-blur', size]} data-hero-videos aria-label="CFD simulation animations" role="region">
+  <div class:list={['relative w-full overflow-hidden rounded-[1.5rem] bg-white', stage]}>
+    {clips.map((c, i) => (
+      <video
+        class="hero-clip absolute inset-0 h-full w-full object-contain"
+        data-clip={i}
+        data-active={i === 0 ? '' : undefined}
+        src={i === 0 ? `/videos/hero/${c}.mp4` : undefined}
+        data-src={`/videos/hero/${c}.mp4`}
+        poster={`/videos/hero/${c}.webp`}
+        muted
+        playsinline
+        disablepictureinpicture
+        preload={i === 0 ? 'auto' : 'none'}
+        aria-hidden="true"
+      ></video>
+    ))}
+  </div>
+
+  <!-- Previous and next in the two bottom corners -->
+  <button type="button" data-prev class="absolute bottom-5 left-5 flex h-10 w-10 items-center justify-center rounded-full bg-ink/80 text-white shadow-md backdrop-blur transition hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+    <Icon name="ion:chevron-back" class="h-5 w-5" aria-hidden="true" /><span class="sr-only">Previous animation</span>
+  </button>
+  <button type="button" data-next class="absolute bottom-5 right-5 flex h-10 w-10 items-center justify-center rounded-full bg-ink/80 text-white shadow-md backdrop-blur transition hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+    <Icon name="ion:chevron-forward" class="h-5 w-5" aria-hidden="true" /><span class="sr-only">Next animation</span>
+  </button>
+</div>
+
+<style>
+  .hero-clip { opacity: 0; transition: opacity 0.8s ease; }
+  .hero-clip[data-active] { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .hero-clip { transition: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-hero-videos]').forEach((root) => {
+    const clips = Array.from(root.querySelectorAll<HTMLVideoElement>('[data-clip]'));
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0, onScreen = true;
+
+    const load = (v: HTMLVideoElement) => { if (!v.getAttribute('src')) { v.src = v.dataset.src!; v.load(); } };
+    const play = () => {
+      const v = clips[cur];
+      if (reduce || !onScreen || document.hidden) { v.pause(); return; }
+      load(v);
+      v.play().catch(() => { /* autoplay refused: the poster frame stays */ });
+      // Warm up the next clip so the change is seamless.
+      const next = clips[(cur + 1) % clips.length];
+      if (!next.getAttribute('src')) { next.preload = 'auto'; load(next); }
+    };
+    const go = (n: number) => {
+      n = (n + clips.length) % clips.length;
+      const from = clips[cur], to = clips[n];
+      if (n !== cur) {
+        from.removeAttribute('data-active');
+        window.setTimeout(() => { if (!from.hasAttribute('data-active')) { from.pause(); from.currentTime = 0; } }, reduce ? 0 : 800);
+      }
+      to.currentTime = 0;
+      to.setAttribute('data-active', '');
+      cur = n;
+      play();
+    };
+
+    clips.forEach((v, i) => v.addEventListener('ended', () => { if (i === cur) go(cur + 1); }));
+    root.querySelector('[data-prev]')!.addEventListener('click', () => go(cur - 1));
+    root.querySelector('[data-next]')!.addEventListener('click', () => go(cur + 1));
+    document.addEventListener('visibilitychange', play);
+    new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; play(); }).observe(root);
+    play();
+  });
+</script>

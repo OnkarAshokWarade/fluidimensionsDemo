@@ -2,6 +2,7 @@
 import { Icon } from 'astro-icon/components';
 import PageLayout from '../layouts/PageLayout.astro';
 import Cta from '../components/pages/Cta.astro';
+import HeroVideos from '../components/home/HeroVideos.astro';
 import { aboutPage, industryPages } from '../data/site';
 import { APPROACH, VALUES, CAPS } from '../data/doc';
 import { visionSection } from '../data/home';
@@ -40,6 +41,10 @@ const h2 = 'font-heading text-2xl font-bold text-primary sm:text-3xl';
         </li>
       ))}
     </ol>
+  </div>
+  <!-- Banner, right side: the same CFD simulation videos as the home hero -->
+  <div slot="aside" class="mx-auto w-full max-w-[32rem] py-2 lg:mr-0">
+    <HeroVideos stage="h-[22rem] sm:h-[26rem]" />
   </div>
   <!-- Fact tiles -->
   <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

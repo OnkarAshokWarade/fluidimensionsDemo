@@ -51,7 +51,7 @@ const groupsOf = (sec: any) => {
           </header>
           <div class="p-5 sm:p-7">
             {groups.length > 1 && (
-              <div role="tablist" aria-label={`${sec.short} topics`} class="-mx-1 mb-6 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-sub-list hidden>
+              <div role="tablist" aria-label={`${sec.short} topics`} class="mb-6 flex flex-wrap gap-1.5" data-sub-list hidden>
                 {groups.map((g, j) => (
                   <button type="button" role="tab" id={`${prefix}-${sec.id}--tab-${g.key}`} aria-controls={`${prefix}-${sec.id}--${g.key}`} aria-selected={j === 0 ? 'true' : 'false'} data-sub-tab class="sub-tab shrink-0 rounded-lg border border-slate-300 bg-white px-4 py-2 font-heading text-sm font-semibold text-primary transition hover:border-accent/50">{g.label}</button>
                 ))}

@@ -1,32 +1,124 @@
 ---
-import { hero } from '../../data/home';
-import TerrainViz from './TerrainViz.astro';
-import HeroCapabilities from './HeroCapabilities.astro';
-import SimCarousel from '../SimCarousel.astro';
----
-<section id="home" aria-labelledby="hero-heading" class="relative isolate overflow-hidden bg-ink lg:h-[100svh] lg:min-h-[36rem]">
-  <TerrainViz />
-  <!-- Shade the right half (text and reactor) so the 3D field shows on the left. -->
-  <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink via-ink/65 to-ink/10 lg:bg-gradient-to-l lg:from-ink lg:via-ink/85 lg:via-25% lg:to-transparent lg:to-55%" aria-hidden="true"></div>
+// Home hero: six industry films crossfade as a full-screen background (8 s each) behind the headline and
+// a two-column list of the services, with an Engineering Café invitation bottom left. Only the film on screen
+// and the next one load; playback stops while the hero is off screen or the tab is hidden. With reduced motion
+// the first film's still frame shows and nothing plays.
+// Footage: free Pexels clips (free for commercial use), trimmed to 9 s and compressed, in public/videos/industries/.
+import { Icon } from 'astro-icon/components';
+import { hero, capabilitiesSection, visionSection } from '../../data/home';
+import { CONTACT_BUSINESS, cafePage } from '../../data/site';
 
-  <!-- On laptops and monitors the hero is exactly one window tall; the 3D box shrinks on short windows so
-       everything fits without cutting off. -->
-  <!-- Left: the 3D field with the capability ribbon at the bottom. Right: headline and the 3D simulation carousel.
-       On phones the headline comes first. -->
-  <div class="site-container relative z-10 grid gap-10 pb-12 pt-32 sm:pt-36 lg:h-full lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 lg:pb-10 lg:pt-24">
-    <div class="min-w-0 lg:order-2 lg:justify-self-end">
-      <div class="max-w-xl">
-        <p class="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-sky-300">{hero.eyebrow}</p>
-        <h1 id="hero-heading" class="text-balance font-heading text-[clamp(1.6rem,2.7vw,2.4rem)] font-bold leading-[1.1] text-white">
-          {hero.h1.split('. ')[0]}. <span class="text-accent">{hero.h1.split('. ').slice(1).join('. ')}</span>
-        </h1>
-      </div>
-      <div class="mt-6 w-full max-w-[32rem]">
-        <SimCarousel class="w-full !bg-transparent !shadow-none [&_.carousel-overlay-controls]:!bg-ink/70 [&_[data-indicators]]:!hidden" interval={5000} stage="h-[22rem] lg:h-[clamp(12rem,calc(100svh-24rem),22rem)]" />
+const films = ['chemical-plant', 'refinery', 'cement-plant', 'steel-furnace', 'jet-engine', 'car-assembly'];
+// One short line per service so visitors see what each covers at a glance.
+const meaning: Record<string, string> = {
+  'capability.simulation': 'CFD, FEA and multiphysics',
+  'capability.process': 'Troubleshooting and optimisation',
+  'capability.design': 'Process and equipment design',
+  'capability.data': 'Predictive models and monitoring',
+  'capability.software': 'Custom apps and workflows',
+  'capability.digital': 'Digital twins and connected models',
+};
+const services = capabilitiesSection.cards.map((c) => ({ title: c.title, to: c.to, line: meaning[c.tone] ?? '' }));
+---
+<section id="home" aria-labelledby="hero-heading" class="hero-film relative isolate flex min-h-[max(100svh,44rem)] flex-col overflow-hidden bg-ink">
+  <div class="absolute inset-0 -z-20 bg-ink" data-films aria-hidden="true">
+    {films.map((f, i) => (
+      <video
+        class="hero-film-clip absolute inset-0 h-full w-full object-cover"
+        data-film={i}
+        src={i === 0 ? `/videos/industries/${f}.mp4` : undefined}
+        data-src={`/videos/industries/${f}.mp4`}
+        poster={`/videos/industries/${f}.webp`}
+        muted
+        playsinline
+        disablepictureinpicture
+        preload={i === 0 ? 'auto' : 'none'}
+      ></video>
+    ))}
+  </div>
+  <!-- Dark behind the headline (top left) and the services (bottom), lighter elsewhere so the film shows. -->
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(17_18_20/.85)_0%,rgb(17_18_20/.45)_42%,transparent_68%),linear-gradient(180deg,rgb(17_18_20/.7)_0%,transparent_30%,transparent_52%,rgb(17_18_20/.92)_82%)]" aria-hidden="true"></div>
+
+  <!-- Headline, belief statement and buttons top left; Engineering Café bottom left; services bottom right. -->
+  <div class="site-container flex flex-1 flex-col gap-10 pb-12 pt-32 sm:pt-36 lg:gap-8 lg:pb-10 lg:pt-28">
+    <div class="min-w-0 max-w-[40rem]">
+      <h1 id="hero-heading" class="text-balance font-heading text-[clamp(1.7rem,3.1vw,2.7rem)] font-bold leading-[1.08] tracking-[-0.02em] text-white [text-shadow:0_2px_24px_rgb(0_0_0/.45)]">
+        {hero.h1.split('. ')[0]}. <span class="text-accent">{hero.h1.split('. ').slice(1).join('. ')}</span>
+      </h1>
+      <p class="mt-4 max-w-[36rem] font-body text-[1.05rem] leading-relaxed text-slate-200 [text-shadow:0_1px_12px_rgb(0_0_0/.5)]">{visionSection.quote}</p>
+      <div class="mt-6 flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap">
+        <a href={CONTACT_BUSINESS} class="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-accent px-6 font-heading text-sm font-semibold text-white shadow-lg transition hover:bg-accent-dark">
+          {hero.primary} <Icon name="ion:arrow-forward" class="h-4 w-4" aria-hidden="true" />
+        </a>
+        <a href="/#capabilities" class="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-lg border border-white/45 px-6 font-heading text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10">{hero.secondary}</a>
       </div>
     </div>
-    <div class="hero-caps w-full max-w-[36rem] self-end lg:order-1 lg:justify-self-start">
-      <HeroCapabilities />
+
+    <div class="grid gap-10 lg:mt-auto lg:grid-cols-[minmax(0,1fr)_minmax(0,44rem)] lg:items-end lg:gap-16">
+    <!-- Same pattern as "Our services": orange heading, then a row with a thin rule and an arrow. -->
+    <div class="min-w-0 max-w-[30rem] lg:self-center">
+      <h2 class="mb-1.5 font-heading text-[1rem] font-semibold text-[#FF9A55]">{cafePage.label}</h2>
+      <a href={cafePage.path} class="group grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 border-b border-white/[0.18] py-3">
+        <span class="font-heading text-[1rem] font-semibold leading-snug text-white transition group-hover:text-[#FF9A55]">Bring a challenge. Start with a conversation.</span>
+        <Icon name="ion:arrow-forward" class="row-span-2 h-5 w-5 text-[#FF9A55] transition-transform group-hover:translate-x-1" aria-hidden="true" />
+        <span class="font-body text-[0.85rem] leading-relaxed text-slate-300">An observation, an unexpected result, a design concern or a question about how a process or equipment behaves.</span>
+      </a>
+    </div>
+
+    <nav aria-labelledby="hero-services" class="min-w-0 w-full">
+      <h2 id="hero-services" class="mb-1.5 font-heading text-[1rem] font-semibold text-[#FF9A55]">Our services</h2>
+      <ul class="grid sm:grid-cols-2 sm:gap-x-7">
+        {services.map((s) => (
+          <li>
+            <a href={s.to} class="group grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-0.5 border-b border-white/[0.18] py-3">
+              <span class="font-heading text-[1rem] font-semibold leading-snug text-white transition group-hover:text-[#FF9A55]">{s.title}</span>
+              <Icon name="ion:arrow-forward" class="row-span-2 h-5 w-5 text-[#FF9A55] transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              <span class="font-body text-[0.85rem] text-slate-300">{s.line}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
     </div>
   </div>
 </section>
+
+<style>
+  .hero-film-clip { opacity: 0; transition: opacity 1.6s ease; }
+  .hero-film-clip[data-on] { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .hero-film-clip { transition: none; } }
+</style>
+
+<script>
+  {
+    const root = document.querySelector<HTMLElement>('[data-films]');
+    if (root) {
+      const vids = Array.from(root.querySelectorAll<HTMLVideoElement>('video'));
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let cur = -1, timer = 0, paused = mq.matches, onScreen = true;
+
+      const load = (v: HTMLVideoElement) => { if (!v.getAttribute('src')) { v.src = v.dataset.src!; v.load(); } };
+      const running = () => !paused && onScreen && !document.hidden;
+      const schedule = () => { window.clearTimeout(timer); if (running()) timer = window.setTimeout(() => go(cur + 1), 8000); };
+      const go = (n: number) => {
+        n = (n + vids.length) % vids.length;
+        if (vids[cur]) { const old = vids[cur]; old.removeAttribute('data-on'); window.setTimeout(() => { if (!old.hasAttribute('data-on')) old.pause(); }, 1600); }
+        cur = n;
+        const v = vids[n];
+        load(v); v.currentTime = 0; v.setAttribute('data-on', '');
+        if (running()) v.play().catch(() => { /* autoplay refused: the still frame stays */ });
+        load(vids[(n + 1) % vids.length]); // warm up the next film
+        schedule();
+      };
+      const sync = () => {
+        if (running()) vids[cur].play().catch(() => {}); else vids[cur].pause();
+        schedule();
+      };
+      mq.addEventListener('change', () => { paused = mq.matches; sync(); });
+      document.addEventListener('visibilitychange', sync);
+      new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; sync(); }).observe(root);
+      go(0);
+      sync();
+    }
+  }
+</script>
